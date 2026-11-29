@@ -734,7 +734,7 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
     <div class="picker-head"><h2>어른 설정</h2><button class="close" id="sClose" type="button" aria-label="닫기">✕</button></div>
     <div class="levels" id="levels"></div>
     <div id="limitBox"></div>
-    <p class="parent-note">단계는 이 기기에 저장돼요. 둘째가 쓸 때는 2~3세로 바꿔 주세요. <b style="font-weight:400;color:var(--ink)">앱 버전 20</b></p>
+    <p class="parent-note">단계는 이 기기에 저장돼요. 둘째가 쓸 때는 2~3세로 바꿔 주세요. <b style="font-weight:400;color:var(--ink)">앱 버전 21</b></p>
   </div>
 </div>
 <div class="picker" id="share" hidden>
@@ -1885,7 +1885,7 @@ const OLD_PZ=[
   {id:'ob18',name:'정원의 피터',f:'1/1f/BenjaminBunny18.jpg'},
   {id:'oj06',name:'산책하는 오리',f:'b/b3/Jemima6.jpg'},
   {id:'oj20',name:'오리와 강아지',f:'2/20/Jemima20.jpg'},
-  {id:'oc01',name:'곰 아저씨와 친구들',f:"thumb/8/80/Johnny_Crow%27s_Garden_-_Took_his_measure_with_a_Tape.png/600px-Johnny_Crow%27s_Garden_-_Took_his_measure_with_a_Tape.png",by:BROOKE}];
+  {id:'oc01',name:'곰 아저씨와 친구들',f:"thumb/8/80/Johnny_Crow%27s_Garden_-_Took_his_measure_with_a_Tape.png/500px-Johnny_Crow%27s_Garden_-_Took_his_measure_with_a_Tape.png",by:BROOKE}];
 OLD_PZ.forEach(o=>{o.img=WM+o.f;o.old=1});
 const oldCredit=o=>`그림: ${o.by||POTTER} · 퍼블릭 도메인 · 위키미디어 공용`;
 /* 위키미디어 그림은 CORS 허용 → crossOrigin으로 받아야 색칠(픽셀 읽기)이 돼요. 앱 저장소(sw)에도 같은 방식으로 저장 */
@@ -3022,7 +3022,7 @@ buildPalette();buildTray();render();
   addEventListener('appinstalled',()=>{btn.hidden=true});
   if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   /* 새 버전 확인: 앱이 열리거나 다시 화면에 나올 때 */
-  const APP_V="20";
+  const APP_V="21";
   function checkUpdate(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
       if(!j||j.v===APP_V)return;
