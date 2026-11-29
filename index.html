@@ -536,6 +536,7 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 .ob-c[aria-pressed=true]{transform:scale(1.15);box-shadow:0 0 0 4px var(--ink)}
 .ob-er{background:repeating-linear-gradient(45deg,#fff 0 6px,#eee 6px 12px)!important}
 .ob-back,.ob-clear{flex:none;border:0;border-radius:14px;padding:10px 14px;font:inherit;font-weight:700;background:#fff;box-shadow:0 2px 8px #0002}
+.spot-rnd .spot-dice{display:grid;place-items:center;aspect-ratio:1;width:100%;max-height:18vh;font-size:min(80px,10vh);background:#FFF4EC;border-radius:12px}
 .dots .hintbtn{width:auto;height:auto;border:0;border-radius:999px;background:#FFF3C4;padding:6px 14px;font-size:17px;box-shadow:0 3px 0 var(--tool-shadow);margin-left:8px}
 .spot .hintmark{fill:rgba(255,217,61,.18);stroke:#FF9F43;stroke-width:6;stroke-dasharray:14 10;pointer-events:none;animation:hintp .8s ease-in-out infinite alternate}
 @keyframes hintp{to{stroke-width:12;stroke-dashoffset:-24}}
@@ -724,7 +725,7 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 
 <div class="picker" id="picker" hidden>
   <div class="picker-card" role="dialog" aria-label="그림 고르기">
-    <div class="picker-head"><h2>어떤 그림을 칠할까?</h2><button class="close" id="pClose" type="button" aria-label="닫기">✕</button></div>
+    <div class="picker-head"><h2>무엇을 하고 놀까?</h2><button class="close" id="pClose" type="button" aria-label="닫기">✕</button></div>
     <div class="picks" id="picks"></div>
     <p class="parent-note">어른 설정(나이 단계): 위쪽 제목을 2초 동안 꾹 누르세요</p>
   </div>
@@ -734,7 +735,7 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
     <div class="picker-head"><h2>어른 설정</h2><button class="close" id="sClose" type="button" aria-label="닫기">✕</button></div>
     <div class="levels" id="levels"></div>
     <div id="limitBox"></div>
-    <p class="parent-note">단계는 이 기기에 저장돼요. 둘째가 쓸 때는 2~3세로 바꿔 주세요. <b style="font-weight:400;color:var(--ink)">앱 버전 21</b></p>
+    <p class="parent-note">단계는 이 기기에 저장돼요. 둘째가 쓸 때는 2~3세로 바꿔 주세요. <b style="font-weight:400;color:var(--ink)">앱 버전 22</b></p>
   </div>
 </div>
 <div class="picker" id="share" hidden>
@@ -1227,25 +1228,24 @@ function speak(text){
 
 /* 배경음악 9곡: 작은 별 · 나비야 · 떴다 떴다 비행기 · 런던 다리 · 노를 저어라(1852) · 맥도널드 할아버지 농장(1917) · 프레르 자크(18세기) · 브람스 자장가(1868) · 징글벨(1857) — 모두 저작권이 끝난 옛 멜로디 */
 const SONGS=[
+ '@1.15 C5:.5 D5:.5 E5:.5 E5:.5 C5:.5 E5:.5 G5:.25 A5:.25 G5:.5 C5:.5 D5:.5 E5:.5 E5:.5 C5:.5 E5:.5 G5:.25 A5:.25 G5:.5 A5 G5:.5 E5:.5 A5 G5:.5 E5:.5 D5:.5 D5:.5 C5:.5 D5:.5 E5:.5 G5:.5 G5:.5 R:.5 A5:.75 A5:.25 G5:.5 A5:.5 C6:.5 C6:.5 C6:.5 R:.5 G5:.75 G5:.25 E5:.5 D5:.5 C5:1.5 R:.5 D5:.75 E5:.25 C5:.5 E5:.5 G5:.5 G5:.5 G5:.5 R:.5 D5:.5 E5:.25 F5:.25 E5:.5 D5:.5 C5:1.5 R:.5',
+ 'G5 G5 G5:.5 A5:.5 G5:.5 F5:.5 E5 E5 E5 R F5 F5 F5:.5 G5:.5 F5:.5 E5:.5 D5 D5 D5 R C5 D5 E5 F5 G5 A5 G5 R C6 G5 E5 D5 C5:2 R:2',
+ '@1.25 G4:2.5 A4:.5 G4:1 A4:.5 C5:2.5 D5:.5 C5:1 D5:.5 E5:1.5 D5:.5 E5:.5 D5:.5 C5:1 A4:.5 G4:2.5 A4:.5 G4:.5 A4:.5 R:.5 C5:2.5 D5:.5 C5:1 D5:.5 E5:1 D5:.5 C5:1 A4:.5 G4:1 A4:.5 C5:2.5 D5:.5 C5:1.5 C5:3 R:1.5 G5:3 G5:1.5 G5:1.5 E5:1.5 D5:1.5 E5:1.5 D5:1 E5:.5 C5:1 A4:.5 G4:2.5 A4:.5 G4:.5 A4:.5 R:.5 C5:2.5 D5:.5 C5:1 D5:.5 E5:1 D5:.5 C5:1 A4:.5 G4:1 A4:.5 C5:2.5 D5:.5 C5:1.5 C5:3 R:1.5',
+ '@1.1 E5:1.5 E5:1.5 E5:1.5 E5:2.5 D5:.5 C5:1.5 G5:3 A5:1 G5:.5 E5:2.5 D5:.5 C5:1.5 D5:1 E5:.5 E5:3 D5:1 E5:.5 D5:1 C5:.5 A4:.5 G4:1 A4:1.5 C5:2.5 A4:.5 G4:3 R:1.5 E5:1.5 E5:3 E5:2.5 D5:.5 C5:1.5 G5:3 A5:1 G5:.5 E5:2.5 D5:.5 C5:1.5 D5:1 E5:.5 E5:1.5 E5:1.5 D5:1 E5:.5 D5:1 C5:.5 A4:.5 G4:1 A4:1.5 C5:2.5 A4:.5 G4:3 R:1.5 A4:1.5 A4:1 C5:.5 G4:1.5 A4:1.5 A4:1 C5:.5 G4:1.5 C5:1.5 C5:2.5 D5:.5 C5:3 D5:1.5 E5:1.5 E5:1.5 E5:1.5 E5:2.5 D5:.5 C5:1.5 G5:1 G5:.5 G5:1.5 A5:1 G5:.5 E5:2.5 D5:.5 C5:1.5 D5:1 E5:.5 E5:1.5 E5:1.5 D5:1 E5:.5 D5:1 C5:.5 A4:.5 G4:1 A4:1.5 C5:1.5 A4:1.5 G4:3 R:1.5',
+ '@1.5 G4 G4 E4:.5 F4:.5 G4 A4 A4 G4:2 G4 C5 E5 D5:.5 C5:.5 D5:3 R E5 E5 D5 D5 C5 D5:.5 C5:.5 A4 A4 G4 G4 G4 E4:.5 D4:.5 C4:3 R D4 D4 E4 C4 D4:2 E4 G4 A4 C5 E5 D5:.5 C5:.5 D5:3 R E5 E5 D5 D5 C5 D5:.5 C5:.5 A4 A4 G4 G4 G4 E4:.5 D4:.5 C4:3 R',
  'C5 C5 G5 G5 A5 A5 G5:2 F5 F5 E5 E5 D5 D5 C5:2 G5 G5 F5 F5 E5 E5 D5:2 G5 G5 F5 F5 E5 E5 D5:2 C5 C5 G5 G5 A5 A5 G5:2 F5 F5 E5 E5 D5 D5 C5:2',
  'G5 E5 E5:2 F5 D5 D5:2 C5 D5 E5 F5 G5 G5 G5:2 G5 E5 E5:2 F5 D5 D5:2 C5 E5 G5 G5 E5:4 D5 D5 D5 D5 D5 E5 F5:2 E5 E5 E5 E5 E5 F5 G5:2 G5 E5 E5:2 F5 D5 D5:2 C5 E5 G5 G5 C5:4',
- 'E5 D5 C5 D5 E5 E5 E5:2 D5 D5 D5:2 E5 G5 G5:2 E5 D5 C5 D5 E5 E5 E5 E5 D5 D5 E5 D5 C5:4',
- 'G5:1.5 A5:0.5 G5 F5 E5 F5 G5:2 D5 E5 F5:2 E5 F5 G5:2 G5:1.5 A5:0.5 G5 F5 E5 F5 G5:2 D5:2 G5:2 E5 C5:3',
- 'C5:1.5 C5:1.5 C5 D5:0.5 E5:1.5 E5 D5:0.5 E5 F5:0.5 G5:3 C6:0.5 C6:0.5 C6:0.5 G5:0.5 G5:0.5 G5:0.5 E5:0.5 E5:0.5 E5:0.5 C5:0.5 C5:0.5 C5:0.5 G5 F5:0.5 E5 D5:0.5 C5:3',
- 'G5 G5 G5 D5 E5 E5 D5:2 B5 B5 A5 A5 G5:3 R D5 G5 G5 G5 D5 E5 E5 D5:2 B5 B5 A5 A5 G5:3',
- 'C5 D5 E5 C5 C5 D5 E5 C5 E5 F5 G5:2 E5 F5 G5:2 G5:0.5 A5:0.5 G5:0.5 F5:0.5 E5 C5 G5:0.5 A5:0.5 G5:0.5 F5:0.5 E5 C5 C5 G4 C5:2 C5 G4 C5:2',
- 'E5:0.5 E5:0.5 G5:2 E5:0.5 E5:0.5 G5:2 E5:0.5 G5:0.5 C6 B5:1.5 A5:0.5 A5 G5 D5:0.5 E5:0.5 F5 D5 D5:0.5 E5:0.5 F5:2 D5:0.5 F5:0.5 B5:0.5 A5:0.5 G5 B5 C6:3',
- 'E5 E5 E5:2 E5 E5 E5:2 E5 G5 C5:1.5 D5:0.5 E5:4 F5 F5 F5:1.5 F5:0.5 F5 E5 E5 E5:0.5 E5:0.5 E5 D5 D5 E5 D5:2 G5:2 E5 E5 E5:2 E5 E5 E5:2 E5 G5 C5:1.5 D5:0.5 E5:4 F5 F5 F5:1.5 F5:0.5 F5 E5 E5 E5:0.5 E5:0.5 G5 G5 F5 D5 C5:4'
-].map(t=>t.split(' ').map(x=>{const[n,d]=x.split(':');return[n,+(d||1)]}));
+ 'E5 D5 C5 D5 E5 E5 E5:2 D5 D5 D5:2 E5 G5 G5:2 E5 D5 C5 D5 E5 E5 E5 E5 D5 D5 E5 D5 C5:4'
+].map(t=>{let k=1;const a=t.split(' ').filter(x=>{if(x[0]==='@'){k=+x.slice(1);return false}return true}).map(x=>{const[n,d]=x.split(':');return[n,+(d||1)]});a.k=k;return a});
 const NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 const hz=n=>440*Math.pow(2,(NOTE[n[0]]+12*(+n[1]+1)-69)/12);
-const BEAT=.42;let mus={timer:null,song:Math.floor(Math.random()*6),idx:0,t:0,gain:null};
+const BEAT=.42;let mus={timer:null,song:Math.floor(Math.random()*5),idx:0,t:0,gain:null};
 function musicTick(){
   if(!ac)return;
   while(mus.t<ac.currentTime+.25){
     const song=SONGS[mus.song];
     if(mus.idx>=song.length){mus.song=(mus.song+1)%SONGS.length;mus.idx=0;mus.t+=BEAT*3;continue}
-    const[n,d]=song[mus.idx++];const dur=d*BEAT;
+    const[n,d]=song[mus.idx++];const dur=d*BEAT*(song.k||1);
     if(n!=='R'){const f=hz(n);[[f,'sine',1],[f*2,'sine',.25],[f/2,'triangle',.35]].forEach(([fr,ty,v])=>{
       const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=fr;
       g.gain.setValueAtTime(0,mus.t);g.gain.linearRampToValueAtTime(v,mus.t+.01);g.gain.exponentialRampToValueAtTime(.001,mus.t+Math.max(dur,.4)*1.6);
@@ -2000,8 +2000,22 @@ function pickShadow(b,p,big){
 
 /* 다른 곳 찾기 */
 let spot=null;
+/* 다른 곳 찾기: 먼저 그림 고르기 (🎲 아무거나 포함) */
 function startSpot(){
-  done.hidden=true;const k=[1,2,3][S.level]||2,p=PICS[rnd(PICS.length)];
+  done.hidden=true;clearTimers();if(spot)clearTimeout(spot.idle);spot=null;
+  const g=$('game');g.innerHTML='<div class="pzc"><div class="pzc-grid"></div></div>';const grid=g.querySelector('.pzc-grid');
+  const rb=document.createElement('button');rb.type='button';rb.className='pick pzc-pic spot-rnd';rb.innerHTML='<span class="spot-dice">🎲</span><span>아무거나</span>';
+  onTap(rb,()=>{tone(560);playSpot(PICS[rnd(PICS.length)])});grid.appendChild(rb);
+  const list=[...PICS.filter(p=>p.big),...PICS.filter(p=>!p.big)];let i=0;
+  (function step(){if(!grid.isConnected)return;const t0=performance.now();
+    while(i<list.length&&performance.now()-t0<14){const p=list[i++],b=document.createElement('button');b.type='button';b.className='pick pzc-pic';
+      const old=pickEls[p.id]&&pickEls[p.id].b.querySelector('img.timg');let im;if(old&&pickSig[p.id]===picSig(p)){im=old.cloneNode();}else im=imgOf(thumb(p));
+      b.appendChild(im);b.insertAdjacentHTML('beforeend',`<span>${p.name}</span>`);onTap(b,()=>{tone(560);playSpot(p)});grid.appendChild(b)}
+    if(i<list.length)setTimeout(step,0)})();
+  setScore(S.dstars||0);speak('어떤 그림에서 찾을까?');
+}
+function playSpot(p){
+  done.hidden=true;clearTimers();const k=[1,2,3][S.level]||2;
   const ids=shuffle(regIds(p).filter(id=>!/^sc(Sky|Ground|Sea|Water|Sand)$/.test(id)&&!/Hub$|Light|Siren|SL$|SR$/.test(id))).slice(0,k);
   const a=thumb(p),b=thumb(p);
   ids.forEach(id=>{const base=a.querySelector(`[data-id="${id}"]`).style.fill,choices=AUTO.filter(c=>!base.includes(c.slice(1).toLowerCase())&&base!==c);
@@ -2999,6 +3013,8 @@ $('sClose').addEventListener('click',()=>{settings.hidden=true});
 settings.addEventListener('click',e=>{if(e.target===settings)settings.hidden=true});
 
 buildPalette();buildTray();render();
+/* 앱을 켜면 메인 화면(놀이·그림 고르기)부터 */
+setTimeout(()=>{try{openPicker();const pk=$('picks');pk.scrollTop=0;(pk.closest('.sheet,.pbox')||pk.parentElement).scrollTop=0}catch(e){}},60);
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
@@ -3022,7 +3038,7 @@ buildPalette();buildTray();render();
   addEventListener('appinstalled',()=>{btn.hidden=true});
   if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   /* 새 버전 확인: 앱이 열리거나 다시 화면에 나올 때 */
-  const APP_V="21";
+  const APP_V="22";
   function checkUpdate(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
       if(!j||j.v===APP_V)return;
