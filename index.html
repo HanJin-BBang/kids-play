@@ -734,7 +734,7 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
     <div class="picker-head"><h2>어른 설정</h2><button class="close" id="sClose" type="button" aria-label="닫기">✕</button></div>
     <div class="levels" id="levels"></div>
     <div id="limitBox"></div>
-    <p class="parent-note">단계는 이 기기에 저장돼요. 둘째가 쓸 때는 2~3세로 바꿔 주세요. <b style="font-weight:400;color:var(--ink)">앱 버전 19</b></p>
+    <p class="parent-note">단계는 이 기기에 저장돼요. 둘째가 쓸 때는 2~3세로 바꿔 주세요. <b style="font-weight:400;color:var(--ink)">앱 버전 20</b></p>
   </div>
 </div>
 <div class="picker" id="share" hidden>
@@ -1928,8 +1928,11 @@ async function openOld(o){
   const lc=document.createElement('canvas');lc.width=W;lc.height=H;const lx=lc.getContext('2d',{willReadFrequently:true});
   lx.fillStyle='#fff';lx.fillRect(0,0,W,H);lx.imageSmoothingQuality='high';lx.drawImage(img,0,0,W,H);
   let px;try{px=lx.getImageData(0,0,W,H)}catch(e){g.querySelector('.ob-load').textContent='이 그림은 지금 칠할 수 없어요.';return}
-  const d=px.data,line=new Uint8Array(N),ink=lx.createImageData(W,H),id=ink.data;
-  for(let i=0,j=0;i<N;i++,j+=4){const l=d[j]*.3+d[j+1]*.59+d[j+2]*.11;if(l<170)line[i]=1;const a=Math.max(0,Math.min(255,(235-l)*1.6));id[j]=id[j+1]=id[j+2]=34;id[j+3]=a}
+  const d=px.data,line=new Uint8Array(N);
+  for(let i=0,j=0;i<N;i++,j+=4){const l=d[j]*.3+d[j+1]*.59+d[j+2]*.11;if(l<170)line[i]=1}
+  /* 선은 원래 크기에서 투명하게 만들어 부드럽게 확대해 덮어요 */
+  const w0=img.naturalWidth,h0=img.naturalHeight,ic=document.createElement('canvas');ic.width=w0;ic.height=h0;const ix=ic.getContext('2d');ix.fillStyle='#fff';ix.fillRect(0,0,w0,h0);ix.drawImage(img,0,0);
+  const ink=ix.getImageData(0,0,w0,h0),id=ink.data;for(let j=0;j<id.length;j+=4){const l=id[j]*.3+id[j+1]*.59+id[j+2]*.11;id[j+3]=Math.max(0,Math.min(255,(245-l)*1.25));id[j]=id[j+1]=id[j+2]=34}ix.putImageData(ink,0,0);
   /* 선 사이 작은 틈은 막아요(두껍게 만든 선으로 칸 나누기) */
   const R=Math.max(1,Math.round(k*.9)),wall=new Uint8Array(N),tmp=new Uint8Array(N);
   for(let y=0;y<H;y++){let run=-1e9;for(let x=0;x<W;x++){if(line[y*W+x])run=x;tmp[y*W+x]=x-run<=R?1:0}run=1e9;for(let x=W-1;x>=0;x--){if(line[y*W+x])run=x;if(run-x<=R)tmp[y*W+x]=1}}
@@ -1941,7 +1944,7 @@ async function openOld(o){
       if(p>=W&&!wall[p-W]&&!lab[p-W]){lab[p-W]=L;st[sp++]=p-W}if(p<N-W&&!wall[p+W]&&!lab[p+W]){lab[p+W]=L;st[sp++]=p+W}}
     size[L]=cnt}
   const cv=g.querySelector('.ob-cv');cv.width=W;cv.height=H;const cx2=cv.getContext('2d');
-  const inkC=document.createElement('canvas');inkC.width=W;inkC.height=H;inkC.getContext('2d').putImageData(ink,0,0);
+  const inkC=ic;
   const col=cx2.createImageData(W,H),c32=new Uint32Array(col.data.buffer),lc32=new Uint32Array(L+1),own=new Int32Array(N);
   const big=[];for(let i=1;i<=L;i++)if(size[i]>N*.004)big.push(i);
   Object.assign(ob,{W,H,N,lab,wall,size,L,cv,cx:cx2,inkC,col,c32,lc32,own,R,big});
@@ -1956,7 +1959,7 @@ async function openOld(o){
       if(x>0&&own[i-1]>0)n=own[i-1];else if(x<W-1&&own[i+1]>0)n=own[i+1];else if(i>=W&&own[i-W]>0)n=own[i-W];else if(i<N-W&&own[i+W]>0)n=own[i+W];
       if(n){own[i]=-n;c32[i]=lc32[n]||WHITE}}
       for(let i=0;i<N;i++)if(own[i]<0)own[i]=-own[i]}
-    cx2.putImageData(col,0,0);cx2.drawImage(inkC,0,0);
+    cx2.putImageData(col,0,0);cx2.imageSmoothingEnabled=true;cx2.imageSmoothingQuality='high';cx2.drawImage(inkC,0,0,W,H);
   }
   ob.paintAll=paintAll;paintAll();obFit();
   if(!Object.keys(S.ofill[o.id]||{}).length)speak(o.name+'! 색을 골라 콕 눌러 칠해요');
@@ -3019,7 +3022,7 @@ buildPalette();buildTray();render();
   addEventListener('appinstalled',()=>{btn.hidden=true});
   if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   /* 새 버전 확인: 앱이 열리거나 다시 화면에 나올 때 */
-  const APP_V="19";
+  const APP_V="20";
   function checkUpdate(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
       if(!j||j.v===APP_V)return;
