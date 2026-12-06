@@ -136,6 +136,12 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 .pic .fx{pointer-events:none}
 .pic .line{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .pic .dot{fill:var(--ink)}
+.pic .beam{fill:#FFE66D;stroke:none;opacity:0}
+.alive .beam{animation:beam 1.1s ease-in-out infinite alternate}
+@keyframes beam{from{opacity:.12}to{opacity:.7}}
+.pic .flash{fill:#FF5A5F;stroke:none;opacity:0}.pic .flash.b{fill:#3D7BE0}
+.alive .flash{animation:flash .9s steps(1) infinite}.alive .flash.b{animation-delay:-.45s}
+@keyframes flash{0%{opacity:.85}50%{opacity:0}}
 .pic .white{fill:#fff;stroke:var(--ink);stroke-width:5}
 .pic .bubble{fill:#fff;stroke:var(--ink);stroke-width:4}
 .pic g{transform-box:view-box}
@@ -524,6 +530,7 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 .pic g.rollw.jiggle{animation:spin .6s ease-out}
 .pzc-h{grid-column:1/-1;margin:10px 0 0;font-size:20px;color:var(--ink)}.pzc-h small{font-size:13px;font-weight:500;opacity:.65;margin-left:6px}
 .oldpick img.timg{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#fff;min-width:0;max-width:100%;max-height:none;border-radius:10px}.oldpick span{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.oldpick{min-width:0;overflow:hidden}.oldpick img.noimg{opacity:.15}
+.qcredit{margin-top:6px}
 .ob-credit,.pz-credit{margin:0;font-size:12px;opacity:.6;text-align:center}
 .pz-credit{position:absolute;left:0;right:0;bottom:0;pointer-events:none}
 .ob{display:flex;flex-direction:column;gap:10px;width:100%;height:100%;align-self:stretch;min-height:0}
@@ -537,6 +544,38 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 .ob-er{background:repeating-linear-gradient(45deg,#fff 0 6px,#eee 6px 12px)!important}
 .ob-back,.ob-clear{flex:none;border:0;border-radius:14px;padding:10px 14px;font:inherit;font-weight:700;background:#fff;box-shadow:0 2px 8px #0002}
 .spot-rnd .spot-dice{display:grid;place-items:center;aspect-ratio:1;width:100%;max-height:18vh;font-size:min(80px,10vh);background:#FFF4EC;border-radius:12px}
+.rail{width:100%;height:100%;display:grid;place-items:center;min-height:0}
+.railsv{width:100%;height:100%;max-width:100%;max-height:100%;touch-action:manipulation}
+.railsv .rtile{fill:#CFF0A6;stroke:#9BCB6B;stroke-width:3}.railsv .rtile.on{fill:#EAF8D6}
+.railsv .rcell{cursor:pointer}
+.railsv .rbed{stroke:#D9B48A;stroke-width:38;fill:none}
+.railsv .rsleep{stroke:#8B6B4A;stroke-width:7;stroke-linecap:round}
+.railsv .rrail{stroke:#6B6B80;stroke-width:6;fill:none}
+.railsv .rpiece{transition:transform .25s ease}
+.railsv .rpiece.lit .rrail{stroke:#F5A524}.railsv .rpiece.lit .rbed{stroke:#F2D29E}
+.railsv.going .rsmoke{animation:puff .45s ease-in-out infinite alternate}
+@keyframes puff{to{transform:translate(-6px,-6px) scale(1.15)}}
+.mcb{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;width:100%;height:100%;min-height:0;align-self:stretch}
+.mcb-view{min-height:0;display:grid;place-items:center;background:#F4FAFF;border-radius:22px}.mcb-view svg{width:100%;height:100%;max-height:100%}
+.mcb-side{display:flex;flex-direction:column;gap:10px;min-height:0}
+.mcb-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.mcb-tab{flex:1 1 auto;border:0;border-radius:999px;padding:10px 12px;font:inherit;font-weight:800;background:#EEF3F8;color:var(--ink)}
+.mcb-tab[aria-pressed=true]{background:var(--ink);color:#fff}
+.mcb-opts{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;align-content:start;padding:2px}
+.mcb-opts.t2{display:block}
+.mcb-opt{border:0;background:#fff;border-radius:18px;padding:6px;box-shadow:0 0 0 3px #DCE8F2;display:grid;gap:2px;font:inherit;font-weight:700;color:var(--ink)}
+.mcb-opt img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.mcb-opt[aria-pressed=true]{box-shadow:0 0 0 5px var(--accent,#FF9F43)}
+.mcb-h{grid-column:1/-1;margin:8px 0 2px;font-size:17px}
+.mcb-sw{display:flex;flex-wrap:wrap;gap:8px}
+.mcb-c{width:48px;height:48px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #0002;padding:0}
+.mcb-c[aria-pressed=true]{transform:scale(1.15);box-shadow:0 0 0 4px var(--ink)}
+.mcb-go{border:0;border-radius:18px;padding:14px;font:inherit;font-size:22px;font-weight:900;background:#FF9F43;color:#fff;box-shadow:0 4px 0 #D9822B}
+.mcb-fin{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;height:100%;min-height:0}
+.mcb-fin .mcb-view{flex:1;width:min(100%,520px);background:none}.mcb-fin h2{margin:0;font-size:26px}
+.mcb-next{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.mcb-nb{border:0;border-radius:16px;padding:12px 16px;font:inherit;font-size:18px;font-weight:800;background:#fff;box-shadow:0 0 0 3px #DCE8F2}
+@media (orientation:portrait){.mcb{grid-template-columns:1fr;grid-template-rows:minmax(0,.8fr) minmax(0,1.2fr)}}
 .dots .hintbtn{width:auto;height:auto;border:0;border-radius:999px;background:#FFF3C4;padding:6px 14px;font-size:17px;box-shadow:0 3px 0 var(--tool-shadow);margin-left:8px}
 .spot .hintmark{fill:rgba(255,217,61,.18);stroke:#FF9F43;stroke-width:6;stroke-dasharray:14 10;pointer-events:none;animation:hintp .8s ease-in-out infinite alternate}
 @keyframes hintp{to{stroke-width:12;stroke-dashoffset:-24}}
@@ -735,7 +774,7 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
     <div class="picker-head"><h2>어른 설정</h2><button class="close" id="sClose" type="button" aria-label="닫기">✕</button></div>
     <div class="levels" id="levels"></div>
     <div id="limitBox"></div>
-    <p class="parent-note">단계는 이 기기에 저장돼요. 둘째가 쓸 때는 2~3세로 바꿔 주세요. <b style="font-weight:400;color:var(--ink)">앱 버전 22</b></p>
+    <p class="parent-note">단계는 이 기기에 저장돼요. 둘째가 쓸 때는 2~3세로 바꿔 주세요. <b style="font-weight:400;color:var(--ink)">앱 버전 23</b></p>
   </div>
 </div>
 <div class="picker" id="share" hidden>
@@ -1185,7 +1224,74 @@ const SCENE_OF={bearcap:['land',330],elefire:['land',350],rabbitchef:['land',352
   butterfly:['sky'],
   taxi:['land',304],garbage:['land',302],tow:['land',300],camper:['land',304],ktx:['land',296],subway:['land',292],dozer:['land',304],roller:['land',304],balloon:['sky'],yacht:['sea',304],
   trex:['land',336],trike:['land',334],turtle:['land',284],elephant:['land',336],lion:['land',360],penguin:['land',358],house:['land',330],castle:['land',340],robot:['land',362],icecream:['sky'],flower:['land',374],cat:['land',372],dino:['land',356],rabbit:['land',372]};
+
+/* v23 탈것 디테일: 동물 운전사·승객, 전조등 불빛, 번호판, 경광등 반짝임 등 칸을 더해요 */
+let DETAIL,dDrvX;
+{function dDrv(id,x,y,w,h,kind,opt){
+  opt=opt||{};const r=Math.round(opt.r||Math.min(h*.36,w*.3)),cx=Math.round(opt.cx||x+w*.52),cy=Math.round(opt.cy||y+h-r*.95),S='style="stroke-width:4"',k=v=>Math.round(v);
+  let back='',front='',face='';
+  const ex=(sx,sy)=>`<circle class="fx dot" cx="${k(cx+sx*r)}" cy="${k(cy+sy*r)}" r="${Math.max(2,k(r*.12))}"/>`;
+  const eyes=ex(-.36,-.1)+ex(.36,-.1),smile=`<path class="fx line" style="stroke-width:3" d="M${k(cx-.24*r)} ${k(cy+.4*r)} Q${cx} ${k(cy+.6*r)} ${k(cx+.24*r)} ${k(cy+.4*r)}"/>`;
+  if(kind==='bear'||kind==='panda'){back=`<g class="r" data-id="${id}E" ${S}><circle cx="${k(cx-.72*r)}" cy="${k(cy-.72*r)}" r="${k(.34*r)}"/><circle cx="${k(cx+.72*r)}" cy="${k(cy-.72*r)}" r="${k(.34*r)}"/></g>`;
+    if(kind==='panda')front=`<g class="r" data-id="${id}P" ${S}><ellipse cx="${k(cx-.36*r)}" cy="${k(cy-.08*r)}" rx="${k(.22*r)}" ry="${k(.28*r)}"/><ellipse cx="${k(cx+.36*r)}" cy="${k(cy-.08*r)}" rx="${k(.22*r)}" ry="${k(.28*r)}"/></g>`;
+    else front=`<ellipse class="r" data-id="${id}M" ${S} cx="${cx}" cy="${k(cy+.36*r)}" rx="${k(.4*r)}" ry="${k(.28*r)}"/>`;face=eyes+`<circle class="fx dot" cx="${cx}" cy="${k(cy+.26*r)}" r="${Math.max(2,k(r*.13))}"/>`}
+  else if(kind==='cat'){back=`<g class="r" data-id="${id}E" ${S}><path d="M${k(cx-.9*r)} ${k(cy-.3*r)} L${k(cx-.7*r)} ${k(cy-1.15*r)} L${k(cx-.18*r)} ${k(cy-.86*r)} Z"/><path d="M${k(cx+.9*r)} ${k(cy-.3*r)} L${k(cx+.7*r)} ${k(cy-1.15*r)} L${k(cx+.18*r)} ${k(cy-.86*r)} Z"/></g>`;face=eyes+smile}
+  else if(kind==='rabbit'){back=`<g class="r" data-id="${id}E" ${S}><ellipse cx="${k(cx-.36*r)}" cy="${k(cy-1.2*r)}" rx="${k(.22*r)}" ry="${k(.58*r)}"/><ellipse cx="${k(cx+.36*r)}" cy="${k(cy-1.2*r)}" rx="${k(.22*r)}" ry="${k(.58*r)}"/></g>`;face=eyes+smile}
+  else if(kind==='dog'){front=`<g class="r" data-id="${id}E" ${S}><ellipse cx="${k(cx-.92*r)}" cy="${k(cy+.05*r)}" rx="${k(.28*r)}" ry="${k(.55*r)}"/><ellipse cx="${k(cx+.92*r)}" cy="${k(cy+.05*r)}" rx="${k(.28*r)}" ry="${k(.55*r)}"/></g><ellipse class="r" data-id="${id}M" ${S} cx="${cx}" cy="${k(cy+.36*r)}" rx="${k(.38*r)}" ry="${k(.27*r)}"/>`;face=eyes+`<circle class="fx dot" cx="${cx}" cy="${k(cy+.26*r)}" r="${Math.max(2,k(r*.13))}"/>`}
+  else if(kind==='pig'){back=`<g class="r" data-id="${id}E" ${S}><path d="M${k(cx-.85*r)} ${k(cy-.4*r)} L${k(cx-.78*r)} ${k(cy-1.02*r)} L${k(cx-.3*r)} ${k(cy-.85*r)} Z"/><path d="M${k(cx+.85*r)} ${k(cy-.4*r)} L${k(cx+.78*r)} ${k(cy-1.02*r)} L${k(cx+.3*r)} ${k(cy-.85*r)} Z"/></g>`;
+    front=`<ellipse class="r" data-id="${id}M" ${S} cx="${cx}" cy="${k(cy+.3*r)}" rx="${k(.34*r)}" ry="${k(.24*r)}"/>`;face=eyes+ex(-.12,.3)+ex(.12,.3)}
+  else if(kind==='frog'){back=`<g class="r" data-id="${id}E" ${S}><circle cx="${k(cx-.48*r)}" cy="${k(cy-.78*r)}" r="${k(.36*r)}"/><circle cx="${k(cx+.48*r)}" cy="${k(cy-.78*r)}" r="${k(.36*r)}"/></g>`;
+    face=ex(-.48,-.78)+ex(.48,-.78)+`<path class="fx line" style="stroke-width:3" d="M${k(cx-.45*r)} ${k(cy+.25*r)} Q${cx} ${k(cy+.65*r)} ${k(cx+.45*r)} ${k(cy+.25*r)}"/>`}
+  const cheek=kind==='frog'?'':`<g class="r" data-id="${id}C" style="stroke-width:3"><circle cx="${k(cx-.62*r)}" cy="${k(cy+.22*r)}" r="${k(.14*r)}"/><circle cx="${k(cx+.62*r)}" cy="${k(cy+.22*r)}" r="${k(.14*r)}"/></g>`;
+  return `<g class="bob">${back}<circle class="r" data-id="${id}" ${S} cx="${cx}" cy="${cy}" r="${r}"/>${front}${cheek}${face}</g>`;
+}
+const beamR=(x,y)=>`<path class="fx beam" d="M${x} ${y-6} L${Math.min(400,x+70)} ${y-26} L${Math.min(400,x+70)} ${y+26} L${x} ${y+6} Z"/>`;
+const beamL=(x,y)=>`<path class="fx beam" d="M${x} ${y-6} L${Math.max(0,x-60)} ${y-24} L${Math.max(0,x-60)} ${y+24} L${x} ${y+6} Z"/>`;
+const flash=(x,y,c2)=>`<circle class="fx flash" cx="${x}" cy="${y}" r="16"/>`+(c2?`<circle class="fx flash b" cx="${x}" cy="${y}" r="16"/>`:'');
+const R=(id,x,y,w,h,rx)=>`<rect class="r" data-id="${id}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx||4}"/>`;
+const C=(id,cx,cy,r)=>`<circle class="r" data-id="${id}" cx="${cx}" cy="${cy}" r="${r}"/>`;
+const P=(id,d)=>`<path class="r" data-id="${id}" d="${d}"/>`;
+const plate=(id,x,y,w)=>(w=w||36,R(id,x,y,w,16,3)+`<path class="fx line" style="stroke-width:2.5" d="M${x+7} ${y+8} L${x+w-7} ${y+8}"/>`);
+dDrvX=dDrv;DETAIL={
+  car:()=>dDrv('carDrv',213,134,71,46,'cat')+R('carBump',350,244,16,14)+R('carTail',48,204,10,20,3)+plate('carPlate',52,228,30)+R('carHandle',222,206,22,7,3)+beamR(358,218),
+  train:()=>dDrv('tDrv',268,152,54,46,'bear')+P('tCatch','M58 248 L58 284 L30 284 Z')+C('tLamp',70,214,11)+`<g class="r" data-id="tBand"><rect x="118" y="200" width="12" height="82"/><rect x="182" y="200" width="12" height="82"/></g>`+P('tBell','M190 200 Q204 176 218 200 Z')+beamL(58,214),
+  bus:()=>dDrv('busDrv',298,140,58,62,'dog')+dDrv('busP1',62,140,56,56,'rabbit',{r:14})+dDrv('busP2',118,140,56,56,'panda',{r:14})+dDrv('busP3',176,140,56,56,'frog',{r:14})+R('busSign',58,124,62,12,3)+beamR(361,256),
+  fire:()=>dDrv('ftDrv',266,156,72,50,'dog')+C('ftReel',100,231,20)+`<circle class="fx white" cx="100" cy="231" r="7"/>`+C('ftLight',352,260,8)+`<g class="r" data-id="ftHose"><rect x="150" y="214" width="12" height="36" rx="5"/><rect x="176" y="214" width="12" height="36" rx="5"/></g>`+beamR(360,260)+flash(293,128,1),
+  dump:()=>dDrv('dkDrv',262,166,72,44,'bear')+`<g class="r" data-id="dkRocks"><circle cx="98" cy="116" r="11"/><circle cx="150" cy="113" r="13"/><circle cx="196" cy="118" r="9"/></g>`+R('dkBand',44,178,184,14,2)+C('dkLight',354,228,7)+beamR(361,228),
+  digger:()=>dDrv('exDrv',160,122,78,48,'frog')+R('exStripe',70,214,182,12,2)+C('exBeacon',200,100,8)+flash(200,100),
+  police:()=>dDrv('pcDrv',213,134,71,46,'dog')+C('pcLight',350,224,9)+plate('pcPlate',52,240,30)+P('pcStar','M178 186 L183 198 L196 198 L186 206 L190 218 L178 211 L166 218 L170 206 L160 198 L173 198 Z')+beamR(359,224)+flash(190,106)+`<circle class="fx flash b" cx="222" cy="106" r="16"/>`,
+  tractor:()=>dDrv('trDrv',122,134,64,56,'pig')+C('trLight',346,228,8)+R('trGrill',334,240,14,26,3)+`<g class="r" data-id="trHay"><rect x="8" y="276" width="52" height="46" rx="8"/></g><path class="fx line" style="stroke-width:3" d="M14 290 L54 290 M14 306 L54 306"/>`+beamR(354,228),
+  plane:()=>dDrv('pDrv',314,180,48,26,'bear',{r:10,cx:330,cy:196})+R('pStripe',96,214,226,8,3)+`<ellipse class="r" data-id="pEngine" cx="206" cy="252" rx="24" ry="11"/>`+C('pLogo',88,146,12)+`<circle class="fx flash" cx="208" cy="304" r="9"/>`,
+  heli:()=>dDrv('hDrv',204,168,80,52,'cat')+R('hDoor',130,196,54,50,8)+C('hLight',276,258,7)+R('hStripe',40,204,56,8,2)+`<circle class="fx flash" cx="25" cy="204" r="9"/>`,
+  boat:()=>dDrv('sDrv',116,198,146,52,'dog',{r:15,cx:254,cy:184})+C('sRing',300,276,14)+`<circle class="fx white" cx="300" cy="276" r="6"/>`+P('sAnchor','M82 262 L90 262 L90 284 Q98 284 102 276 L106 280 Q100 294 86 294 Q72 294 66 280 L70 276 Q74 284 82 284 Z')+R('sStripe',96,250,190,8,2),
+  rocket:()=>dDrv('rDrv',173,153,54,54,'cat',{r:15,cx:200,cy:186})+R('rBand',150,234,100,12,2)+P('rFlameIn','M188 282 Q200 318 212 282 Z')+`<g class="r" data-id="rBolts"><circle cx="166" cy="128" r="5"/><circle cx="234" cy="128" r="5"/><circle cx="166" cy="216" r="5"/><circle cx="234" cy="216" r="5"/></g>`,
+  ambulance:()=>dDrv('amDrv',266,174,70,44,'panda')+R('amTail',42,190,8,22,3)+plate('amPlate',176,248)+beamR(361,250)+flash(214,110,1),
+  mixer:()=>dDrv('mxDrv',276,172,60,40,'frog')+C('mxBeacon',306,150,8)+R('mxTank',196,226,46,18,6)+beamR(360,232)+flash(306,150),
+  crane:()=>dDrv('crDrv',284,182,56,40,'bear')+R('crWeight',172,218,30,30,3)+C('crBeacon',314,160,7)+`<g class="r" data-id="crLegs"><rect x="36" y="268" width="14" height="30"/><rect x="232" y="268" width="14" height="30"/></g>`+beamR(360,238)+flash(314,160),
+  forklift:()=>dDrv('fkDrv',160,102,36,40,'dog',{r:16,cx:180,cy:120})+R('fkBox2',34,150,52,46,3)+R('fkStripe',120,212,150,12,2)+C('fkBeacon',232,80,7)+flash(232,80),
+  moto:()=>`<g class="bob"><path class="r" data-id="moRider" d="M152 180 Q146 150 166 134 L196 134 Q206 150 204 180 Z"/><path class="r" data-id="moArm" d="M190 144 L268 158 L264 170 L186 158 Z"/><circle class="r" data-id="moHelmet" cx="182" cy="112" r="24"/><path class="r" data-id="moVisor" d="M184 102 L208 102 Q210 120 198 124 L184 124 Z"/></g>`+beamR(331,156),
+  sub:()=>dDrv('suDrv',186,196,36,36,'cat',{r:12,cx:204,cy:217})+C('suLight',346,222,8)+P('suFin','M190 104 L170 84 L224 84 L232 104 Z')+beamR(354,222),
+  taxi:()=>dDrv('txDrv',213,134,71,46,'cat')+`<g class="r" data-id="txCheck"><rect x="70" y="214" width="12" height="9"/><rect x="82" y="223" width="12" height="9"/><rect x="94" y="214" width="12" height="9"/><rect x="106" y="223" width="12" height="9"/><rect x="118" y="214" width="12" height="9"/></g>`+plate('txPlate',52,238,30)+R('txHandle',222,200,22,7,3)+beamR(360,244),
+  garbage:()=>dDrv('gtDrv',266,164,70,44,'bear')+`<g class="r" data-id="gtBags"><ellipse cx="72" cy="112" rx="16" ry="11"/><ellipse cx="104" cy="108" rx="13" ry="10"/></g>`+C('gtBeacon',300,142,7)+beamR(360,240)+flash(300,142),
+  tow:()=>dDrv('ttDrv',236,164,82,44,'dog')+R('ttStripe',222,226,122,12,2)+C('ttFront',338,240,7)+beamR(345,240)+flash(267,140,1),
+  camper:()=>dDrv('cmDrv',286,130,58,60,'bear')+dDrv('cmPax',154,136,74,54,'rabbit',{r:16})+P('cmAwning','M150 126 L232 126 L240 140 L142 140 Z')+C('cmLight',354,246,8)+beamR(362,246),
+  ktx:()=>dDrv('ktP1',60,170,60,30,'cat',{r:11,cx:80,cy:189})+dDrv('ktP2',130,170,60,30,'rabbit',{r:11,cx:150,cy:189})+dDrv('ktP3',200,170,60,30,'bear',{r:11,cx:220,cy:189})+dDrv('ktP4',260,170,60,30,'pig',{r:11,cx:286,cy:189})+beamR(370,222),
+  subway:()=>dDrv('sbP1',48,140,56,52,'rabbit',{r:15})+dDrv('sbP2',174,140,52,52,'panda',{r:15})+dDrv('sbP3',296,140,56,52,'cat',{r:15})+C('sbLight',354,240,7)+beamR(361,240),
+  dozer:()=>dDrv('bdDrv',162,132,64,46,'frog')+C('bdBeacon',194,110,8)+R('bdStripe',100,206,168,12,2)+flash(194,110),
+  roller:()=>dDrv('rrDrv',126,122,68,40,'pig')+C('rrBeacon',160,80,7)+R('rrStripe',92,198,156,12,2)+flash(160,80),
+  balloon:()=>dDrv('hbP1',174,276,52,24,'bear',{r:11,cx:190,cy:292})+dDrv('hbP2',174,276,52,24,'rabbit',{r:11,cx:212,cy:292})+`<ellipse class="r" data-id="hbTop" cx="200" cy="58" rx="28" ry="12"/>`,
+  yacht:()=>dDrv('ybDrv',280,226,40,30,'dog',{r:13,cx:300,cy:244})+C('ybRing',110,280,9)+P('ybFish','M330 340 Q350 322 370 340 Q350 358 330 340 Z M330 340 L318 330 L318 350 Z')
+};
+}
+function addDetail(p){
+  const f=DETAIL[p.id];if(!f)return;let s=p.svg;const tag=`<g class="${p.id}"`;let a=s.indexOf(tag),end=-1;
+  if(a>=0){const re=/<g\b|<\/g>/g;re.lastIndex=a;let d=0,m;while((m=re.exec(s))){if(m[0]==='</g>'){d--;if(d===0){end=m.index;break}}else d++}}
+  if(end<0)end=s.lastIndexOf('</svg>');
+  p.svg=s.slice(0,end)+f()+s.slice(end);
+}
+
 PICS.forEach(p=>{
+  addDetail(p);
   // 바퀴 가운데 흰 원 → 칠할 수 있는 휠 칸
   p.svg=p.svg.replace(/<circle class="r" data-id="(\w+)" cx="(\d+)" cy="(\d+)" r="(\d+)"\/><circle class="fx white" cx="\2" cy="\3" r="(\d+)"\/>/g,
     (m,id,cx,cy,r,h)=>`<circle class="r" data-id="${id}" cx="${cx}" cy="${cy}" r="${r}"/><circle class="r" data-id="${id}Hub" cx="${cx}" cy="${cy}" r="${h}"/>`);
@@ -1197,7 +1303,7 @@ PICS.forEach(p=>{
 const KEY='colorplay.v1',DKEY='colorplay.draw';
 let S={pzn:0,pic:0,color:0,eraser:false,sound:true,fills:{},mode:'color',size:1,rainbow:false,level:1,stars:0,guide:0,paint:'fill',pat:null,paints:{},pdone:{},stickers:{},stk:'star'};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));S.eraser=false}catch(e){}
-if(S.pic>=PICS.length)S.pic=0;
+if(S.pic>=PICS.length+((S.mycars||[]).length))S.pic=0;
 if(S.audio===undefined)S.audio=S.sound===false?0:2;
 ['paints','pdone','stickers'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]={}});if(!['fill','brush','sticker'].includes(S.paint))S.paint='fill';
 const stacks={};
@@ -1271,9 +1377,9 @@ function whistle(){tone(880,.5,0,.12);tone(1046,.5,0,.08)}
 const VSFX={taxi:()=>horn(),garbage:()=>horn(),camper:()=>horn(),dozer:()=>horn(),roller:()=>horn(),tow:()=>siren(),ktx:()=>whistle(),subway:()=>{tone(660,.35,0,.14);tone(523,.45,.4,.14)},balloon:()=>{tone(120,.6,0,.12)},yacht:()=>{tone(147,.9,0,.18);tone(196,.9,0,.1)},trex:()=>roar(),trike:()=>roar(),lion:()=>roar(),elephant:()=>{tone(330,.5,0,.14);tone(440,.5,0,.1)},penguin:()=>{tone(700,.1,0,.12);tone(700,.1,.2,.12)},castle:()=>{[523,659,784,1047].forEach((n,i)=>tone(n,.2,i*.15,.16))},robot:()=>{tone(880,.08,0,.12);tone(660,.08,.12,.12);tone(990,.12,.24,.12)},icecream:()=>{tone(1046,.15,0,.12);tone(1318,.2,.15,.12)},house:()=>{tone(784,.25,0,.12);tone(659,.35,.3,.12)},ambulance:siren,mixer:horn,crane:horn,forklift:()=>{tone(1000,.12,0,.1);tone(1000,.12,.3,.1)},moto:()=>{for(let i=0;i<8;i++)tone(80+i*12,.1,i*.09,.2)},sub:()=>{for(let i=0;i<6;i++)tone(400+Math.random()*300,.06,i*.12,.1)},car:horn,bus:horn,dump:horn,digger:horn,tractor:horn,fire:siren,police:siren,train:whistle,boat:()=>{tone(147,.9,0,.18);tone(196,.9,0,.1)},rocket:()=>{tone(160,1,0,.16);tone(220,1,.15,.1)},duck:()=>{tone(620,.1,0,.14);tone(620,.1,.18,.14)}};
 
 /* 놀이 공통 */
-const GAME_MODES=['oldbook','count','hangul','signal','quiz','match','book','album','puzzle','shadow','spot','wash','garage','drive','videos'];
-const GAME_TITLE={oldbook:'옛 그림책 색칠',count:'몇 개일까?',hangul:'첫소리 찾기',signal:'신호등 놀이',quiz:'소리 맞히기',match:'짝 맞추기',book:'그림책',album:'내 그림첩',puzzle:'조각 퍼즐',shadow:'그림자 찾기',spot:'다른 곳 찾기',wash:'세차장',garage:'정비소',drive:'운전하기',videos:'영상 보기'};
-const GAME_HINT={oldbook:'색을 고르고 칸을 콕!',count:'하나씩 콕 눌러 세어요',hangul:'글자로 시작하는 그림을 찾아요',signal:'신호등을 콕! 신호를 바꿔요',quiz:'소리를 듣고 그림을 콕!',match:'똑같은 그림 두 장을 찾아요',book:'책장을 넘겨요',album:'내가 칠한 그림이 모여 있어요',puzzle:'조각을 끌어서 맞춰요',shadow:'누구의 그림자일까?',spot:'두 그림에서 다른 곳을 콕!',wash:'문질러서 깨끗하게!',garage:'고장 난 곳을 하나씩 고쳐요',drive:'길을 따라 운전해요',videos:'진짜 탈것과 동물을 봐요'};
+const GAME_MODES=['build','rail','oldbook','count','hangul','signal','quiz','match','book','album','puzzle','shadow','spot','wash','garage','drive','videos'];
+const GAME_TITLE={build:'내 차 만들기',rail:'기찻길 잇기',oldbook:'옛 그림책 색칠',count:'몇 개일까?',hangul:'첫소리 찾기',signal:'신호등 놀이',quiz:'소리 맞히기',match:'짝 맞추기',book:'그림책',album:'내 그림첩',puzzle:'조각 퍼즐',shadow:'그림자 찾기',spot:'다른 곳 찾기',wash:'세차장',garage:'정비소',drive:'운전하기',videos:'영상 보기'};
+const GAME_HINT={build:'골라서 나만의 차를 만들어요',rail:'조각을 콕! 돌려서 이어요',oldbook:'색을 고르고 칸을 콕!',count:'하나씩 콕 눌러 세어요',hangul:'글자로 시작하는 그림을 찾아요',signal:'신호등을 콕! 신호를 바꿔요',quiz:'소리를 듣고 그림을 콕!',match:'똑같은 그림 두 장을 찾아요',book:'책장을 넘겨요',album:'내가 칠한 그림이 모여 있어요',puzzle:'조각을 끌어서 맞춰요',shadow:'누구의 그림자일까?',spot:'두 그림에서 다른 곳을 콕!',wash:'문질러서 깨끗하게!',garage:'고장 난 곳을 하나씩 고쳐요',drive:'길을 따라 운전해요',videos:'진짜 탈것과 동물을 봐요'};
 const rnd=n=>Math.floor(Math.random()*n);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const AUTO=['#F2545B','#FFD93D','#FF9F43','#5BC27A','#9B6BE0','#FF8FC1','#3D7BE0','#A8714A'];
@@ -1304,23 +1410,53 @@ function meow(){tone(620,.35,0,.12);tone(520,.3,.32,.1)}
 function roar(){tone(90,.6,0,.24);tone(130,.6,0,.16)}
 
 /* 소리 맞히기 */
+
+/* 진짜 소리 (위키미디어 공용, 자유 라이선스): [경로, 시작 초, 길이 초, 만든 사람, 라이선스]. 못 받으면 만든 소리로 */
+const REAL={train:['5/51/WWS_SteamWhistle.ogg',.5,6,'Work With Sounds / Konrad Gutkowski','CC BY 4.0'],
+  ktx:['7/7a/WWS_Signalhorntrainhorn.ogg',.2,4,'Work With Sounds / Konrad Gutkowski','CC BY 4.0'],
+  fire:['4/47/WWS_Fireenginesiren.ogg',.8,5,'Work With Sounds / Konrad Gutkowski','CC BY 4.0'],
+  police:['7/76/WWS_Policecarsiren.ogg',.3,5,'Work With Sounds / Konrad Gutkowski','CC BY 4.0'],
+  heli:['c/c6/Helicopter_over_a_lake.ogg',4,5,'ezwa','퍼블릭 도메인'],
+  boat:['0/07/Cruise_ship_Albatros_ship_horn.ogg',5.3,4,'Tvabutzku1234','CC0'],
+  rocket:['e/e8/Discovery_-_STS-41D_Liftoff.mp3',0,6,'NASA','퍼블릭 도메인'],
+  tractor:['1/1a/WWS_JohnDeereTractor.ogg',3,5,'Work With Sounds / Werstas','CC BY 4.0'],
+  moto:['7/79/Kawasaki_ER-5.oga',6,4,'OllemanW','CC BY-SA 3.0'],
+  duck:['f/f3/Mudchute_duck_2.ogg',0,1.5,'Secretlondon','CC BY-SA 3.0'],
+  cat:['6/6b/Meow_of_a_pleading_cat.oga',.1,1.4,'Heismark','퍼블릭 도메인'],
+  elephant:['4/40/Elephant_voice_-_trumpeting.ogg',0,1.4,'தகவலுழவன்','CC0']};
+const realBuf={},realBusy={};
+function realLoad(id){const r=REAL[id];if(!r||realBuf[id]||realBusy[id]||!ac)return;realBusy[id]=1;
+  fetch(WM+r[0]).then(x=>{if(!x.ok)throw 0;return x.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).then(buf=>{
+    /* 소리 크기를 고르게: 구간의 평균 세기를 맞춤 */
+    const d=buf.getChannelData(0),a=Math.floor(r[1]*buf.sampleRate),z=Math.min(d.length,a+Math.floor(r[2]*buf.sampleRate));let sum=0,pk=0;
+    for(let i=a;i<z;i+=4){sum+=d[i]*d[i];pk=Math.max(pk,Math.abs(d[i]))}const rms=Math.sqrt(sum/Math.max(1,(z-a)/4));
+    realBuf[id]={buf,g:Math.min(.32/Math.max(rms,.005),.95/Math.max(pk,.01))}}).catch(()=>{}).finally(()=>{realBusy[id]=0})}
+function realPreload(ids){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();(ids||Object.keys(REAL)).forEach(realLoad)}catch(e){}}
+function playReal(id){const r=REAL[id],b=realBuf[id];if(!r||!b||!(S.audio>0)||!ac)return 0;
+  const src=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime,v=b.g*.5;src.buffer=b.buf;src.connect(g);g.connect(out());
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.setValueAtTime(v,t+r[2]-.35);g.gain.linearRampToValueAtTime(0,t+r[2]);
+  src.start(t,r[1],r[2]+.05);return r[2]}
+const realCredit=id=>{const r=REAL[id];return r?`소리: ${r[3]} · ${r[4]} · 위키미디어 공용`:''};
 const QUIZ=[
   {id:'car',word:'빵빵',fx:()=>horn()},{id:'train',word:'칙칙폭폭',fx:()=>whistle()},{id:'fire',word:'삐뽀삐뽀',fx:()=>siren(),delay:2100},
   {id:'boat',word:'뿌우',fx:()=>VSFX.boat()},{id:'heli',word:'두두두두',fx:heliSnd},{id:'duck',word:'꽥꽥',fx:()=>VSFX.duck()},
   {id:'cat',word:'야옹',fx:meow},{id:'dino',word:'크앙',fx:roar},{id:'rocket',word:'셋, 둘, 하나, 발사',fx:()=>VSFX.rocket(),delay:1200},
-  {id:'moto',word:'부르릉',fx:()=>VSFX.moto()},{id:'forklift',word:'삐삐',fx:()=>VSFX.forklift()},{id:'sub',word:'보글보글',fx:()=>VSFX.sub()},{id:'lion',word:'어흥',fx:roar},{id:'whale',word:'푸우우',fx:()=>{tone(150,.8,0,.2);tone(110,.9,.3,.16)},delay:1300},{id:'trex',word:'크아앙',fx:roar},{id:'elephant',word:'뿌우우',fx:()=>VSFX.elephant()},{id:'robot',word:'삐빅',fx:()=>VSFX.robot()}];
+  {id:'moto',word:'부르릉',fx:()=>VSFX.moto()},{id:'forklift',word:'삐삐',fx:()=>VSFX.forklift()},{id:'sub',word:'보글보글',fx:()=>VSFX.sub()},{id:'lion',word:'어흥',fx:roar},{id:'whale',word:'푸우우',fx:()=>{tone(150,.8,0,.2);tone(110,.9,.3,.16)},delay:1300},{id:'trex',word:'크아앙',fx:roar},{id:'elephant',word:'뿌우우',fx:()=>VSFX.elephant()},{id:'robot',word:'삐빅',fx:()=>VSFX.robot()},
+  {id:'police',word:'애앵애앵',fx:()=>siren(),g:'siren'},{id:'tractor',word:'털털털',fx:()=>{for(let i=0;i<8;i++)tone(90,.07,i*.12,.2)}},{id:'ktx',word:'빠아앙',fx:()=>whistle(),g:'train'}];
+QUIZ.forEach(q=>{if(q.id==='fire')q.g='siren';if(q.id==='train')q.g='train'});
 let quiz={ans:null,last:null,lock:false};
 function startQuiz(){
   const n=[2,3,4][S.level]||3,pool=QUIZ.filter(q=>q.id!==quiz.last),ans=pool[rnd(pool.length)];
   quiz={ans,last:ans.id,lock:false};
-  const opts=shuffle([ans,...shuffle(QUIZ.filter(q=>q!==ans)).slice(0,n-1)]);
-  const g=$('game');g.innerHTML=`<button class="listen" id="listen" type="button">${SPK}<span>다시 듣기</span></button><div class="choices n${n}" style="--n:${n}"></div>`;
+  const opts=[ans];for(const q of shuffle(QUIZ.filter(q=>q!==ans))){if(opts.length>=n)break;if(q.g&&opts.some(o=>o.g===q.g))continue;opts.push(q)}shuffle(opts);realPreload();
+  const g=$('game');g.innerHTML=`<button class="listen" id="listen" type="button">${SPK}<span>다시 듣기</span></button><div class="choices n${n}" style="--n:${n}"></div><p class="ob-credit qcredit"></p>`;
   const box=g.querySelector('.choices');
   opts.forEach(q=>{const p=PICS.find(x=>x.id===q.id),b=document.createElement('button');b.type='button';b.className='qcard';b.setAttribute('aria-label',p.name);
     b.appendChild(thumb(p));onTap(b,()=>pickQuiz(b,q,p));box.appendChild(b)});
-  onTap($('listen'),playQuiz);setScore(S.qstars||0);later(playQuiz,600);
+  onTap($('listen'),playQuiz);setScore(S.qstars||0);
+  const id=ans.id;let w=0;const wait=()=>{if(quiz.ans&&quiz.ans.id===id&&S.mode==='quiz'){if(realBuf[id]||!REAL[id]||w>=1800||!navigator.onLine)playQuiz();else{w+=150;later(wait,150)}}};later(wait,600);
 }
-function playQuiz(){if(!quiz.ans)return;quiz.ans.fx();later(()=>speak(quiz.ans.word+'!'),quiz.ans.delay||900)}
+function playQuiz(){if(!quiz.ans)return;const a=quiz.ans,len=playReal(a.id);if(!len)a.fx();const c=document.querySelector('.qcredit');if(c)c.textContent=len?realCredit(a.id):'';later(()=>speak(a.word+'!'),len?Math.min(len,3.2)*1000:(a.delay||900))}
 function pickQuiz(b,q,p){
   if(quiz.lock)return;
   if(q===quiz.ans){quiz.lock=true;b.classList.add('right');b.querySelector('svg').classList.add('alive');
@@ -1759,6 +1895,9 @@ function startPuzzle(){
     b.appendChild(imgOf(it.art?thumbFrom(it.p,it.art.f||{},it.art.pt||{},it.art.st||[],false):thumb(it.p)));
     b.insertAdjacentHTML('beforeend',`<span>${it.mine?'내 그림 · ':''}${it.p.name}</span>`);
     onTap(b,()=>{tone(560);playPuzzle(it.p,it.art)});grid.appendChild(b)});
+  grid.insertAdjacentHTML('beforeend','<h4 class="pzc-h">우주 사진 <small>NASA · 퍼블릭 도메인</small></h4>');
+  SPACE_PZ.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='pick pzc-pic oldpick';b.appendChild(oldThumb(o,false));
+    b.insertAdjacentHTML('beforeend',`<span>${o.name}</span>`);onTap(b,()=>{tone(560);playPuzzle(o)});grid.appendChild(b)});
   grid.insertAdjacentHTML('beforeend','<h4 class="pzc-h">옛 그림책 그림 <small>100년 넘은 그림책 · 퍼블릭 도메인</small></h4>');
   OLD_PZ.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='pick pzc-pic oldpick';b.appendChild(oldThumb(o,false));
     b.insertAdjacentHTML('beforeend',`<span>${o.name}</span>`);onTap(b,()=>{tone(560);playPuzzle(o)});grid.appendChild(b)});
@@ -1886,8 +2025,18 @@ const OLD_PZ=[
   {id:'oj06',name:'산책하는 오리',f:'b/b3/Jemima6.jpg'},
   {id:'oj20',name:'오리와 강아지',f:'2/20/Jemima20.jpg'},
   {id:'oc01',name:'곰 아저씨와 친구들',f:"thumb/8/80/Johnny_Crow%27s_Garden_-_Took_his_measure_with_a_Tape.png/500px-Johnny_Crow%27s_Garden_-_Took_his_measure_with_a_Tape.png",by:BROOKE}];
-OLD_PZ.forEach(o=>{o.img=WM+o.f;o.old=1});
-const oldCredit=o=>`그림: ${o.by||POTTER} · 퍼블릭 도메인 · 위키미디어 공용`;
+const SPACE_PZ=[
+  {id:'np1',name:'달 탐사 자동차',f:'thumb/e/ed/Apollo15LunarRover.jpg/500px-Apollo15LunarRover.jpg'},
+  {id:'np2',name:'화성 탐사차 큐리오시티',f:'thumb/7/70/Curiosity_selfie_on_Mars.jpg/500px-Curiosity_selfie_on_Mars.jpg'},
+  {id:'np3',name:'화성 탐사차 퍼서비어런스',f:'thumb/0/01/PIA24836_Perseverance%27s_Selfie_at_Rochette.jpg/500px-PIA24836_Perseverance%27s_Selfie_at_Rochette.jpg'},
+  {id:'np4',name:'로켓 발사',f:'thumb/1/16/Apollo_11_Launch_-_GPN-2000-000630.jpg/500px-Apollo_11_Launch_-_GPN-2000-000630.jpg'},
+  {id:'np5',name:'우주왕복선',f:'thumb/4/41/Space_Shuttle_Columbia_launching.jpg/500px-Space_Shuttle_Columbia_launching.jpg'},
+  {id:'np6',name:'우주정거장',f:'thumb/0/04/International_Space_Station_after_undocking_of_STS-132.jpg/500px-International_Space_Station_after_undocking_of_STS-132.jpg'},
+  {id:'np7',name:'우주를 나는 우주인',f:'thumb/9/91/Bruce_McCandless_II_during_EVA_in_1984.jpg/500px-Bruce_McCandless_II_during_EVA_in_1984.jpg'},
+  {id:'np8',name:'우리 지구',f:'thumb/9/97/The_Earth_seen_from_Apollo_17.jpg/500px-The_Earth_seen_from_Apollo_17.jpg'}];
+SPACE_PZ.forEach(o=>o.credit='사진: NASA · 퍼블릭 도메인 · 위키미디어 공용');
+OLD_PZ.forEach(o=>{o.img=WM+o.f;o.old=1});SPACE_PZ.forEach(o=>{o.img=WM+o.f;o.old=1});
+const oldCredit=o=>o.credit||`그림: ${o.by||POTTER} · 퍼블릭 도메인 · 위키미디어 공용`;
 /* 위키미디어 그림은 CORS 허용 → crossOrigin으로 받아야 색칠(픽셀 읽기)이 돼요. 앱 저장소(sw)에도 같은 방식으로 저장 */
 function loadImg(src,cors){return new Promise((res,rej)=>{const im=new Image();if(cors)im.crossOrigin='anonymous';im.decoding='async';im.onload=()=>res(im);im.onerror=rej;im.src=src})}
 function oldThumb(o,cors){const im=new Image();if(cors)im.crossOrigin='anonymous';im.className='timg oldimg';im.alt='';im.draggable=false;im.loading='lazy';im.src=o.img||WM+o.f;im.onerror=()=>im.classList.add('noimg');return im}
@@ -1976,6 +2125,191 @@ async function openOld(o){
   });
   g.querySelector('.ob-clear').addEventListener('click',()=>{S.ofill[o.id]={};ob.cheered=false;save();paintAll();tone(600);speak('새로 칠해요!')});
   console.debug('old color ready',W,H,L,Math.round(performance.now()-t0)+'ms');
+}
+
+/* 기찻길 잇기: 길 조각을 콕 → 90도 돌아가요. 출발역에서 도착역까지 다 이어지면 기차가 달려가요 */
+const RD=[[0,-1],[1,0],[0,1],[-1,0]];/* 0=위 1=오른쪽 2=아래 3=왼쪽 (x,y) */
+let rail=null;
+function railConn(t){if(!t.type)return[];const base=t.type==='S'?[3,1]:[3,2];return base.map(d=>(d+t.rot)%4)}
+function railGen(cols,rows,minLen){
+  for(let tries=0;tries<200;tries++){
+    const r0=Math.floor(Math.random()*rows),seen=new Set(),path=[];
+    const dfs=(c,r)=>{seen.add(c+','+r);path.push([c,r]);if(c===cols-1&&path.length>=minLen&&Math.random()<.7)return true;
+      for(const d of shuffle([0,1,2,3])){const nc=c+RD[d][0],nr=r+RD[d][1];if(nc<0||nr<0||nc>=cols||nr>=rows||seen.has(nc+','+nr))continue;if(dfs(nc,nr))return true}
+      path.pop();return false};
+    if(dfs(0,r0)&&path.length>=minLen)return path;
+  }
+  return [...Array(cols)].map((_,c)=>[c,0]);
+}
+function startRail(){done.hidden=true;rail={round:0};railRound()}
+function railRound(){
+  clearTimers();const L=S.level,gw=$('game');let [cols,rows]=[[3,2],[4,3],[5,4]][L]||[4,3];if(gw.clientHeight>gw.clientWidth*1.15)[cols,rows]=[rows,cols+(L?1:0)];const minLen=[3,5,7][L]||5;
+  const path=railGen(cols,rows,minLen),T=100,PAD=80,W=cols*T+PAD*2,H=rows*T+40;
+  const grid=[...Array(rows)].map(()=>[...Array(cols)].map(()=>({type:null,rot:0,deco:rnd(4)})));
+  path.forEach(([c,r],i)=>{const inD=i===0?3:(dirTo(path[i-1],[c,r])+2)%4,outD=i===path.length-1?1:dirTo([c,r],path[i+1]);const t=grid[r][c];
+    const set=[inD,outD];if((inD+2)%4===outD){t.type='S';t.ok=inD%2===1?0:1}else{t.type='C';for(let k=0;k<4;k++){const b=[(3+k)%4,(2+k)%4];if(b.includes(inD)&&b.includes(outD)){t.ok=k;break}}}
+    t.rot=t.ok;t.path=i});
+  /* 섞기: 2~3세는 두 조각만, 그 위는 모두. 5세 이상은 길 아닌 칸에도 헷갈리는 조각 */
+  const idx=shuffle(path.map((_,i)=>i)).slice(0,L===0?2:path.length);
+  idx.forEach(i=>{const [c,r]=path[i],t=grid[r][c];const opts=[0,1,2,3].filter(k=>t.type==='S'?k%2!==t.ok%2:k!==t.ok);t.rot=opts[rnd(opts.length)]});
+  if(L>=2)grid.forEach(row=>row.forEach(t=>{if(!t.type&&Math.random()<.5){t.type=Math.random()<.5?'S':'C';t.rot=rnd(4);t.fake=1}}));
+  const endR=path[path.length-1][1],startR=path[0][1];
+  rail=Object.assign(rail||{round:0},{cols,rows,T,PAD,W,H,grid,path,startR,endR,lock:false});
+  const g=$('game');g.innerHTML='<div class="rail"></div>';
+  const sv=svgEl('svg',{viewBox:`0 0 ${W} ${H}`,class:'railsv'});g.firstChild.appendChild(sv);rail.sv=sv;
+  sv.appendChild(svgEl('rect',{x:0,y:0,width:W,height:H,rx:24,fill:'#B8E986'}));
+  /* 역: 왼쪽 출발, 오른쪽 도착 */
+  const sy=20+startR*T+T/2,ey=20+endR*T+T/2;
+  sv.insertAdjacentHTML('beforeend',`<g class="rstation"><rect x="10" y="${sy-34}" width="58" height="44" rx="6" fill="#FF9F43" stroke="#2B2D42" stroke-width="4"/><path d="M4 ${sy-32} L39 ${sy-58} L74 ${sy-32} Z" fill="#F2545B" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round"/><rect x="30" y="${sy-22}" width="18" height="32" fill="#BFE6FA" stroke="#2B2D42" stroke-width="3"/>
+    <path d="M0 ${sy+18} L${PAD} ${sy+18}" stroke="#8B6B4A" stroke-width="22"/><path d="M0 ${sy+11} L${PAD} ${sy+11} M0 ${sy+25} L${PAD} ${sy+25}" stroke="#2B2D42" stroke-width="4"/></g>
+    <g class="rstation end"><rect x="${W-68}" y="${ey-34}" width="58" height="44" rx="6" fill="#3D7BE0" stroke="#2B2D42" stroke-width="4"/><path d="M${W-74} ${ey-32} L${W-39} ${ey-58} L${W-4} ${ey-32} Z" fill="#5BC27A" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M${W-39} ${ey-58} L${W-39} ${ey-84} L${W-16} ${ey-76} L${W-39} ${ey-68}" fill="#FFD93D" stroke="#2B2D42" stroke-width="3"/><rect x="${W-48}" y="${ey-22}" width="18" height="32" fill="#BFE6FA" stroke="#2B2D42" stroke-width="3"/>
+    <path d="M${W-PAD} ${ey+18} L${W} ${ey+18}" stroke="#8B6B4A" stroke-width="22"/><path d="M${W-PAD} ${ey+11} L${W} ${ey+11} M${W-PAD} ${ey+25} L${W} ${ey+25}" stroke="#2B2D42" stroke-width="4"/></g>`);
+  /* 출발역·도착역 선로는 칸 가운데 높이로 */
+  sv.querySelectorAll('.rstation path[stroke="#8B6B4A"]').forEach((p,i)=>{const y=i?ey:sy;p.setAttribute('d',i?`M${W-PAD} ${y} L${W} ${y}`:`M0 ${y} L${PAD} ${y}`)});
+  sv.querySelectorAll('.rstation path[stroke-width="4"][stroke="#2B2D42"]').forEach((p,i)=>{const y=i?ey:sy,a=i?W-PAD:0,b=i?W:PAD;p.setAttribute('d',`M${a} ${y-7} L${b} ${y-7} M${a} ${y+7} L${b} ${y+7}`)});
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const t=grid[r][c],x=PAD+c*T,y=20+r*T,cx=x+T/2,cy=y+T/2;
+    const cell=svgEl('g',{class:'rcell'});cell.appendChild(svgEl('rect',{x:x+3,y:y+3,width:T-6,height:T-6,rx:14,class:'rtile'+(t.type?' on':'')}));
+    if(!t.type){cell.insertAdjacentHTML('beforeend',railDeco(t.deco,cx,cy))}
+    else{const p=svgEl('g',{class:'rpiece',style:`transform-origin:${cx}px ${cy}px;transform:rotate(${t.rot*90}deg)`});p.innerHTML=railPiece(t.type,x,y,T);cell.appendChild(p);t.el=p;t.deg=t.rot*90;
+      onTap(cell,()=>railTap(t,cx,cy))}
+    sv.appendChild(cell)}
+  rail.car2=svgEl('g',{class:'rtrain'});rail.car2.innerHTML=railCarSvg();sv.appendChild(rail.car2);
+  rail.train=svgEl('g',{class:'rtrain'});rail.train.innerHTML=railTrainSvg();sv.appendChild(rail.train);
+  railPlace(PAD-24,sy,0);rail.car2.setAttribute('transform',`translate(${PAD-74} ${sy})`);railCheck(true);
+  setSteps(['1','2','3'].map(x=>x+'번'),rail.round);setScore(S.tkstars||0);
+  later(()=>speak(rail.round?'다음 기찻길이에요!':'기찻길 조각을 콕 눌러 돌려서, 기차역까지 이어 주세요!'),300);
+}
+function dirTo(a,b){const dx=b[0]-a[0],dy=b[1]-a[1];return RD.findIndex(([x,y])=>x===dx&&y===dy)}
+function railPiece(type,x,y,T){const cx=x+T/2,cy=y+T/2;
+  if(type==='S')return `<path class="rbed" d="M${x} ${cy} L${x+T} ${cy}"/>${[18,38,58,78].map(o=>`<path class="rsleep" d="M${x+o} ${cy-16} L${x+o} ${cy+16}"/>`).join('')}<path class="rrail" d="M${x} ${cy-9} L${x+T} ${cy-9} M${x} ${cy+9} L${x+T} ${cy+9}"/>`;
+  /* 왼쪽→아래 곡선: 왼쪽 아래 모서리를 중심으로 반지름 50 */
+  const ox=x,oy=y+T,a=(r)=>`M${ox} ${oy-r} A${r} ${r} 0 0 1 ${ox+r} ${oy}`;
+  const sl=[20,45,70].map(d=>{const t=d*Math.PI/180,c=Math.cos(t),s=Math.sin(t);return `<path class="rsleep" d="M${(ox+34*s).toFixed(1)} ${(oy-34*c).toFixed(1)} L${(ox+66*s).toFixed(1)} ${(oy-66*c).toFixed(1)}"/>`}).join('');
+  return `<path class="rbed" d="${a(50)}"/>${sl}<path class="rrail" d="${a(41)} ${a(59)}"/>`}
+function railDeco(k,cx,cy){
+  if(k===0)return `<circle cx="${cx-14}" cy="${cy-6}" r="22" fill="#5BC27A" stroke="#2B2D42" stroke-width="4"/><rect x="${cx-19}" y="${cy+14}" width="10" height="20" fill="#A8714A" stroke="#2B2D42" stroke-width="3"/><circle cx="${cx+20}" cy="${cy+14}" r="14" fill="#5BC27A" stroke="#2B2D42" stroke-width="4"/>`;
+  if(k===1)return [[-18,-12,'#FF8FC1'],[14,-18,'#FFD93D'],[0,16,'#F2545B']].map(([dx,dy,c])=>`<circle cx="${cx+dx}" cy="${cy+dy}" r="9" fill="${c}" stroke="#2B2D42" stroke-width="3"/><circle cx="${cx+dx}" cy="${cy+dy}" r="3" fill="#2B2D42"/>`).join('');
+  if(k===2)return `<ellipse cx="${cx}" cy="${cy+4}" rx="34" ry="22" fill="#6EC6F0" stroke="#2B2D42" stroke-width="4"/><path d="M${cx-10} ${cy+2} Q${cx-2} ${cy-6} ${cx+8} ${cy+2}" fill="none" stroke="#fff" stroke-width="3"/>`;
+  return `<rect x="${cx-24}" y="${cy-10}" width="48" height="36" fill="#FFD93D" stroke="#2B2D42" stroke-width="4"/><path d="M${cx-30} ${cy-8} L${cx} ${cy-32} L${cx+30} ${cy-8} Z" fill="#F2545B" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round"/><rect x="${cx-6}" y="${cy+6}" width="12" height="20" fill="#A8714A" stroke="#2B2D42" stroke-width="3"/>`}
+function railCarSvg(){return `<rect x="-20" y="-16" width="40" height="28" rx="5" fill="#FFD93D" stroke="#2B2D42" stroke-width="4"/><circle cx="-7" cy="-31" r="4" fill="#A8714A" stroke="#2B2D42" stroke-width="2"/><circle cx="7" cy="-31" r="4" fill="#A8714A" stroke="#2B2D42" stroke-width="2"/><circle cx="0" cy="-24" r="10" fill="#A8714A" stroke="#2B2D42" stroke-width="3"/><circle cx="-4" cy="-26" r="1.8" fill="#2B2D42"/><circle cx="4" cy="-26" r="1.8" fill="#2B2D42"/><circle cx="-10" cy="14" r="6" fill="#2B2D42"/><circle cx="10" cy="14" r="6" fill="#2B2D42"/>`}
+function railTrainSvg(){return `<g class="rloco"><rect x="-26" y="-14" width="44" height="26" rx="5" fill="#F2545B" stroke="#2B2D42" stroke-width="4"/><rect x="-26" y="-30" width="20" height="18" fill="#3D7BE0" stroke="#2B2D42" stroke-width="4"/><rect x="8" y="-28" width="9" height="15" fill="#2B2D42"/><circle cx="20" cy="-2" r="5" fill="#FFD93D" stroke="#2B2D42" stroke-width="2"/><circle cx="-14" cy="14" r="7" fill="#2B2D42"/><circle cx="8" cy="14" r="7" fill="#2B2D42"/><g class="rsmoke"><circle cx="12" cy="-40" r="6" fill="#fff" stroke="#2B2D42" stroke-width="2"/><circle cx="4" cy="-52" r="8" fill="#fff" stroke="#2B2D42" stroke-width="2"/></g></g>`}
+function railPlace(x,y,ang){rail.train.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})`)}
+function railTap(t,cx,cy){
+  if(rail.lock)return;t.rot=(t.rot+1)%4;t.deg+=90;t.el.style.transform=`rotate(${t.deg}deg)`;tone(520+t.rot*60,.08,0,.14);
+  later(()=>railCheck(false),260);
+}
+/* 출발역에서 따라가며 이어진 조각을 반짝이게. 도착역까지 이어지면 출발! */
+function railCheck(first){
+  const R=rail;R.grid.forEach(row=>row.forEach(t=>t.el&&t.el.classList.remove('lit')));
+  let c=0,r=R.startR,from=3,steps=[],guard=0,ok=false;
+  while(guard++<99){if(c<0||r<0||c>=R.cols||r>=R.rows){ok=(c===R.cols&&r===R.endR);break}
+    const t=R.grid[r][c],cn=railConn(t);if(!cn.includes(from))break;const out=cn[0]===from?cn[1]:cn[0];t.el.classList.add('lit');steps.push([c,r,from,out]);c+=RD[out][0];r+=RD[out][1];from=(out+2)%4}
+  if(!first&&steps.length>(R.lastLit||0))tone(660+steps.length*40,.1,0,.16);R.lastLit=steps.length;
+  if(ok&&!first){R.lock=true;railGo(steps)}
+}
+function railGo(steps){
+  const R=rail,T=R.T,pts=[];const sy=20+R.startR*T+T/2,ey=20+R.endR*T+T/2;
+  for(let x=R.PAD-24;x<R.PAD;x+=6)pts.push([x,sy]);
+  steps.forEach(([c,r,a,b])=>{const cx=R.PAD+c*T+T/2,cy=20+r*T+T/2,va=RD[a],vb=RD[b];
+    if((a+2)%4===b){for(let k=0;k<=10;k++){const t=k/10;pts.push([cx+va[0]*50*(1-2*t),cy+va[1]*50*(1-2*t)])}}
+    else{const ox=cx+(va[0]+vb[0])*50,oy=cy+(va[1]+vb[1])*50,ma=[cx+va[0]*50-ox,cy+va[1]*50-oy],mb=[cx+vb[0]*50-ox,cy+vb[1]*50-oy];
+      let a0=Math.atan2(ma[1],ma[0]),a1=Math.atan2(mb[1],mb[0]);if(a1-a0>Math.PI)a1-=2*Math.PI;if(a0-a1>Math.PI)a1+=2*Math.PI;
+      for(let k=0;k<=10;k++){const t=a0+(a1-a0)*k/10;pts.push([ox+50*Math.cos(t),oy+50*Math.sin(t)])}}});
+  for(let x=R.W-R.PAD;x<=R.W-30;x+=10)pts.push([x,ey]);
+  const d=[0];for(let i=1;i<pts.length;i++)d.push(d[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const total=d[d.length-1];
+  const at=s=>{s=Math.max(0,Math.min(total,s));let i=1;while(i<d.length-1&&d[i]<s)i++;const t=(s-d[i-1])/((d[i]-d[i-1])||1),p=pts[i-1],q=pts[i];return [p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI]};
+  speak('다 이어졌어요! 칙칙폭폭 출발!');whistle();R.sv.classList.add('going');
+  const car2=R.car2,dur=Math.max(2600,total*5);let t0=null,lastChoo=0;
+  const step=ts=>{if(S.mode!=='rail'||!R.sv.isConnected)return;if(!t0)t0=ts;const s=(ts-t0)/dur*total;const [x,y,a]=at(s);railPlace(x,y,a);
+    const [x2,y2,a2]=at(s-50);car2.setAttribute('transform',`translate(${x2.toFixed(1)} ${y2.toFixed(1)}) rotate(${a2.toFixed(1)})`);
+    if(ts-lastChoo>420){lastChoo=ts;tone(196,.07,0,.12);tone(147,.07,.12,.1)}
+    if(s<total)requestAnimationFrame(step);else railArrive()};
+  requestAnimationFrame(step);
+}
+function railArrive(){const R=rail;whistle();const b=R.sv.getBoundingClientRect();burst(b.right-60,b.top+b.height/2,'#FFD93D',30);
+  R.round++;S.tkstars=(S.tkstars||0)+1;save();setScore(S.tkstars);speak('도착! 잘했어요!');
+  later(()=>{if(S.mode!=='rail')return;if(R.round>=3)gameDone('기찻길 완성!','tkstars');else railRound()},2200)}
+
+/* 내 차 만들기: 모양·바퀴·색·꾸미기·운전사를 골라 조립 → 색칠·운전하기·세차장·정비소에 내 차로 나와요 */
+const MY_BODY={
+  sedan:{name:'승용차',wx:[122,290],roof:[161,259,118],rear:[60,190],stk:[150,228],drv:[213,134,71,46],
+    svg:`<path class="r" data-id="myTop" d="M112 188 L146 126 Q151 118 161 118 L259 118 Q269 118 275 126 L306 188 Z"/><path class="r" data-id="myBody" d="M48 248 L48 210 Q52 192 80 188 L330 188 Q356 192 362 216 L362 248 Q362 264 346 264 L64 264 Q48 264 48 248 Z"/><path class="r" data-id="myWin1" d="M138 180 L162 134 L201 134 L201 180 Z"/><path class="r" data-id="myWin2" d="M213 180 L213 134 L257 134 L284 180 Z"/><path class="fx line" d="M207 196 L207 256"/><path class="r" data-id="myLight" d="M340 206 Q356 208 358 230 L340 230 Z"/>`},
+  truck:{name:'트럭',wx:[110,300],roof:[242,300,112],rear:[46,186],stk:[124,226],drv:[246,126,78,54],
+    svg:`<g class="r" data-id="myCargo"><rect x="64" y="146" width="52" height="40" rx="4"/><rect x="124" y="158" width="44" height="28" rx="4"/></g><path class="r" data-id="myTop" d="M222 188 L232 120 Q234 112 244 112 L300 112 Q310 112 318 124 L346 188 Z"/><path class="r" data-id="myBody" d="M40 250 L40 186 L222 186 L222 188 L330 188 Q358 192 362 216 L362 248 Q362 264 346 264 L56 264 Q40 264 40 250 Z"/><path class="r" data-id="myWin2" d="M242 180 L248 126 L298 126 L324 180 Z"/><path class="r" data-id="myLight" d="M340 206 Q356 208 358 230 L340 230 Z"/>`},
+  van:{name:'버스',wx:[110,300],roof:[90,290,94],rear:[54,94],stk:[200,244],drv:[290,112,58,48],
+    svg:`<path class="r" data-id="myBody" d="M44 250 L44 110 Q44 94 60 94 L320 94 Q350 94 358 130 L366 200 L366 248 Q366 264 350 264 L60 264 Q44 264 44 250 Z"/><path class="r" data-id="myTop" d="M45 196 L365 196 L366 214 L45 214 Z"/><path class="r" data-id="myWin1" d="M64 112 L136 112 L136 166 L64 166 Z"/><path class="r" data-id="myWin3" d="M150 112 L222 112 L222 166 L150 166 Z"/><path class="r" data-id="myWin2" d="M290 112 L330 112 Q344 114 348 160 L290 160 Z"/><path class="r" data-id="myLight" d="M350 226 Q362 228 362 244 L350 244 Z"/>`},
+  sports:{name:'스포츠카',wx:[112,296],roof:[206,262,168],rear:[50,214],stk:[120,232],drv:[204,172,92,24],
+    svg:`<path class="r" data-id="myBody" d="M36 250 L40 220 Q60 196 120 192 L180 172 Q212 160 252 168 L330 196 Q366 204 368 232 L366 250 Q364 262 348 262 L56 262 Q38 262 36 250 Z"/><path class="r" data-id="myTop" d="M70 236 L350 236 L352 248 L68 248 Z"/><path class="r" data-id="myWin2" d="M192 192 L208 178 Q228 170 254 176 L302 196 Z"/><path class="r" data-id="myLight" d="M344 210 Q362 214 364 230 L346 228 Z"/>`},
+  jeep:{name:'지프',wx:[114,292],roof:[100,300,120],rear:[50,190],stk:[140,232],drv:[208,134,96,46],
+    svg:`<circle class="r" data-id="mySpare" cx="36" cy="214" r="22"/><circle class="fx white" cx="36" cy="214" r="8"/><path class="r" data-id="myTop" d="M90 190 L100 120 L300 120 L320 190 Z"/><path class="r" data-id="myBody" d="M44 252 L44 190 L360 190 L360 252 Q360 266 346 266 L58 266 Q44 266 44 252 Z"/><path class="r" data-id="myWin1" d="M112 180 L118 134 L196 134 L196 180 Z"/><path class="r" data-id="myWin2" d="M208 180 L208 134 L290 134 L304 180 Z"/><path class="r" data-id="myLight" d="M344 204 L358 204 L358 226 L344 226 Z"/>`}};
+const MY_WHEEL={small:['보통 바퀴',34],big:['큰 바퀴',42],monster:['몬스터 바퀴',56]};
+const MY_EXTRA={siren:'경광등',rack:'짐 상자',spoiler:'날개',ladder:'사다리',flag:'깃발'};
+const MY_STK={none:'없음',star:'별',heart:'하트',flame:'불꽃',bolt:'번개'};
+const MY_DRV={cat:'고양이',dog:'강아지',bear:'곰',rabbit:'토끼',pig:'돼지',frog:'개구리',panda:'판다'};
+function myCarSvg(c){
+  const B=MY_BODY[c.body]||MY_BODY.sedan,wr=(MY_WHEEL[c.wheel]||MY_WHEEL.small)[1],ax=298-wr,dy=ax-264,[r0,r1,ry]=B.roof,rc=(r0+r1)/2;
+  let ex='';const has=k=>(c.extras||[]).includes(k);
+  if(has('ladder'))ex+=`<g class="r" data-id="myLadder"><rect x="${r0-16}" y="${ry-12}" width="${r1-r0+32}" height="10" rx="3"/></g><path class="fx line" style="stroke-width:3" d="${[...Array(6)].map((_,i)=>`M${r0-8+i*(r1-r0+16)/5} ${ry-12} L${r0-8+i*(r1-r0+16)/5} ${ry-2}`).join(' ')}"/>`;
+  if(has('rack'))ex+=`<path class="fx line" style="stroke-width:4" d="M${rc-46} ${ry} L${rc-40} ${ry-8} M${rc+46} ${ry} L${rc+40} ${ry-8}"/><rect class="r" data-id="myRack" x="${rc-48}" y="${ry-34}" width="96" height="26" rx="6"/>`;
+  if(has('siren'))ex+=`<rect class="r" data-id="mySiren" x="${rc-30}" y="${ry-(has('rack')?52:18)}" width="60" height="16" rx="6"/>`+`<circle class="fx flash" cx="${rc-15}" cy="${ry-(has('rack')?44:10)}" r="14"/><circle class="fx flash b" cx="${rc+15}" cy="${ry-(has('rack')?44:10)}" r="14"/>`;
+  if(has('flag'))ex+=`<path class="fx line" style="stroke-width:4" d="M${r1-6} ${ry} L${r1-6} ${ry-70}"/><path class="r" data-id="myFlag" d="M${r1-6} ${ry-70} L${r1+34} ${ry-58} L${r1-6} ${ry-46} Z"/>`;
+  if(has('spoiler')){const [sx,sy]=B.rear;ex+=`<path class="r" data-id="mySpoil" d="M${sx+6} ${sy} L${sx-4} ${sy-26} L${sx+46} ${sy-26} L${sx+42} ${sy-16} L${sx+20} ${sy-16} L${sx+24} ${sy} Z"/>`}
+  const [kx,ky]=B.stk;let st='';
+  if(c.stk==='star')st=`<path class="r" data-id="myStk" d="${starD(kx,ky,20,9)}"/>`;
+  else if(c.stk==='heart')st=`<path class="r" data-id="myStk" d="${HEART_D(kx,ky+2,18)}"/>`;
+  else if(c.stk==='flame')st=`<path class="r" data-id="myStk" d="M${kx-34} ${ky+14} Q${kx-10} ${ky+8} ${kx-6} ${ky-14} Q${kx+6} ${ky} ${kx+14} ${ky-8} Q${kx+16} ${ky+6} ${kx+30} ${ky+2} Q${kx+20} ${ky+18} ${kx-34} ${ky+14} Z"/>`;
+  else if(c.stk==='bolt')st=`<path class="r" data-id="myStk" d="M${kx+4} ${ky-22} L${kx-14} ${ky+4} L${kx} ${ky+4} L${kx-6} ${ky+24} L${kx+14} ${ky-6} L${kx} ${ky-6} Z"/>`;
+  const [dx0,dy0,dw,dh]=B.drv,drv=c.drv&&typeof dDrvX==='function'?dDrvX('myDrv',dx0,dy0,dw,dh,c.drv,c.body==='sports'?{r:12,cx:dx0+dw*.55,cy:dy0+dh-4}:null):'';
+  const wheels=B.wx.map((x,i)=>`<g class="wheel"><circle class="r" data-id="myW${i+1}" cx="${x}" cy="${ax}" r="${wr}"/><circle class="r" data-id="myW${i+1}Hub" cx="${x}" cy="${ax}" r="${Math.round(wr*.36)}"/><path class="fx line" d="M${x} ${ax-wr+4} L${x} ${ax-Math.round(wr*.36)}"/></g>`).join('');
+  const susp=c.wheel==='monster'?`<path class="fx line" style="stroke-width:5" d="${B.wx.map(x=>`M${x-10} ${ax} L${x-4} ${264+dy+6} M${x+10} ${ax} L${x+4} ${264+dy+6}`).join(' ')}"/>`:'';
+  return `<svg viewBox="0 0 400 400" class="pic"><g class="scene">${SCENES.land(304)}</g><g class="car"><g transform="translate(0 ${dy})">${ex}${B.svg}${drv}${st}<path class="fx beam" d="M${c.body==='van'?362:358} 230 L400 206 L400 254 L${c.body==='van'?362:358} 236 Z"/></g>${susp}${wheels}</g><path class="fx line" d="M24 304 L376 304"/></svg>`;
+}
+function myFills(c){const f={myBody:c.c1,myTop:c.c2,myWin1:'#BFE6FA',myWin2:'#BFE6FA',myWin3:'#BFE6FA',myLight:'#FFD93D',myW1:'#3A3A48',myW2:'#3A3A48',myW1Hub:c.c3||'#D3C0F5',myW2Hub:c.c3||'#D3C0F5',
+  mySiren:'#F2545B',myRack:'#A8714A',myLadder:'#B9B9C6',myFlag:'#FFD93D',mySpoil:c.c2,myStk:c.stk==='heart'?'#FF8FC1':c.stk==='flame'?'#FF9F43':'#FFD93D',mySpare:'#3A3A48',myCargo:'#C98A4B',
+  myDrv:{cat:'#FF9F43',dog:'#C98A4B',bear:'#A8714A',rabbit:'#FFFFFF',pig:'#FFC6DC',frog:'#5BC27A',panda:'#FFFFFF'}[c.drv]||'#FFD93D',myDrvE:{panda:'#3A3A48',frog:'#5BC27A',rabbit:'#FFC6DC',pig:'#FF8FC1'}[c.drv]||'#A8714A',
+  myDrvP:'#3A3A48',myDrvM:'#FFE3C2',myDrvC:'#FF8FC1',scSky:'#BFE6FA',scGround:'#B8E986'};return f}
+function myCarPic(c){return {id:c.id,name:c.name||'내 차',cheer:'부릉부릉, 내 차 출발!',svg:myCarSvg(c),my:1}}
+function myRegister(c){const p=myCarPic(c),i=PICS.findIndex(x=>x.id===c.id);delete REG[c.id];
+  if(i>=0)PICS[i]=p;else PICS.push(p);S.fills[c.id]=myFills(c);S.paints[c.id]={};S.stickers[c.id]=[];S.pdone[c.id]=[];pickBuilt=false;delete pickSig[c.id]}
+let mcb=null;
+function startBuild(){done.hidden=true;clearTimers();S.mycars=S.mycars||[];
+  const base=S.mycars.length?null:null;
+  mcb={tab:0,c:{id:null,body:'sedan',wheel:'small',c1:'#F2545B',c2:'#3D7BE0',c3:'#FFD93D',extras:[],stk:'star',drv:'cat'}};
+  const g=$('game');g.innerHTML=`<div class="mcb"><div class="mcb-view"></div><div class="mcb-side"><div class="mcb-tabs"></div><div class="mcb-opts"></div><button type="button" class="mcb-go">완성! ✨</button></div></div>`;
+  const tabs=['모양','바퀴','색','꾸미기','운전사'];const tb=g.querySelector('.mcb-tabs');
+  tabs.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='mcb-tab';b.textContent=t;onTap(b,()=>{mcb.tab=i;tone(560,.06);mcbDraw()});tb.appendChild(b)});
+  onTap(g.querySelector('.mcb-go'),mcbDone);setScore(S.mystars||0);$('dots').hidden=true;
+  mcbDraw();speak('나만의 차를 만들어요! 모양부터 골라 볼까?');
+}
+function mcbView(){const v=$('game').querySelector('.mcb-view');if(!v)return;const p={id:'_mcb',svg:myCarSvg(mcb.c)};S.fills._mcb=myFills(mcb.c);delete REG._mcb;const sv=thumb(p);v.innerHTML='';v.appendChild(sv);delete S.fills._mcb;return sv}
+function mcbOpt(box,label,svgOrHtml,on,fn){const b=document.createElement('button');b.type='button';b.className='mcb-opt';b.setAttribute('aria-pressed',String(!!on));
+  if(typeof svgOrHtml==='string')b.innerHTML=svgOrHtml;else b.appendChild(svgOrHtml);b.insertAdjacentHTML('beforeend',`<span>${label}</span>`);onTap(b,fn);box.appendChild(b);return b}
+function mcbMini(ch){const c=Object.assign({},mcb.c,ch),p={id:'_mcbm',svg:myCarSvg(c)};S.fills._mcbm=myFills(c);delete REG._mcbm;const im=imgOf(thumb(p));delete S.fills._mcbm;return im}
+function mcbDraw(){
+  const g=$('game');g.querySelectorAll('.mcb-tab').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mcb.tab)));
+  const box=g.querySelector('.mcb-opts');box.innerHTML='';box.className='mcb-opts t'+mcb.tab;const c=mcb.c,set=(k,v,say)=>{c[k]=v;tone(620,.08);mcbView().classList.add('alive');if(say)speak(say);mcbDraw()};
+  if(mcb.tab===0)Object.entries(MY_BODY).forEach(([k,b])=>mcbOpt(box,b.name,mcbMini({body:k,extras:[],stk:'none',drv:null}),c.body===k,()=>set('body',k,b.name)));
+  if(mcb.tab===1)Object.entries(MY_WHEEL).forEach(([k,w])=>mcbOpt(box,w[0],mcbMini({wheel:k}),c.wheel===k,()=>set('wheel',k,w[0])));
+  if(mcb.tab===2){const sw=(row,key,title)=>{box.insertAdjacentHTML('beforeend',`<h4 class="mcb-h">${title}</h4>`);const r=document.createElement('div');r.className='mcb-sw';box.appendChild(r);
+      COLORS.slice(0,12).forEach(col=>{const b=document.createElement('button');b.type='button';b.className='mcb-c';b.style.background=col.hex;b.setAttribute('aria-pressed',String(c[key]===col.hex));b.setAttribute('aria-label',col.name);onTap(b,()=>set(key,col.hex,col.name));r.appendChild(b)})};
+    sw(0,'c1','몸통 색');sw(1,'c2','지붕·줄무늬 색');sw(2,'c3','바퀴 가운데 색')}
+  if(mcb.tab===3){Object.entries(MY_EXTRA).forEach(([k,n])=>mcbOpt(box,n,mcbMini({extras:[k],stk:'none'}),c.extras.includes(k),()=>{const on=c.extras.includes(k);c.extras=on?c.extras.filter(x=>x!==k):c.extras.concat(k);set('extras',c.extras,on?n+' 빼기':n)}));
+    box.insertAdjacentHTML('beforeend','<h4 class="mcb-h">스티커</h4>');Object.entries(MY_STK).forEach(([k,n])=>mcbOpt(box,n,mcbMini({stk:k,extras:[]}),c.stk===k,()=>set('stk',k,n)))}
+  if(mcb.tab===4)Object.entries(MY_DRV).forEach(([k,n])=>mcbOpt(box,n,mcbMini({drv:k}),c.drv===k,()=>set('drv',k,n+' 운전사')));
+  mcbView();
+}
+function mcbDone(){
+  const c=mcb.c,list=S.mycars||(S.mycars=[]);
+  if(!c.id){const used=list.map(x=>x.id);let id=['my1','my2','my3','my4'].find(x=>!used.includes(x));if(!id){const old=list.shift();id=old.id}c.id=id;c.name='내 '+MY_BODY[c.body].name.replace('버스','버스')}
+  const idx=list.findIndex(x=>x.id===c.id);if(idx>=0)list[idx]=JSON.parse(JSON.stringify(c));else list.push(JSON.parse(JSON.stringify(c)));
+  myRegister(c);S.mystars=(S.mystars||0)+1;saveNow();setScore(S.mystars);
+  const g=$('game');g.innerHTML=`<div class="mcb-fin"><div class="mcb-view big"></div><h2>${c.name} 완성!</h2><div class="mcb-next"></div></div>`;
+  const v=g.querySelector('.mcb-view');const p=PICS.find(x=>x.id===c.id);const sv=thumb(p);sv.classList.add('alive');v.appendChild(sv);
+  confetti();horn();later(()=>speak(`우와! ${c.name} 완성! 이제 어디로 갈까?`),500);
+  const go=[['🚗 운전하기','drive',()=>driveGo(p)],['🫧 세차장','wash',()=>washGo(p)],['🔧 정비소','garage',()=>garageGo(p)],['🎨 색칠하기','color',null],['➕ 하나 더 만들기','build',null]];
+  const nx=g.querySelector('.mcb-next');go.forEach(([t,m,fn])=>{const b=document.createElement('button');b.type='button';b.className='mcb-nb';b.textContent=t;
+    onTap(b,()=>{tone(600);if(m==='color'){S.mode='color';S.pic=PICS.findIndex(x=>x.id===c.id);save();render();return}if(m==='build'){startBuild();return}S.mode=m;save();render();later(fn,30)});nx.appendChild(b)});
 }
 
 /* 그림자 찾기 */
@@ -2094,7 +2428,7 @@ const WASH_BG=`<rect width="800" height="450" fill="#DDF1FA"/>${[...Array(9)].ma
  <rect x="0" y="380" width="800" height="70" fill="#9AA3B5"/><path d="M0 380 L800 380" stroke="#2B2D42" stroke-width="5"/><ellipse cx="400" cy="418" rx="220" ry="16" fill="#6EC6F0" opacity=".6"/>${[...Array(8)].map((_,i)=>`<rect x="${340+i*16}" y="430" width="8" height="12" rx="2" fill="#6B7280"/>`).join('')}`;
 /* 차 고르기: 여러 대 + '다른 차 보기' */
 function carChooser(title,pool,go,starKey){
-  const g=$('game'),n=S.level===0?6:8;let list=shuffle(pool.slice());
+  const g=$('game'),n=S.level===0?6:8;let list=[...pool.filter(p=>p.my),...shuffle(pool.filter(p=>!p.my))];
   const draw=()=>{const grid=g.querySelector('.gch-grid');grid.innerHTML='';const show=list.slice(0,n);list=list.slice(n).concat(show);
     show.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='pick';b.appendChild(imgOf(thumb(p)));b.insertAdjacentHTML('beforeend',`<span>${p.name}</span>`);
       onTap(b,()=>{tone(560);go(p)});grid.appendChild(b)});
@@ -2483,9 +2817,9 @@ function driveAt(e){
 /* 탈것 영상: 위키미디어 공용의 광고 없는 영상 (각 영상 아래에 만든 사람·라이선스 표시) */
 const VIDEOS=[["fire", "소방차", 60, "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e4/45th_Civil_Engineering_Squadron_fire_engine_push-in_ceremony_%281018174%29.webm/45th_Civil_Engineering_Squadron_fire_engine_push-in_ceremony_%281018174%29.webm.480p.vp9.webm", "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/45th_Civil_Engineering_Squadron_fire_engine_push-in_ceremony_%281018174%29.webm/500px-seek%3D25-45th_Civil_Engineering_Squadron_fire_engine_push-in_ceremony_%281018174%29.webm.jpg", "Public domain", "U.S. Space Force video by Senior Airman Alyssa Bankston", "https://commons.wikimedia.org/wiki/File:45th_Civil_Engineering_Squadron_fire_engine_push-in_ceremony_(1018174).webm"], ["steam", "증기기관차", 47, "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a5/Steam_locomotive_at_the_Bronnitcy_station.webm/Steam_locomotive_at_the_Bronnitcy_station.webm.480p.vp9.webm", "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Steam_locomotive_at_the_Bronnitcy_station.webm/500px-seek%3D30-Steam_locomotive_at_the_Bronnitcy_station.webm.jpg", "CC BY-SA 4.0", "ElsyChester", "https://commons.wikimedia.org/wiki/File:Steam_locomotive_at_the_Bronnitcy_station.webm"], ["tgv", "고속열차", 15, "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/54/TGV_passing_through_Haute-Picardie_station.webm/TGV_passing_through_Haute-Picardie_station.webm.480p.vp9.webm", "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/TGV_passing_through_Haute-Picardie_station.webm/500px--TGV_passing_through_Haute-Picardie_station.webm.jpg", "CC BY-SA 4.0", "Daniel Case", "https://commons.wikimedia.org/wiki/File:TGV_passing_through_Haute-Picardie_station.webm"], ["subway", "지하철", 40, "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6c/NYC_Subway_trains_at_Prospect_Park_Station.webm/NYC_Subway_trains_at_Prospect_Park_Station.webm.480p.vp9.webm", "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/NYC_Subway_trains_at_Prospect_Park_Station.webm/500px-seek%3D34-NYC_Subway_trains_at_Prospect_Park_Station.webm.jpg", "CC BY-SA 4.0", "GK tramrunner RU", "https://commons.wikimedia.org/wiki/File:NYC_Subway_trains_at_Prospect_Park_Station.webm"], ["digger", "포크레인", 39, "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3d/Excavator_ballet%2C_Oberlech_321%2C_6764_Lech_am_Arlberg%2C_Austria.webm/Excavator_ballet%2C_Oberlech_321%2C_6764_Lech_am_Arlberg%2C_Austria.webm.480p.vp9.webm", "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Excavator_ballet%2C_Oberlech_321%2C_6764_Lech_am_Arlberg%2C_Austria.webm/500px--Excavator_ballet%2C_Oberlech_321%2C_6764_Lech_am_Arlberg%2C_Austria.webm.jpg", "CC BY-SA 4.0", "KaiKemmann", "https://commons.wikimedia.org/wiki/File:Excavator_ballet,_Oberlech_321,_6764_Lech_am_Arlberg,_Austria.webm"], ["garbage", "청소차", 47, "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/37/Front_loading_garbage_truck_loading_a_dumpster.webm/Front_loading_garbage_truck_loading_a_dumpster.webm.480p.vp9.webm", "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Front_loading_garbage_truck_loading_a_dumpster.webm/500px--Front_loading_garbage_truck_loading_a_dumpster.webm.jpg", "CC BY-SA 4.0", "Grendelkhan", "https://commons.wikimedia.org/wiki/File:Front_loading_garbage_truck_loading_a_dumpster.webm"], ["mixer", "레미콘", 23, "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8d/Concrete_mixer_truck_-_Tokyo_-_292692.webm/Concrete_mixer_truck_-_Tokyo_-_292692.webm.480p.vp9.webm", "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Concrete_mixer_truck_-_Tokyo_-_292692.webm/500px--Concrete_mixer_truck_-_Tokyo_-_292692.webm.jpg", "CC BY-SA 4.0", "Nesnad", "https://commons.wikimedia.org/wiki/File:Concrete_mixer_truck_-_Tokyo_-_292692.webm"], ["crane", "타워크레인", 115, "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/69/Building_construction_crane_Moira_Close_Broadwater_Farm_Haringey_2025_92.webm/Building_construction_crane_Moira_Close_Broadwater_Farm_Haringey_2025_92.webm.480p.vp9.webm", "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Building_construction_crane_Moira_Close_Broadwater_Farm_Haringey_2025_92.webm/500px-seek%3D40-Building_construction_crane_Moira_Close_Broadwater_Farm_Haringey_2025_92.webm.jpg", "CC BY-SA 4.0", "Acabashi", "https://commons.wikimedia.org/wiki/File:Building_construction_crane_Moira_Close_Broadwater_Farm_Haringey_2025_92.webm"], ["tractor", "트랙터", 102, "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/86/Kirovets_traktor%2C_Kirovets_tractor%2C_Estonia_2021.webm/Kirovets_traktor%2C_Kirovets_tractor%2C_Estonia_2021.webm.480p.vp9.webm", "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Kirovets_traktor%2C_Kirovets_tractor%2C_Estonia_2021.webm/500px--Kirovets_traktor%2C_Kirovets_tractor%2C_Estonia_2021.webm.jpg", "CC0", "Sillerkiil", "https://commons.wikimedia.org/wiki/File:Kirovets_traktor,_Kirovets_tractor,_Estonia_2021.webm"], ["combine", "콤바인", 63, "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/26/Combine_harvester_on_a_Koeru_field_in_Estonia%2C_July_2021.webm/Combine_harvester_on_a_Koeru_field_in_Estonia%2C_July_2021.webm.480p.vp9.webm", "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Combine_harvester_on_a_Koeru_field_in_Estonia%2C_July_2021.webm/500px--Combine_harvester_on_a_Koeru_field_in_Estonia%2C_July_2021.webm.jpg", "CC0", "Sillerkiil", "https://commons.wikimedia.org/wiki/File:Combine_harvester_on_a_Koeru_field_in_Estonia,_July_2021.webm"], ["bus", "버스", 41, "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/85/Sj%C3%A4lvk%C3%B6rande_buss.webm/Sj%C3%A4lvk%C3%B6rande_buss.webm.480p.vp9.webm", "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Sj%C3%A4lvk%C3%B6rande_buss.webm/500px--Sj%C3%A4lvk%C3%B6rande_buss.webm.jpg", "CC BY-SA 4.0", "Hannibal", "https://commons.wikimedia.org/wiki/File:Sj%C3%A4lvk%C3%B6rande_buss.webm"], ["heli", "헬리콥터", 30, "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6a/UNC_Carolina_Air_Care_helicopter_landing.webm/UNC_Carolina_Air_Care_helicopter_landing.webm.480p.vp9.webm", "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/UNC_Carolina_Air_Care_helicopter_landing.webm/500px--UNC_Carolina_Air_Care_helicopter_landing.webm.jpg", "CC BY-SA 4.0", "Bbfd", "https://commons.wikimedia.org/wiki/File:UNC_Carolina_Air_Care_helicopter_landing.webm"], ["plane", "비행기 이륙", 60, "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/81/United_Airlines_N69826_737-900ER_Takeoff_Portland_Airport_%28PDX%29.webm/United_Airlines_N69826_737-900ER_Takeoff_Portland_Airport_%28PDX%29.webm.480p.vp9.webm", "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/United_Airlines_N69826_737-900ER_Takeoff_Portland_Airport_%28PDX%29.webm/500px--United_Airlines_N69826_737-900ER_Takeoff_Portland_Airport_%28PDX%29.webm.jpg", "CC BY 3.0", "PDX Aviation - HD(ish) Plane Spotting", "https://commons.wikimedia.org/wiki/File:United_Airlines_N69826_737-900ER_Takeoff_Portland_Airport_(PDX).webm"], ["rocket", "로켓 발사", 116, "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a3/Artemis_I_Launch_from_NASA_Causeway_%28Slo_Mo%29_%28GX010506%29.webm/Artemis_I_Launch_from_NASA_Causeway_%28Slo_Mo%29_%28GX010506%29.webm.480p.vp9.webm", "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Artemis_I_Launch_from_NASA_Causeway_%28Slo_Mo%29_%28GX010506%29.webm/500px--Artemis_I_Launch_from_NASA_Causeway_%28Slo_Mo%29_%28GX010506%29.webm.jpg", "Public domain", "NASA Marshall Space Flight Center", "https://commons.wikimedia.org/wiki/File:Artemis_I_Launch_from_NASA_Causeway_(Slo_Mo)_(GX010506).webm"], ["ferry", "배", 49, "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5f/Ferry_departing_from_Central_Pier.ogv/Ferry_departing_from_Central_Pier.ogv.480p.vp9.webm", "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Ferry_departing_from_Central_Pier.ogv/500px--Ferry_departing_from_Central_Pier.ogv.jpg", "CC BY-SA 3.0", "Pleclown", "https://commons.wikimedia.org/wiki/File:Ferry_departing_from_Central_Pier.ogv"], ["tram", "전차", 38, "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bc/Kolomna_tram_127_2007-01_1167823320_Zelonaya_street_71-605.webm/Kolomna_tram_127_2007-01_1167823320_Zelonaya_street_71-605.webm.480p.vp9.webm", "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Kolomna_tram_127_2007-01_1167823320_Zelonaya_street_71-605.webm/500px-seek%3D12-Kolomna_tram_127_2007-01_1167823320_Zelonaya_street_71-605.webm.jpg", "CC BY 4.0", "Artyom Svetlov", "https://commons.wikimedia.org/wiki/File:Kolomna_tram_127_2007-01_1167823320_Zelonaya_street_71-605.webm"]].map(([id,name,dur,src,poster,lic,by,page])=>({cat:'vehicle',id,name,dur,src,poster,lic,by,page}));
 /* 동물 영상 (위키미디어 공용, 자유 라이선스). [분류, id, 이름, 길이, 경로, 파일, 미리보기 초, 라이선스, 만든 사람] */
-VIDEOS.push(...[["land", "elephant", "코끼리 가족", 46, "f/f1", "A_herd_of_elephant_of_Hoollongapar_Gibbon_Sanctuary%2C_Jorhat_-_Assam.webm", 23, "CC BY 4.0", "কুমুদ ঘোষ"], ["land", "elephant2", "코끼리 목욕", 75, "7/79", "Bathing_the_elephant.webm", 37, "CC BY-SA 4.0", "Ajeeshkumar4u"], ["land", "giraffe", "기린", 60, "0/09", "Nairobi_National_Park_%28August_2025%29_Giraffe_eating.webm", 30, "CC BY-SA 4.0", "Addshore"], ["land", "panda", "판다", 43, "3/38", "Giant_panda_eating_bamboo.ogv", 21, "CC BY-SA 4.0", "Pauloleong2002"], ["land", "zebra", "얼룩말 엄마와 아기", 52, "5/51", "Mountain_Zebras_%28Equus_zebra_zebra%29_mare_and_foal_....webm", 26, "CC BY-SA 2.0", "Bernard DUPONT"], ["land", "kangaroo", "캥거루", 23, "2/29", "Kangaroo_-_Queensland_-_2026_7.webm", 11, "CC BY 4.0", "Nesnad"], ["land", "koala", "코알라", 31, "4/4c", "Koala_Feeding.webm", 15, "Public domain", "Classy Melissa"], ["land", "rabbit", "토끼", 24, "4/4d", "European_Rabbit_2025_06_18_01.webm", 12, "CC BY 4.0", "Alexis Lours"], ["sea", "dolphin", "돌고래", 32, "2/2d", "053_Pod_of_Spinner_dolphins_swimming_in_the_Indian_ocean_Video_by_Giles_Laurent.webm", 16, "CC BY-SA 4.0", "Giles Laurent"], ["sea", "whale", "고래", 15, "f/fe", "032_Humpback_whale_lobtailing_in_slow_motion_Video_by_Giles_Laurent.webm", 7, "CC BY-SA 4.0", "Giles Laurent"], ["sea", "seaturtle", "바다거북", 46, "7/7c", "Sea_turtle_in_North_Sulawesi.webm", 22, "CC BY-SA 4.0", "Marwan Mohamad"], ["sea", "jelly", "해파리", 30, "9/96", "Jellyfish_at_the_Aquarium_of_Genoa.ogv", 15, "CC BY-SA 4.0", "Superchilum"], ["sea", "octopus", "문어", 29, "b/b6", "Sealife-Munich-Octopus-2.ogv", 14, "CC0", "MartinThoma"], ["sea", "clownfish", "흰동가리", 24, "0/0b", "Amphiprion_ocellaris_-_5912.ogg", 12, "CC BY-SA 3.0", "Amada44"], ["sea", "seal", "물범", 12, "4/4c", "Harbor_seal_2024_10_19_01.webm", 6, "CC BY 4.0", "Alexis Lours"], ["insect", "butterfly", "나비", 15, "b/b2", "A_short_video_of_the_Orange_Oakleaf_Butterfly%2C_Dehing_Patkai_National_Park%2C_Assam.webm", 7, "CC BY-SA 4.0", "JyotiPN"], ["insect", "bee", "꿀벌", 116, "c/c4", "Bee_on_Apple.webm", 58, "CC BY-SA 4.0", "Maximilian Schönherr"], ["insect", "ladybug", "무당벌레", 24, "b/b0", "Ladybug_lapping.webm", 12, "CC BY-SA 4.0", "Fowler&fowler"], ["insect", "ant", "개미", 78, "8/8d", "Ants_on_dandelion.webm", 39, "CC BY-SA 4.0", "Dennis.insect.filmer"], ["insect", "dragonfly", "잠자리", 10, "0/01", "Dragonfly_wing_movement.webm", 5, "CC BY-SA 4.0", "Mikkel Houmøller"], ["insect", "caterpillar", "애벌레", 30, "8/81", "Caterpillar_ingesting_leaf.webm", 15, "CC0", "Gionathan Diani"], ["reptile", "tortoise", "거북", 20, "4/47", "Testudinidae_-_Chelonoidis_carbonarius.webm", 10, "CC BY-SA 4.0", "Hectonichus"], ["reptile", "chameleon", "카멜레온", 12, "4/49", "Chameleon_on_ixora_flowers.webm", 6, "CC BY 4.0", "Ventrovert"], ["reptile", "chameleon2", "카멜레온 눈", 15, "9/90", "Furcifer_pardalis_moving_eyes.ogv", 7, "CC BY-SA 3.0", "MatthiasKabel"], ["reptile", "iguana", "이구아나", 16, "d/d3", "Green_iguana_%28Iguana_iguana%29_in_USA.webm", 8, "CC BY-SA 2.0", "Dion Hinchcliffe"], ["reptile", "marineiguana", "바다 이구아나", 18, "b/be", "Marine_iguana_in_the_Galapagos.webm", 9, "CC BY 3.0", "Nobsch"], ["reptile", "gecko", "도마뱀붙이", 11, "a/af", "Japanese_Gecko_-_Kanagawa_Japan_-_2023_July_12.webm", 5, "CC BY-SA 4.0", "Nesnad"], ["bird", "duck", "오리 가족", 21, "2/21", "Duck_and_ducklings_in_Germany.webm", 10, "CC BY 3.0", "Ingo Zahlheimer"], ["bird", "penguin", "펭귄", 25, "b/ba", "Penguin_at_Boulders_01.webm", 12, "CC BY-SA 4.0", "Islahaddow"], ["bird", "flamingo", "홍학", 12, "0/09", "Phoenicopteridae.webm", 6, "CC BY 3.0", "FreeSwissVideo"], ["bird", "peacock", "공작", 31, "4/4a", "Peacock_dance%2C_at_Botanical_Garden_Hyderabad.webm", 15, "CC BY-SA 4.0", "KCVelaga, Rihaan180"], ["bird", "parrot", "앵무새", 30, "c/cc", "Pet_Parrot_%2802%29.ogv", 15, "CC BY-SA 4.0", "Gpkp"], ["bird", "owl", "올빼미", 66, "c/c1", "Little_Owl%2CSouth_Hebron.webm", 33, "CC BY-SA 3.0", "بدارين"], ["bird", "hummingbird", "벌새", 11, "e/e8", "Ruby_Throated_Hummingbirds_in_Slow_Motion.webm", 5, "CC BY-SA 4.0", "Gabrielm199"], ["bird", "swan", "흑고니", 23, "5/53", "Black_swan_eating_ashore_in_Weiming_Lake%2C_PKU.webm", 11, "CC BY-SA 4.0", "星外之神"]].map(([cat,id,name,dur,h,f,sk,lic,by])=>({cat,id,name,dur,lic,by,
+VIDEOS.push(...[["space","rocket2","로켓 발사 (천천히)",113,"7/78","Artemis_II_Liftoff_Slow_Motion_%28KSC-20260401-MH-FMX01-M19827%29.webm",57,"Public domain","NASA"],["space","rocketcam","로켓에서 본 하늘",29,"b/b7","Artemis_I_Rocket_Camera_Footage_of_Ascent_%28Artemis_I_-_Rocket_Camera_Footage%29.webm",8,"Public domain","NASA"],["space","shuttle","우주왕복선 발사",153,"d/da","STS-135_Space_Shuttle_Launch.ogv",31,"Public domain","NASA"],["space","crawler","로켓 옮기는 큰 차",72,"3/33","Artemis_I_Rollout_for_Launch_--_HELO_-_AERIALS_%28KSC-20221104-MH-ICH01-0001-Artemis_I_Rollout_for_Launch_HELO-3317810%29.webm",36,"Public domain","NASA"],["space","rover1","화성 탐사차 바퀴",19,"1/1e","Mars2020Rover-StandsOnItsOwnSixWheels-20191008.webm",10,"Public domain","NASA"],["space","rover2","탐사차 첫 운전",60,"3/33","NASA-Mars2020Rover-FirstTestDrive-20191217.webm",30,"Public domain","NASA"],["space","marsland","화성에 착륙!",205,"0/0d","Perseverance_Rover%27s_Descent_and_Touchdown_on_Mars_Onboard_Camera_Views_.webm",103,"Public domain","NASA"],["space","marsheli","화성 헬리콥터",165,"b/b1","NASA%27s_Perseverance_Captures_Video%2C_Audio_of_Fourth_Ingenuity_Flight.webm",33,"Public domain","NASA"],["space","dock","우주정거장 도킹",43,"8/8d","SpaceX%27s_first_reused_Crew_Dragon_Endeavour%2C_docks_at_International_Space_Station_%28ISS%29_-_25544U.webm",12,"Public domain","NASA"],["space","aurora","우주에서 본 오로라",40,"3/38","ISS074-E-485841-486830-20260418-Night_-_2026-04-18_ISS074_990_Night.webm",5,"Public domain","NASA"],["land", "elephant", "코끼리 가족", 46, "f/f1", "A_herd_of_elephant_of_Hoollongapar_Gibbon_Sanctuary%2C_Jorhat_-_Assam.webm", 23, "CC BY 4.0", "কুমুদ ঘোষ"], ["land", "elephant2", "코끼리 목욕", 75, "7/79", "Bathing_the_elephant.webm", 37, "CC BY-SA 4.0", "Ajeeshkumar4u"], ["land", "giraffe", "기린", 60, "0/09", "Nairobi_National_Park_%28August_2025%29_Giraffe_eating.webm", 30, "CC BY-SA 4.0", "Addshore"], ["land", "panda", "판다", 43, "3/38", "Giant_panda_eating_bamboo.ogv", 21, "CC BY-SA 4.0", "Pauloleong2002"], ["land", "zebra", "얼룩말 엄마와 아기", 52, "5/51", "Mountain_Zebras_%28Equus_zebra_zebra%29_mare_and_foal_....webm", 26, "CC BY-SA 2.0", "Bernard DUPONT"], ["land", "kangaroo", "캥거루", 23, "2/29", "Kangaroo_-_Queensland_-_2026_7.webm", 11, "CC BY 4.0", "Nesnad"], ["land", "koala", "코알라", 31, "4/4c", "Koala_Feeding.webm", 15, "Public domain", "Classy Melissa"], ["land", "rabbit", "토끼", 24, "4/4d", "European_Rabbit_2025_06_18_01.webm", 12, "CC BY 4.0", "Alexis Lours"], ["sea", "dolphin", "돌고래", 32, "2/2d", "053_Pod_of_Spinner_dolphins_swimming_in_the_Indian_ocean_Video_by_Giles_Laurent.webm", 16, "CC BY-SA 4.0", "Giles Laurent"], ["sea", "whale", "고래", 15, "f/fe", "032_Humpback_whale_lobtailing_in_slow_motion_Video_by_Giles_Laurent.webm", 7, "CC BY-SA 4.0", "Giles Laurent"], ["sea", "seaturtle", "바다거북", 46, "7/7c", "Sea_turtle_in_North_Sulawesi.webm", 22, "CC BY-SA 4.0", "Marwan Mohamad"], ["sea", "jelly", "해파리", 30, "9/96", "Jellyfish_at_the_Aquarium_of_Genoa.ogv", 15, "CC BY-SA 4.0", "Superchilum"], ["sea", "octopus", "문어", 29, "b/b6", "Sealife-Munich-Octopus-2.ogv", 14, "CC0", "MartinThoma"], ["sea", "clownfish", "흰동가리", 24, "0/0b", "Amphiprion_ocellaris_-_5912.ogg", 12, "CC BY-SA 3.0", "Amada44"], ["sea", "seal", "물범", 12, "4/4c", "Harbor_seal_2024_10_19_01.webm", 6, "CC BY 4.0", "Alexis Lours"], ["insect", "butterfly", "나비", 15, "b/b2", "A_short_video_of_the_Orange_Oakleaf_Butterfly%2C_Dehing_Patkai_National_Park%2C_Assam.webm", 7, "CC BY-SA 4.0", "JyotiPN"], ["insect", "bee", "꿀벌", 116, "c/c4", "Bee_on_Apple.webm", 58, "CC BY-SA 4.0", "Maximilian Schönherr"], ["insect", "ladybug", "무당벌레", 24, "b/b0", "Ladybug_lapping.webm", 12, "CC BY-SA 4.0", "Fowler&fowler"], ["insect", "ant", "개미", 78, "8/8d", "Ants_on_dandelion.webm", 39, "CC BY-SA 4.0", "Dennis.insect.filmer"], ["insect", "dragonfly", "잠자리", 10, "0/01", "Dragonfly_wing_movement.webm", 5, "CC BY-SA 4.0", "Mikkel Houmøller"], ["insect", "caterpillar", "애벌레", 30, "8/81", "Caterpillar_ingesting_leaf.webm", 15, "CC0", "Gionathan Diani"], ["reptile", "tortoise", "거북", 20, "4/47", "Testudinidae_-_Chelonoidis_carbonarius.webm", 10, "CC BY-SA 4.0", "Hectonichus"], ["reptile", "chameleon", "카멜레온", 12, "4/49", "Chameleon_on_ixora_flowers.webm", 6, "CC BY 4.0", "Ventrovert"], ["reptile", "chameleon2", "카멜레온 눈", 15, "9/90", "Furcifer_pardalis_moving_eyes.ogv", 7, "CC BY-SA 3.0", "MatthiasKabel"], ["reptile", "iguana", "이구아나", 16, "d/d3", "Green_iguana_%28Iguana_iguana%29_in_USA.webm", 8, "CC BY-SA 2.0", "Dion Hinchcliffe"], ["reptile", "marineiguana", "바다 이구아나", 18, "b/be", "Marine_iguana_in_the_Galapagos.webm", 9, "CC BY 3.0", "Nobsch"], ["reptile", "gecko", "도마뱀붙이", 11, "a/af", "Japanese_Gecko_-_Kanagawa_Japan_-_2023_July_12.webm", 5, "CC BY-SA 4.0", "Nesnad"], ["bird", "duck", "오리 가족", 21, "2/21", "Duck_and_ducklings_in_Germany.webm", 10, "CC BY 3.0", "Ingo Zahlheimer"], ["bird", "penguin", "펭귄", 25, "b/ba", "Penguin_at_Boulders_01.webm", 12, "CC BY-SA 4.0", "Islahaddow"], ["bird", "flamingo", "홍학", 12, "0/09", "Phoenicopteridae.webm", 6, "CC BY 3.0", "FreeSwissVideo"], ["bird", "peacock", "공작", 31, "4/4a", "Peacock_dance%2C_at_Botanical_Garden_Hyderabad.webm", 15, "CC BY-SA 4.0", "KCVelaga, Rihaan180"], ["bird", "parrot", "앵무새", 30, "c/cc", "Pet_Parrot_%2802%29.ogv", 15, "CC BY-SA 4.0", "Gpkp"], ["bird", "owl", "올빼미", 66, "c/c1", "Little_Owl%2CSouth_Hebron.webm", 33, "CC BY-SA 3.0", "بدارين"], ["bird", "hummingbird", "벌새", 11, "e/e8", "Ruby_Throated_Hummingbirds_in_Slow_Motion.webm", 5, "CC BY-SA 4.0", "Gabrielm199"], ["bird", "swan", "흑고니", 23, "5/53", "Black_swan_eating_ashore_in_Weiming_Lake%2C_PKU.webm", 11, "CC BY-SA 4.0", "星外之神"]].map(([cat,id,name,dur,h,f,sk,lic,by])=>({cat,id,name,dur,lic,by,
   src:`https://upload.wikimedia.org/wikipedia/commons/transcoded/${h}/${f}/${f}.480p.vp9.webm`,poster:`https://thumb.wikimedia.org/wikipedia/commons/thumb/${h}/${f}/500px-seek%3D${sk}-${f}.jpg`,page:'https://commons.wikimedia.org/wiki/File:'+decodeURIComponent(f)})));
-const VCATS=[['vehicle','🚗','탈것'],['land','🐘','육지 동물'],['sea','🐬','바다 동물'],['insect','🐞','곤충'],['reptile','🦎','파충류'],['bird','🐦','새']];
+const VCATS=[['vehicle','🚗','탈것'],['space','🚀','우주'],['land','🐘','육지 동물'],['sea','🐬','바다 동물'],['insect','🐞','곤충'],['reptile','🦎','파충류'],['bird','🐦','새']];
 let videoPlaying=false;
 const mmss=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
 function showVideos(cat){
@@ -2687,7 +3021,7 @@ function render(){
   const game=$('game');game.hidden=true;game.innerHTML='';clearTimers();videoPlaying=false;
   const isGame=GAME_MODES.includes(S.mode);document.querySelector('.app').classList.toggle('game',isGame);
   if(isGame){done.hidden=true;$('picName').textContent=GAME_TITLE[S.mode];document.querySelector('.hint').textContent=GAME_HINT[S.mode];
-    game.hidden=false;({oldbook:startOld,count:startCount,hangul:startHangul,signal:startSignal,quiz:startQuiz,match:startMatch,book:showBooks,album:showAlbum,puzzle:startPuzzle,shadow:startShadow,spot:startSpot,wash:startWash,garage:startGarage,drive:startDrive,videos:showVideos})[S.mode]();syncTools();return}
+    game.hidden=false;({build:startBuild,rail:startRail,oldbook:startOld,count:startCount,hangul:startHangul,signal:startSignal,quiz:startQuiz,match:startMatch,book:showBooks,album:showAlbum,puzzle:startPuzzle,shadow:startShadow,spot:startSpot,wash:startWash,garage:startGarage,drive:startDrive,videos:showVideos})[S.mode]();syncTools();return}
   if(draw){$('picName').textContent='자유 그리기';done.hidden=true;sizePaper();syncTools();return}
   const p=PICS[S.pic];
   board.insertAdjacentHTML('afterbegin',makeSvg(p));
@@ -2947,6 +3281,8 @@ function buildPicker(){
     ['wash','세차장','<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#EAF6FF"/><g stroke="#2B2D42" stroke-width="9" stroke-linejoin="round"><path d="M60 250 L60 222 Q64 206 88 202 L120 202 L150 150 Q155 142 164 142 L246 142 Q254 142 260 150 L286 202 L314 202 Q338 206 344 228 L344 250 Q344 262 330 262 L74 262 Q60 262 60 250 Z" fill="#F2545B"/><circle cx="122" cy="262" r="28" fill="#3A3A48"/><circle cx="282" cy="262" r="28" fill="#3A3A48"/></g><g fill="#fff" stroke="#9CC9E8" stroke-width="5"><circle cx="110" cy="120" r="22"/><circle cx="150" cy="96" r="14"/><circle cx="300" cy="110" r="18"/><circle cx="250" cy="300" r="16"/><circle cx="170" cy="310" r="12"/></g></svg>'],
     ['garage','정비소','<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#FFF6E5"/><g stroke="#2B2D42" stroke-width="9" stroke-linejoin="round"><circle cx="150" cy="230" r="72" fill="#3A3A48"/><circle cx="150" cy="230" r="28" fill="#D3C0F5"/><path d="M250 120 L330 120 L330 300 L250 300 Z" fill="#F2545B"/><rect x="266" y="140" width="48" height="36" fill="#FFD93D"/><path d="M330 200 Q360 210 352 260" fill="none"/></g></svg>'],
     ['drive','운전하기','<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#B8E986"/><path d="M60 320 C150 330 140 200 220 200 S300 120 340 90" fill="none" stroke="#6B7280" stroke-width="56" stroke-linecap="round"/><path d="M60 320 C150 330 140 200 220 200 S300 120 340 90" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="14 12"/><rect x="290" y="140" width="34" height="62" rx="9" fill="#3A3A48" stroke="#2B2D42" stroke-width="5"/><circle cx="307" cy="158" r="9" fill="#F2545B"/><circle cx="307" cy="184" r="9" fill="#5BC27A"/></svg>'],
+    ['build','내 차 만들기','<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#FFF4EC"/><path d="M60 250 L60 214 Q64 196 92 192 L120 192 L150 138 Q155 130 165 130 L245 130 Q255 130 261 138 L290 192 L310 192 Q338 196 342 220 L342 250 Z" fill="#F2545B" stroke="#2B2D42" stroke-width="10" stroke-linejoin="round"/><path d="M162 184 L178 150 L236 150 L254 184 Z" fill="#BFE6FA" stroke="#2B2D42" stroke-width="8"/><circle cx="120" cy="262" r="34" fill="#3A3A48" stroke="#2B2D42" stroke-width="8"/><circle cx="282" cy="262" r="34" fill="#3A3A48" stroke="#2B2D42" stroke-width="8"/><circle cx="120" cy="262" r="12" fill="#FFD93D"/><circle cx="282" cy="262" r="12" fill="#FFD93D"/><path d="M300 70 L312 96 L340 98 L318 116 L326 144 L300 128 L274 144 L282 116 L260 98 L288 96 Z" fill="#FFD93D" stroke="#2B2D42" stroke-width="7" stroke-linejoin="round"/></svg>'],
+    ['rail','기찻길 잇기','<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#B8E986"/><path d="M40 260 L200 260 A90 90 0 0 0 290 170 L290 40" fill="none" stroke="#C9A27A" stroke-width="64"/><path d="M40 238 L200 238 A68 68 0 0 0 268 170 L268 40 M40 282 L200 282 A112 112 0 0 0 312 170 L312 40" fill="none" stroke="#5A5A6E" stroke-width="10"/><rect x="70" y="200" width="96" height="60" rx="10" fill="#F2545B" stroke="#2B2D42" stroke-width="10"/><rect x="70" y="160" width="44" height="44" fill="#3D7BE0" stroke="#2B2D42" stroke-width="10"/><circle cx="92" cy="268" r="16" fill="#2B2D42"/><circle cx="146" cy="268" r="16" fill="#2B2D42"/></svg>'],
     ['puzzle','조각 퍼즐','<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#EEF6FF"/><g stroke="#2B2D42" stroke-width="10" stroke-linejoin="round"><path d="M70 70 H190 V115 a25 25 0 1 1 0 50 V190 H70 Z" fill="#FF7A59"/><path d="M210 70 H330 V190 H285 a25 25 0 1 0 -50 0 H210 Z" fill="#FFD93D"/><path d="M70 210 H115 a25 25 0 1 0 50 0 H190 V330 H70 Z" fill="#6EC6F0"/><path d="M210 210 H330 V330 H210 V285 a25 25 0 1 1 0 -50 Z" fill="#5BC27A"/></g></svg>'],
     ['shadow','그림자 찾기','<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#F3F0FF"/><g transform="translate(-20 30) scale(.62)"><path d="M48 248 L48 210 Q52 192 80 188 L112 188 L146 126 Q151 118 161 118 L259 118 Q269 118 275 126 L306 188 L330 188 Q356 192 362 216 L362 248 Q362 264 346 264 L64 264 Q48 264 48 248 Z" fill="#3A3A48"/><circle cx="122" cy="264" r="34" fill="#3A3A48"/><circle cx="290" cy="264" r="34" fill="#3A3A48"/></g><g transform="translate(140 150) scale(.58)" stroke="#2B2D42" stroke-width="10"><path d="M48 248 L48 210 Q52 192 80 188 L112 188 L146 126 Q151 118 161 118 L259 118 Q269 118 275 126 L306 188 L330 188 Q356 192 362 216 L362 248 Q362 264 346 264 L64 264 Q48 264 48 248 Z" fill="#F2545B"/><circle cx="122" cy="264" r="34" fill="#FFD93D"/><circle cx="290" cy="264" r="34" fill="#FFD93D"/></g></svg>'],
     ['spot','다른 곳 찾기','<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#FFF4EC"/><rect x="50" y="110" width="140" height="180" rx="16" fill="#fff" stroke="#2B2D42" stroke-width="10"/><rect x="210" y="110" width="140" height="180" rx="16" fill="#fff" stroke="#2B2D42" stroke-width="10"/><circle cx="120" cy="200" r="34" fill="#6EC6F0" stroke="#2B2D42" stroke-width="8"/><circle cx="280" cy="200" r="34" fill="#FF8FC1" stroke="#2B2D42" stroke-width="8"/><circle cx="280" cy="200" r="54" fill="none" stroke="#F2545B" stroke-width="10"/></svg>'],
@@ -2996,7 +3332,7 @@ $('tPick').addEventListener('click',()=>{openPicker();tone(480)});
 $('pClose').addEventListener('click',()=>{picker.hidden=true});
 picker.addEventListener('click',e=>{if(e.target===picker)picker.hidden=true});
 onTap($('again'),()=>{const p=PICS[S.pic];S.fills[p.id]={};S.paints[p.id]={};S.pdone[p.id]=[];S.stickers[p.id]=[];stacks[p.id]=[];save();render();speak('새로 칠해요! 그림첩에 그대로 있어요.');tone(600)});
-onTap($('next'),()=>{const RE={oldbook:startOld,count:startCount,hangul:startHangul,signal:startSignal,match:startMatch,puzzle:startPuzzle,spot:startSpot,wash:startWash,garage:startGarage,drive:startDrive}[S.mode];if(RE){done.hidden=true;clearTimers();RE();return}S.pic=(S.pic+1)%PICS.length;save();render();if(S.level!==2)speak(PICS[S.pic].name);tone(520)});
+onTap($('next'),()=>{const RE={build:startBuild,rail:startRail,oldbook:startOld,count:startCount,hangul:startHangul,signal:startSignal,match:startMatch,puzzle:startPuzzle,spot:startSpot,wash:startWash,garage:startGarage,drive:startDrive}[S.mode];if(RE){done.hidden=true;clearTimers();RE();return}S.pic=(S.pic+1)%PICS.length;save();render();if(S.level!==2)speak(PICS[S.pic].name);tone(520)});
 
 /* 어른 설정: 제목을 2초 꾹 */
 const settings=$('settings');
@@ -3012,6 +3348,7 @@ holdButton($('picName'),2000,()=>{tone(700,.15);openSettings()});
 $('sClose').addEventListener('click',()=>{settings.hidden=true});
 settings.addEventListener('click',e=>{if(e.target===settings)settings.hidden=true});
 
+try{(S.mycars||[]).forEach(c=>{PICS.push(myCarPic(c));if(!S.fills[c.id])S.fills[c.id]=myFills(c)})}catch(e){}
 buildPalette();buildTray();render();
 /* 앱을 켜면 메인 화면(놀이·그림 고르기)부터 */
 setTimeout(()=>{try{openPicker();const pk=$('picks');pk.scrollTop=0;(pk.closest('.sheet,.pbox')||pk.parentElement).scrollTop=0}catch(e){}},60);
@@ -3038,7 +3375,7 @@ setTimeout(()=>{try{openPicker();const pk=$('picks');pk.scrollTop=0;(pk.closest(
   addEventListener('appinstalled',()=>{btn.hidden=true});
   if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   /* 새 버전 확인: 앱이 열리거나 다시 화면에 나올 때 */
-  const APP_V="22";
+  const APP_V="23";
   function checkUpdate(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
       if(!j||j.v===APP_V)return;
