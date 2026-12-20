@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#DCEFF6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,14 +25,14 @@
   --gap:14px;
   color-scheme:light;
 }
-html{height:100%;box-sizing:border-box}
+html{height:100%;box-sizing:border-box;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *,*::before,*::after{box-sizing:border-box}
 body{
   height:100%;overflow:hidden;margin:0;
   background:var(--bg) radial-gradient(var(--bg-dot) 2px,transparent 2.5px) 0 0/28px 28px;
   color:var(--ink);font-family:var(--display);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+  touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;
 }
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
@@ -1503,6 +1503,21 @@ function musicOn(){
 function musicOff(){if(mus.timer){clearInterval(mus.timer);mus.timer=null}
   if(mus.gain){try{mus.gain.disconnect()}catch(e){}mus.gain=null}}
 addEventListener('pointerdown',()=>{if(S.audio===2)musicOn()},{capture:true});
+/* v28: 화면 확대 막기 — 두 손가락 벌리기·두 번 톡톡으로 커지지 않게, 혹시 커지면 원래 크기로 되돌려요 */
+(function(){
+  const stop=e=>{if(e.cancelable)e.preventDefault()};
+  document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))stop(e)},{passive:false});
+  ['gesturestart','gesturechange','gestureend'].forEach(k=>document.addEventListener(k,stop,{passive:false}));
+  document.addEventListener('dblclick',stop,{passive:false});
+  document.addEventListener('wheel',e=>{if(e.ctrlKey)stop(e)},{passive:false});
+  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))stop(e)});
+  const meta=document.querySelector('meta[name=viewport]'),base=meta&&meta.content;let fixT=null;
+  function unzoom(){const vv=window.visualViewport;if(!vv||!meta||vv.scale<=1.02)return;
+    meta.content=base.replace('maximum-scale=1','maximum-scale=1.01');requestAnimationFrame(()=>{meta.content=base;window.scrollTo(0,0)})}
+  if(window.visualViewport)visualViewport.addEventListener('resize',()=>{clearTimeout(fixT);fixT=setTimeout(unzoom,250)});
+  setInterval(unzoom,2000);
+})();
+
 document.addEventListener('visibilitychange',()=>{document.hidden?musicOff():musicOn()});
 
 /* 탈것 효과음 */
@@ -4191,7 +4206,7 @@ setTimeout(()=>{try{showIntro()}catch(e){openPicker('modes')}},30);
   addEventListener('appinstalled',()=>{btn.hidden=true});
   if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   /* 새 버전 확인: 앱이 열리거나 다시 화면에 나올 때 */
-  const APP_V="27";
+  const APP_V="28";
   function checkUpdate(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
       if(!j||j.v===APP_V)return;
