@@ -746,6 +746,53 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 .tool.tool-home{background:#5BC27A;color:#fff;box-shadow:0 6px 0 #3E9A5B}.tool.tool-home:active{box-shadow:0 2px 0 #3E9A5B}
 .tool.tool-home span{font-size:.92em}
 .tw-right{display:flex;gap:10px;pointer-events:auto}.tw-snd{font-size:clamp(16px,2.4vh,20px)}
+/* v32 장난감 게임 같은 주방 */
+.kc .kc-view{background:none}.kc .bt-opts .kc-opt{transition:transform .15s}.kc .bt-opts .kc-opt:active{transform:scale(.9)}
+.kc-opt.used{opacity:.35;filter:grayscale(.6)}.kc-opt.big{grid-column:span 2;background:linear-gradient(#FFB36B,#FF8A3D);color:#fff;box-shadow:0 5px 0 #D9622A}.kc-opt.big span{color:#fff;font-size:18px}
+.kc-steps span{transition:all .3s}.kc-steps span.now{box-shadow:0 3px 0 #D9782A;transform:scale(1.06)}
+.kc-chefb{animation:kcIdle 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}@keyframes kcIdle{50%{transform:translateY(-4px) scaleY(1.02)}}
+.kc-arm{transform-box:fill-box;transform-origin:left bottom;animation:kcWave 1.2s ease-in-out infinite}@keyframes kcWave{50%{transform:rotate(-16deg)}}
+.kc-eyes{animation:kcBlink 4s infinite;transform-box:fill-box;transform-origin:center}@keyframes kcBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+#kcChef.cheer .kc-chefb{animation:kcJump .7s cubic-bezier(.3,1.6,.5,1) 2}@keyframes kcJump{40%{transform:translateY(-26px) scale(1.05,.95)}}
+.kc-say{transition:none}.kc-say.on{animation:kcSay 2.2s ease-out forwards}@keyframes kcSay{0%{opacity:0;transform:scale(.5)}12%{opacity:1;transform:scale(1.08)}20%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.kc-say{transform-box:fill-box;transform-origin:right bottom}
+.kc-jar{animation:kcJar 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}@keyframes kcJar{0%,80%,100%{transform:none}88%{transform:rotate(-6deg)}94%{transform:rotate(5deg)}}
+.kc-swing{transform-box:fill-box;transform-origin:center top;animation:kcSwing 2.6s ease-in-out infinite}@keyframes kcSwing{50%{transform:rotate(7deg)}}
+.kc-puff{animation:kcPuff .9s ease-out forwards}@keyframes kcPuff{from{opacity:.95;transform:none}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.6)}}
+.kc-twinkle{transform-box:fill-box;transform-origin:center;animation:kcTw .8s ease-out forwards}@keyframes kcTw{from{opacity:1;transform:scale(.2)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(90deg)}}
+.kc-fly{animation:kcFly .62s cubic-bezier(.4,0,.6,1) forwards}@keyframes kcFly{0%{transform:translate(var(--sx),-240px) scale(.7) rotate(-20deg)}60%{transform:translate(calc(var(--sx) * .3),-60px) scale(1) rotate(10deg)}100%{transform:translate(0,0) scale(.5) rotate(0);opacity:.2}}
+.kc-shell{animation:kcShell .8s ease-in forwards}@keyframes kcShell{to{transform:translate(var(--dx),80px) rotate(80deg);opacity:0}}
+.kc-land{transform-box:fill-box;transform-origin:center bottom;animation:kcLand .5s cubic-bezier(.3,1.6,.5,1)}@keyframes kcLand{0%{transform:scale(1.4,.4)}60%{transform:scale(.9,1.15)}}
+.kc-pop{transform-box:fill-box;transform-origin:center;animation:kcPop .5s cubic-bezier(.3,1.7,.5,1)}@keyframes kcPop{0%{transform:scale(0)}}
+.kc-press{animation:kcPress .45s ease-out forwards}@keyframes kcPress{0%{transform:translateY(-60px)}45%{transform:translateY(0) scale(.92)}70%{transform:translateY(-8px)}100%{transform:translateY(-70px);opacity:0}}
+.kc-drop{transform-box:fill-box;transform-origin:center bottom;animation:kcDrop .5s cubic-bezier(.3,1.4,.5,1)}@keyframes kcDrop{0%{transform:translateY(-200px)}70%{transform:translateY(0) scale(1.1,.85)}}
+.kc-squash{animation:kcSquash .5s ease-out .35s}@keyframes kcSquash{40%{transform:scale(1.08,.9)}}
+.kc-squish{transform-box:fill-box;animation:kcSquish .45s cubic-bezier(.3,1.6,.5,1)}@keyframes kcSquish{0%{transform:scale(.3,.1)}60%{transform:scale(1.1,.9)}}
+.kc-tilt{animation:kcTilt .9s ease-in-out}@keyframes kcTilt{40%,70%{transform:rotate(28deg)}}
+.kc-stream{stroke-dasharray:220;animation:kcStream .9s ease-in-out forwards}@keyframes kcStream{0%{stroke-dashoffset:220}40%{stroke-dashoffset:0}80%{stroke-dashoffset:0;opacity:1}100%{opacity:0}}
+.kc-fillup{transition:all .6s}
+.kc-bag.squeeze{animation:kcBag .45s}@keyframes kcBag{40%{transform:scale(.82,1.06)}}
+.kc-drip{animation:kcDrip .6s ease-out}@keyframes kcDrip{0%{transform:scaleY(.1)}70%{transform:scaleY(1.06)}}
+.kc-fall{animation:kcFall .5s ease-in both}@keyframes kcFall{from{transform:translateY(-160px);opacity:0}}
+.kc-float{animation:kcFloat 1.8s ease-in-out infinite}@keyframes kcFloat{50%{transform:translateY(6px) rotate(1.5deg)}}
+.kc-flip{animation:kcFlip .6s ease-in-out}@keyframes kcFlip{0%{transform:none}30%{transform:translateY(-70px) scaleY(.2)}60%{transform:translateY(-40px) scaleY(-1)}100%{transform:none}}
+.kc-bub{animation:kcBub 1s ease-in-out infinite}@keyframes kcBub{0%{transform:translateY(4px) scale(.6);opacity:.3}50%{opacity:1}100%{transform:translateY(-16px) scale(1.1);opacity:0}}
+.kc-steam{animation:kcSteam 2s ease-out infinite;opacity:0}@keyframes kcSteam{0%{transform:translateY(20px);opacity:0}40%{opacity:.7}100%{transform:translateY(-40px);opacity:0}}
+.kc-slide{animation:kcSlide .5s cubic-bezier(.3,1.3,.5,1)}@keyframes kcSlide{from{transform:translateY(-260px) rotate(-6deg)}}
+.kc-slidein{animation:kcSlideIn .45s cubic-bezier(.3,1.4,.5,1)}@keyframes kcSlideIn{from{transform:translateX(-340px)}}
+.kc-rollup{animation:kcRollUp .9s ease-in forwards}@keyframes kcRollUp{to{transform:scaleY(.06) translateY(-1200px);opacity:.4}}
+.kc-rollin{transform-box:fill-box;transform-origin:center;animation:kcRollIn .6s cubic-bezier(.3,1.5,.5,1)}@keyframes kcRollIn{from{transform:scale(.4,1.2) rotate(-8deg)}}
+.kc-popout{transform-box:fill-box;transform-origin:center;animation:kcPopOut .5s cubic-bezier(.3,1.6,.5,1)}@keyframes kcPopOut{from{transform:translate(40px,0) rotate(-90deg) scale(.6)}}
+.kc-chop{animation:kcChop .35s ease-in-out}@keyframes kcChop{50%{transform:translateY(40px)}}
+.kc-flame{transform-box:fill-box;transform-origin:center bottom;animation:kcFlame .5s ease-in-out infinite alternate}@keyframes kcFlame{to{transform:scale(.8,1.25)}}
+.kc-hintarrow{animation:kcHintX 1.2s ease-in-out infinite}@keyframes kcHintX{50%{transform:translateX(8px)}}.kc-hintarrow2{animation:kcHintY 1s ease-in-out infinite}@keyframes kcHintY{50%{transform:translateY(-10px)}}
+.kc-dial{animation:kcDial 3.6s linear 1.2s both}@keyframes kcDial{to{transform:rotate(360deg)}}.kc-blink{animation:kcBlinkL .5s steps(2) infinite}@keyframes kcBlinkL{50%{opacity:.3}}
+.kc-glow2{animation:kcGlow2 .8s ease-in-out infinite alternate}@keyframes kcGlow2{from{opacity:.65}to{opacity:1}}
+.kc-heat .kc-wave{animation:kcWave2 1.4s ease-in-out infinite;opacity:0}.kc-heat .kc-wave:nth-child(2){animation-delay:.4s}.kc-heat .kc-wave:nth-child(3){animation-delay:.8s}@keyframes kcWave2{0%{opacity:0;transform:translateY(10px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-30px)}}
+.kc-trayin{animation:kcTray .8s cubic-bezier(.3,1.2,.5,1) .35s both}@keyframes kcTray{from{transform:translateX(320px)}}
+.kc-door{animation:kcDoor 2s ease-in-out both}@keyframes kcDoor{0%{transform:none}15%,62%{transform:translateY(160px) scaleY(.08)}80%,100%{transform:none}}
+.kc-dooropen{animation:kcDoorO .6s ease-out forwards}@keyframes kcDoorO{to{transform:translateY(160px) scaleY(.08)}}
+.kc-cooked{transition:opacity 3.4s linear}.kc-cooked.kc-bake{opacity:1}
 .tb-left{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
 .home-btn{flex:none;display:flex;align-items:center;gap:4px;border:0;border-radius:999px;padding:6px 14px 6px 8px;background:#5BC27A;color:#fff;font:inherit;font-weight:900;font-size:17px;box-shadow:0 4px 0 #3E9A5B;touch-action:manipulation;cursor:pointer}
 .home-btn svg{width:34px;height:34px}.home-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3E9A5B}
@@ -2803,68 +2850,121 @@ COOK_ICON.donut='<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" heig
 COOK_ICON.gimbap='<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#EEFBEF"/>'+[[130,170],[270,170],[200,280]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="70" fill="#2F4F3A" stroke="#2B2D42" stroke-width="8"/><circle cx="${x}" cy="${y}" r="58" fill="#fff"/><rect x="${x-14}" y="${y-30}" width="28" height="22" fill="#FFD93D"/><rect x="${x-30}" y="${y-2}" width="22" height="22" fill="#F2545B"/><rect x="${x+8}" y="${y-2}" width="22" height="22" fill="#5BC27A"/><rect x="${x-10}" y="${y+18}" width="22" height="16" fill="#FF9F43"/>`).join('')+'</svg>';
 COOK_ICON.burger='<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#FFF6E5"/><path d="M90 300 L310 300 Q310 340 270 340 L130 340 Q90 340 90 300 Z" fill="#E8B66A" stroke="#2B2D42" stroke-width="8"/><rect x="80" y="262" width="240" height="34" rx="16" fill="#7A4A2A" stroke="#2B2D42" stroke-width="8"/><path d="M80 254 L320 254 L300 270 L280 256 L260 272 L240 256 L220 272 L200 256 L180 272 L160 256 L140 272 L120 256 L100 272 Z" fill="#5BC27A" stroke="#2B2D42" stroke-width="6" stroke-linejoin="round"/><path d="M90 232 L310 232 L300 254 L100 254 Z" fill="#FFD93D" stroke="#2B2D42" stroke-width="6"/><path d="M90 230 Q94 120 200 116 Q306 120 310 230 Z" fill="#E8B66A" stroke="#2B2D42" stroke-width="8"/><g fill="#FFF6D0"><ellipse cx="160" cy="160" rx="8" ry="5"/><ellipse cx="210" cy="146" rx="8" ry="5"/><ellipse cx="250" cy="170" rx="8" ry="5"/></g></svg>';
 
-/* ===== v31 주방 놀이 (쿠키·컵케이크·도넛·김밥·햄버거): 단계마다 고르고 콕콕 ===== */
+/* ===== v32 주방 놀이 (장난감 게임처럼): 반짝이는 주방 + 곰 요리사 + 손으로 문지르고 돌리는 조작 ===== */
 let kc=null;
+const KI='#2B2D42';
 const KC_ICING=['#FF8FC1','#FFFFFF','#FFD93D','#6EC6F0','#5BC27A','#9B6BE0','#8B5A3C','#F2545B'];
 const KC_CUT=[['star','별'],['heart','하트'],['bear','곰'],['car','자동차'],['flower','꽃'],['circle','동그라미']];
-const KC_SLOTS=[[110,150],[200,150],[290,150],[110,262],[200,262],[290,262]];
+const KC_SLOTS=[[120,190],[200,190],[280,190],[120,262],[200,262],[280,262]];
 const KC_FILL=[['danmuji','단무지','#FFD93D'],['ham','햄','#FF8FA8'],['spinach','시금치','#3FA34D'],['egg','계란','#FFE98A'],['carrot','당근','#FF9F43'],['crab','맛살','#F2545B']];
 const KC_BURG=[['patty','고기','#7A4A2A',30],['cheese','치즈','#FFD93D',12],['lettuce','양상추','#5BC27A',14],['tomato','토마토','#F2545B',14],['onion','양파','#F3E6FF',10],['pickle','피클','#8BBF4A',10],['egg','계란','#FFFFFF',16],['bacon','베이컨','#D9534F',12]];
-const KC_INFO={cookie:{name:'쿠키',steps:['반죽 밀기','모양 찍기','굽기','꾸미기']},cupcake:{name:'컵케이크',steps:['반죽 붓기','굽기','크림 짜기','토핑','냠냠']},donut:{name:'도넛',steps:['튀기기','글레이즈','스프링클','냠냠']},gimbap:{name:'김밥',steps:['김 깔기','밥 펴기','속 재료','돌돌 말기','썰기','냠냠']},burger:{name:'햄버거',steps:['쌓기','냠냠']}};
+const KC_ING={flour:['밀가루','#FFFFFF'],sugar:['설탕','#FFF6E0'],egg:['달걀','#FFD25A'],butter:['버터','#FFE066'],milk:['우유','#F4FBFF'],choco:['초코','#6B3E26']};
+const KC_INFO={
+  cookie:{name:'쿠키',ings:['flour','sugar','egg','butter'],steps:['재료 넣기','섞기','밀대로 밀기','모양 찍기','오븐','꾸미기']},
+  cupcake:{name:'컵케이크',ings:['flour','sugar','egg','milk','choco'],steps:['재료 넣기','섞기','반죽 붓기','오븐','크림 짜기','토핑','냠냠']},
+  donut:{name:'도넛',steps:['튀기기','글레이즈','스프링클','냠냠']},
+  gimbap:{name:'김밥',steps:['김 깔기','밥 펴기','속 재료','돌돌 말기','썰기','냠냠']},
+  burger:{name:'햄버거',steps:['고기 굽기','쌓기','냠냠']}};
+const KC_STEPKEY={cookie:['ing','mix','roll','cut','oven','deco'],cupcake:['ing','mix','pour','oven','cream','top','eat'],donut:['fry','glaze','spr','eat'],gimbap:['nori','rice','fill','roll2','slice','eat2'],burger:['grill','stack','eat']};
+const KC_HINT={ing:'재료를 콕콕 눌러 그릇에 넣어요',mix:'그릇 위를 빙글빙글 돌려 섞어요',roll:'밀대를 좌우로 쓱쓱 밀어요',cut:'모양 틀을 고르고 반죽을 콕!',oven:'오븐을 콕! 구워 볼까요?',deco:'색을 고르고 쿠키를 콕 꾸며요',
+  pour:'그릇을 콕콕 눌러 반죽을 부어요',cream:'짤주머니를 콕콕! 크림을 짜요',top:'토핑을 골라 크림 위에 콕!',eat:'콕콕 냠냠 먹어요',fry:'도넛을 콕! 뒤집어 노릇하게 튀겨요',glaze:'색을 고르고 도넛을 콕! 퐁당',spr:'스프링클을 골라 콕콕 뿌려요',
+  nori:'김을 콕 깔아요',rice:'주걱으로 밥을 쓱쓱 펴요',fill:'속 재료를 골라 콕! 3개 이상',roll2:'김밥을 위로 쓱 밀어 돌돌 말아요',slice:'칼로 콕콕 썰어요',eat2:'김밥을 하나씩 콕 냠냠',grill:'고기를 콕! 뒤집어 구워요',stack:'재료를 골라 쌓고, 마지막에 빵 뚜껑!'};
+
 function kcStart(k){clearTimers();done.hidden=true;ck=null;
-  kc={k,step:0,roll:0,cutter:'star',cookies:[],baked:false,col:KC_ICING[0],mode:'icing',cup:'#6EC6F0',batter:0,cream:0,tops:[],top:'berry',fried:0,glaze:null,spr:[],sprK:'rainbow',nori:false,rice:0,fill:[],rolled:false,cut:0,eaten:[],stack:['bunB'],bites:0,busy:false};
-  const g=$('game');g.innerHTML=`<div class="bt kc"><div class="bt-view"></div><div class="bt-side"><div class="kc-steps"></div><div class="kc-hint"></div><div class="bt-opts"></div><button type="button" class="mcb-go bt-go">다음 ▶</button></div></div>`;
+  kc={k,step:0,ing:[],mixA:0,mixDone:false,roll:0,cutter:'star',cookies:[],baked:false,col:KC_ICING[0],mode:'icing',cup:'#6EC6F0',batter:0,cream:0,tops:[],top:'berry',
+    fried:0,glaze:null,spr:[],sprK:'rainbow',nori:false,rice:0,fill:[],rolled:false,cut:0,eaten:[],stack:['bunB'],grill:0,bites:[],busy:false,fresh:null,pinX:200};
+  const g=$('game');g.innerHTML=`<div class="bt kc"><div class="bt-view kc-view"></div><div class="bt-side"><div class="kc-steps"></div><div class="kc-hint"></div><div class="bt-opts"></div><button type="button" class="mcb-go bt-go">다음 ▶</button></div></div>`;
   onTap(g.querySelector('.bt-go'),kcNext);kcStep(0);setScore(S.cookstars||0)}
-function kcStep(i){kc.step=i;const I=KC_INFO[kc.k],g=$('game');
-  g.querySelector('.kc-steps').innerHTML=I.steps.map((s,j)=>`<span class="${j<i?'ok':j===i?'now':''}">${j+1}. ${s}</span>`).join('');
-  const H={cookie:['반죽을 콕콕 눌러 밀대로 밀어요','모양 틀을 고르고 반죽을 콕!','🔥 굽기를 눌러요','색을 고르고 쿠키를 콕 꾸며요'],cupcake:['컵 색을 고르고 반죽을 콕콕 부어요','🔥 굽기를 눌러요','크림 색을 고르고 콕콕 짜요','토핑을 골라 크림 위에 콕!','콕콕 냠냠 먹어요'],
-    donut:['도넛을 콕콕 눌러 노릇하게 튀겨요','글레이즈 색을 고르고 도넛을 콕!','스프링클을 골라 콕콕 뿌려요','콕콕 냠냠 먹어요'],gimbap:['김을 콕 깔아요','밥을 콕콕 펴요','속 재료를 골라 콕! 3개 이상','김밥을 콕 눌러 돌돌 말아요','칼로 콕콕 썰어요','김밥을 하나씩 콕 냠냠'],burger:['재료를 골라 쌓고, 마지막에 빵 뚜껑!','콕콕 냠냠 먹어요']}[kc.k][i];
-  g.querySelector('.kc-hint').textContent=H;speak(H.replace(/🔥/g,''));kcBar();kcDraw()}
-function kcNext(){const I=KC_INFO[kc.k],s=kc.step,ok=kcReady();if(!ok){tone(300,.1);speak(kcNeed());return}
+const kcKey=()=>KC_STEPKEY[kc.k][kc.step];
+function kcStep(i){kc.step=i;kc.busy=false;const I=KC_INFO[kc.k],g=$('game');
+  g.querySelector('.kc-steps').innerHTML=I.steps.map((s,j)=>`<span class="${j<i?'ok':j===i?'now':''}">${j<i?'✓':j+1} ${s}</span>`).join('');
+  const H=KC_HINT[kcKey()];g.querySelector('.kc-hint').textContent=H;speak(H);kcBar();kcDraw()}
+function kcNext(){const I=KC_INFO[kc.k],s=kc.step;if(kc.busy)return;if(!kcReady()){tone(300,.1);const n=kcNeed();speak(n);kcSay(n);return}
   if(s<I.steps.length-1){tone(660,.08);tone(880,.08,.08);kcStep(s+1)}else kcFinish()}
-function kcReady(){const k=kc.k,s=kc.step;
-  if(k==='cookie')return [kc.roll>=5,kc.cookies.length>0,kc.baked,true][s];
-  if(k==='cupcake')return [kc.batter>=3,kc.baked,kc.cream>0,true,true][s];
-  if(k==='donut')return [kc.fried>=3,!!kc.glaze,true,true][s];
-  if(k==='gimbap')return [kc.nori,kc.rice>=4,kc.fill.length>=3,kc.rolled,kc.cut>=6,true][s];
-  if(k==='burger')return [kc.stack[kc.stack.length-1]==='bunT',true][s];return true}
-function kcNeed(){return {cookie:['반죽을 더 밀어요!','모양을 하나 찍어 봐요!','먼저 구워요!',''],cupcake:['반죽을 더 부어요!','먼저 구워요!','크림을 짜 봐요!','',''],donut:['조금 더 튀겨요!','글레이즈를 발라요!','',''],gimbap:['김을 깔아요!','밥을 더 펴요!','속 재료를 3개 넣어요!','김밥을 말아요!','조금 더 썰어요!',''],burger:['마지막에 빵 뚜껑을 덮어요!','']}[kc.k][kc.step]||''}
-function kcFinish(){const n=KC_INFO[kc.k].name;speak(n+' 완성! 맛있겠다!');ckDone(n+' 완성!',()=>kcStart(kc.k))}
-function kcBtn(box,inner,lab,on,fn){const b=document.createElement('button');b.type='button';b.className='bt-pat';b.setAttribute('aria-pressed',String(!!on));b.innerHTML=inner+(lab?`<span>${lab}</span>`:'');onTap(b,fn);box.appendChild(b);return b}
-const kcSw=c=>`<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="${c}" stroke="#2B2D42" stroke-width="3"/></svg>`;
-function kcBar(){const box=$('game').querySelector('.bt-opts');box.innerHTML='';const k=kc.k,s=kc.step;
-  const go=$('game').querySelector('.bt-go');go.textContent=s===KC_INFO[k].steps.length-1?'🎉 완성!':'다음 ▶';
-  const colors=(arr,key,after)=>arr.forEach(c=>kcBtn(box,kcSw(c),'',kc[key]===c,()=>{kc[key]=c;tone(700,.06);kcBar();after&&after()}));
-  if(k==='cookie'){if(s===1)KC_CUT.forEach(([c,n])=>kcBtn(box,`<svg viewBox="-40 -40 80 80">${kcShape(c,0,0,.62,'#F3D9A4')}</svg>`,n,kc.cutter===c,()=>{kc.cutter=c;tone(640,.06);speak(n+'!');kcBar()}));
-    if(s===2)kcBtn(box,'<b style="font-size:36px">🔥</b>','굽기',false,kcBake);
-    if(s===3){colors(KC_ICING,'col',()=>{kc.mode='icing'});kcBtn(box,`<svg viewBox="0 0 60 60">${[...Array(8)].map((_,i)=>`<rect x="${10+(i*13)%40}" y="${12+(i*17)%36}" width="10" height="4" rx="2" fill="${['#F2545B','#FFD93D','#6EC6F0','#5BC27A'][i%4]}" transform="rotate(${i*40} ${15+(i*13)%40} ${14+(i*17)%36})"/>`).join('')}</svg>`,'스프링클',kc.mode==='spr',()=>{kc.mode='spr';tone(800,.05);kcBar()});
-      kcBtn(box,'<svg viewBox="0 0 60 60"><circle cx="20" cy="22" r="6" fill="#5A3A1E"/><circle cx="38" cy="30" r="6" fill="#5A3A1E"/><circle cx="26" cy="40" r="6" fill="#5A3A1E"/></svg>','초코칩',kc.mode==='chip',()=>{kc.mode='chip';tone(800,.05);kcBar()})}}
-  if(k==='cupcake'){if(s===0)colors(['#6EC6F0','#FF8FC1','#FFD93D','#5BC27A','#9B6BE0','#FF9F43'],'cup');
-    if(s===1)kcBtn(box,'<b style="font-size:36px">🔥</b>','굽기',false,kcBake);
-    if(s===2)colors(['#FFB3D1','#FFFFFF','#8B5A3C','#BFE6FA','#C8F0B0','#D8C2FF','#FFE08A'],'col');
-    if(s===3){CD_TOPS.forEach(([c,n])=>kcBtn(box,`<svg viewBox="-24 -24 48 48">${cdTop(c,0,0,1)}</svg>`,n,kc.top===c,()=>{kc.top=c;tone(700,.06);kcBar()}))}}
-  if(k==='donut'){if(s===1)colors(['#FF8FC1','#6B3E26','#FFFFFF','#9EE6CF','#FFD93D','#6EC6F0','#9B6BE0'],'col');
-    if(s===2)[['rainbow','무지개'],['star','별'],['heart','하트'],['choco','초코']].forEach(([c,n])=>kcBtn(box,`<svg viewBox="-30 -30 60 60">${kcSpr(c,-10,-6,0)}${kcSpr(c,10,4,60)}${kcSpr(c,-4,12,120)}</svg>`,n,kc.sprK===c,()=>{kc.sprK=c;tone(700,.06);kcBar()}))}
-  if(k==='gimbap'&&s===2)KC_FILL.forEach(([c,n,col])=>kcBtn(box,`<svg viewBox="0 0 60 60"><rect x="8" y="22" width="44" height="16" rx="5" fill="${col}" stroke="#2B2D42" stroke-width="3"/></svg>`,n,kc.fill.includes(c),()=>{if(kc.fill.includes(c)||kc.fill.length>=6)return;kc.fill.push(c);[620,780].forEach((f,i)=>tone(f,.06,i*.06,.12));speak(n+'!');kcBar();kcDraw()}));
-  if(k==='burger'&&s===0){KC_BURG.forEach(([c,n,col])=>kcBtn(box,`<svg viewBox="-2 18 64 30">${kcLayer(c,30,38,.26)}</svg>`,n,false,()=>{if(kc.stack[kc.stack.length-1]==='bunT')return;if(kc.stack.length>=12){speak('너무 높아요! 빵 뚜껑을 덮어요');return}kc.stack.push(c);tone(500+kc.stack.length*40,.07);speak(n);kcDraw()}));
-    kcBtn(box,`<svg viewBox="-2 16 64 32">${kcLayer('bunT',30,44,.26)}</svg>`,'빵 뚜껑',false,()=>{if(kc.stack[kc.stack.length-1]==='bunT')return;if(kc.stack.length<2){speak('먼저 재료를 쌓아요!');return}kc.stack.push('bunT');[523,659,784].forEach((f,i)=>tone(f,.1,i*.08,.14));speak('뚜껑 덮기! 햄버거 완성!');kcDraw()});
+function kcReady(){const s=kcKey();
+  return {ing:kc.ing.length>=(KC_INFO[kc.k].ings||[]).length,mix:kc.mixDone,roll:kc.roll>=1,cut:kc.cookies.length>0,oven:kc.baked,pour:kc.batter>=3,cream:kc.cream>0,fry:kc.fried>=3,glaze:!!kc.glaze,
+    nori:kc.nori,rice:kc.rice>=1,fill:kc.fill.length>=3,roll2:kc.rolled,slice:kc.cut>=6,grill:kc.grill>=3,stack:kc.stack[kc.stack.length-1]==='bunT'}[s]??true}
+function kcNeed(){return {ing:'재료를 모두 넣어요!',mix:'조금 더 섞어요!',roll:'밀대로 더 밀어요!',cut:'모양을 하나 찍어 봐요!',oven:'오븐에 구워요!',pour:'반죽을 더 부어요!',cream:'크림을 짜 봐요!',fry:'조금 더 튀겨요!',glaze:'글레이즈를 발라요!',
+  nori:'김을 깔아요!',rice:'밥을 더 펴요!',fill:'속 재료를 3개 넣어요!',roll2:'김밥을 말아요!',slice:'조금 더 썰어요!',grill:'고기를 더 구워요!',stack:'마지막에 빵 뚜껑을 덮어요!'}[kcKey()]||''}
+function kcFinish(){const n=KC_INFO[kc.k].name;kcCheer(n+' 완성!');speak(n+' 완성! 맛있겠다!');ckDone(n+' 완성!',()=>kcStart(kc.k))}
+function kcBtn(box,inner,lab,on,fn,cls){const b=document.createElement('button');b.type='button';b.className='bt-pat kc-opt'+(cls?' '+cls:'');b.setAttribute('aria-pressed',String(!!on));b.innerHTML=inner+(lab?`<span>${lab}</span>`:'');onTap(b,fn);box.appendChild(b);return b}
+const kcSw=c=>`<svg viewBox="0 0 60 60"><defs><radialGradient id="sw${c.slice(1)}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${mixHex(c,'#000000',.25)}"/></radialGradient></defs><circle cx="30" cy="30" r="22" fill="url(#sw${c.slice(1)})" stroke="${KI}" stroke-width="3"/></svg>`;
+function kcIngIcon(k,s){s=s||1;const st=`stroke="${KI}" stroke-width="${3/s}" stroke-linejoin="round"`;
+  if(k==='flour')return `<g transform="scale(${s})"><path d="M-22 -26 L22 -26 L26 26 Q0 32 -26 26 Z" fill="#F7F1E3" ${st}/><path d="M-22 -26 Q-12 -36 0 -28 Q12 -36 22 -26" fill="#F7F1E3" ${st}/><rect x="-16" y="-6" width="32" height="18" rx="5" fill="#6EC6F0"/><text x="0" y="8" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">밀</text></g>`;
+  if(k==='sugar')return `<g transform="scale(${s})"><rect x="-20" y="-24" width="40" height="50" rx="8" fill="#FFB3D1" ${st}/><rect x="-14" y="-8" width="28" height="16" rx="4" fill="#fff"/>${[[-6,-2],[0,3],[6,-1]].map(([a,b])=>`<rect x="${a-2}" y="${b-2}" width="4" height="4" fill="#C9D1DC"/>`).join('')}</g>`;
+  if(k==='egg')return `<g transform="scale(${s})"><ellipse cx="0" cy="2" rx="20" ry="26" fill="#FFF8EE" ${st}/><ellipse cx="-7" cy="-8" rx="5" ry="8" fill="#fff"/></g>`;
+  if(k==='butter')return `<g transform="scale(${s})"><path d="M-26 -6 L6 -18 L28 -8 L-4 6 Z" fill="#FFF3A0" ${st}/><path d="M-26 -6 L-4 6 L-4 24 L-26 12 Z" fill="#FFE066" ${st}/><path d="M-4 6 L28 -8 L28 10 L-4 24 Z" fill="#F5D046" ${st}/></g>`;
+  if(k==='milk')return `<g transform="scale(${s})"><path d="M-16 -16 L0 -30 L16 -16 L16 28 L-16 28 Z" fill="#fff" ${st}/><path d="M-16 -2 L16 -2 L16 14 L-16 14 Z" fill="#6EC6F0"/><path d="M-6 -24 L0 -30 L6 -24" fill="none" ${st}/></g>`;
+  return `<g transform="scale(${s})"><rect x="-24" y="-16" width="48" height="32" rx="5" fill="#6B3E26" ${st}/><path d="M-8 -16 L-8 16 M8 -16 L8 16 M-24 0 L24 0" stroke="#8B5A3C" stroke-width="3"/></g>`}
+function kcBar(){const box=$('game').querySelector('.bt-opts');box.innerHTML='';const k=kc.k,key=kcKey();
+  const go=$('game').querySelector('.bt-go');go.textContent=kc.step===KC_INFO[k].steps.length-1?'🎉 완성!':'다음 ▶';
+  const colors=(arr,prop,after)=>arr.forEach(c=>kcBtn(box,kcSw(c),'',kc[prop]===c,()=>{kc[prop]=c;tone(700,.06);kcBar();after&&after()}));
+  if(key==='ing')KC_INFO[k].ings.forEach(n=>kcBtn(box,`<svg viewBox="-34 -34 68 68">${kcIngIcon(n,1)}</svg>`,KC_ING[n][0],kc.ing.includes(n),()=>kcAddIng(n),kc.ing.includes(n)?'used':''));
+  if(key==='cut')KC_CUT.forEach(([c,n])=>kcBtn(box,`<svg viewBox="-40 -40 80 80">${kcShape(c,0,0,.62,'url(#kcDough)')}</svg>`,n,kc.cutter===c,()=>{kc.cutter=c;tone(640,.06);speak(n+'!');kcBar()}));
+  if(key==='oven')kcBtn(box,'<b style="font-size:40px">🔥</b>','굽기',false,kcOvenRun,'big');
+  if(key==='deco'){colors(KC_ICING,'col',()=>{kc.mode='icing'});
+    kcBtn(box,`<svg viewBox="0 0 60 60">${[...Array(8)].map((_,i)=>`<rect x="${10+(i*13)%40}" y="${12+(i*17)%36}" width="10" height="4" rx="2" fill="${['#F2545B','#FFD93D','#6EC6F0','#5BC27A'][i%4]}" transform="rotate(${i*40} ${15+(i*13)%40} ${14+(i*17)%36})"/>`).join('')}</svg>`,'스프링클',kc.mode==='spr',()=>{kc.mode='spr';tone(800,.05);kcBar()});
+    kcBtn(box,'<svg viewBox="0 0 60 60"><circle cx="20" cy="22" r="6" fill="#5A3A1E"/><circle cx="38" cy="30" r="6" fill="#5A3A1E"/><circle cx="26" cy="40" r="6" fill="#5A3A1E"/></svg>','초코칩',kc.mode==='chip',()=>{kc.mode='chip';tone(800,.05);kcBar()})}
+  if(key==='pour')colors(['#6EC6F0','#FF8FC1','#FFD93D','#5BC27A','#9B6BE0','#FF9F43'],'cup',kcDraw);
+  if(key==='cream')colors(['#FFB3D1','#FFFFFF','#8B5A3C','#BFE6FA','#C8F0B0','#D8C2FF','#FFE08A'],'col',kcDraw);
+  if(key==='top')CD_TOPS.forEach(([c,n])=>kcBtn(box,`<svg viewBox="-24 -24 48 48">${cdTop(c,0,0,1)}</svg>`,n,kc.top===c,()=>{kc.top=c;tone(700,.06);kcBar()}));
+  if(key==='glaze')colors(['#FF8FC1','#6B3E26','#FFFFFF','#9EE6CF','#FFD93D','#6EC6F0','#9B6BE0'],'col');
+  if(key==='spr')[['rainbow','무지개'],['star','별'],['heart','하트'],['choco','초코']].forEach(([c,n])=>kcBtn(box,`<svg viewBox="-30 -30 60 60">${kcSpr(c,-10,-6,0)}${kcSpr(c,10,4,60)}${kcSpr(c,-4,12,120)}</svg>`,n,kc.sprK===c,()=>{kc.sprK=c;tone(700,.06);kcBar()}));
+  if(key==='fill')KC_FILL.forEach(([c,n,col])=>kcBtn(box,`<svg viewBox="0 0 60 60"><rect x="8" y="22" width="44" height="16" rx="5" fill="${col}" stroke="${KI}" stroke-width="3"/><rect x="12" y="25" width="30" height="4" rx="2" fill="#fff" opacity=".5"/></svg>`,n,kc.fill.includes(c),()=>{if(kc.fill.includes(c)||kc.fill.length>=6||kc.busy)return;kc.fill.push(c);kc.fresh='fill';[620,780].forEach((f,i)=>tone(f,.06,i*.06,.12));speak(n+'!');kcBar();kcDraw()}));
+  if(key==='stack'){KC_BURG.filter(b=>b[0]!=='patty'||true).forEach(([c,n])=>kcBtn(box,`<svg viewBox="-2 18 64 30">${kcLayer(c,30,38,.26)}</svg>`,n,false,()=>{if(kc.stack[kc.stack.length-1]==='bunT')return;if(kc.stack.length>=12){speak('너무 높아요! 빵 뚜껑을 덮어요');return}kc.stack.push(c);kc.fresh='stack';tone(500+kc.stack.length*40,.07);speak(n);kcDraw()}));
+    kcBtn(box,`<svg viewBox="-2 16 64 32">${kcLayer('bunT',30,44,.26)}</svg>`,'빵 뚜껑',false,()=>{if(kc.stack[kc.stack.length-1]==='bunT')return;if(kc.stack.length<2){speak('먼저 재료를 쌓아요!');return}kc.stack.push('bunT');kc.fresh='stack';[523,659,784].forEach((f,i)=>tone(f,.1,i*.08,.14));kcDraw();kcCheer('햄버거 완성!')});
     kcBtn(box,'<b style="font-size:28px">↺</b>','다시 쌓기',false,()=>{kc.stack=['bunB'];tone(400);kcDraw()})}
 }
-function kcBake(){if(kc.busy||kc.baked)return;kc.busy=true;kc.oven=true;kcDraw();speak('오븐에서 구워요. 따끈따끈!');for(let i=0;i<6;i++)tone(180+i*6,.25,i*.3,.05);
-  later(()=>{kc.busy=false;kc.oven=false;kc.baked=true;[784,988,1175].forEach((f,i)=>tone(f,.12,i*.1,.14));speak('띵! 다 구워졌어요!');kcDraw()},2400)}
-function kcShape(k,x,y,s,fill,stroke){const T=`transform="translate(${x} ${y}) scale(${s})"`,st=`stroke="${stroke||'#2B2D42'}" stroke-width="${5/s}" stroke-linejoin="round"`;
+/* ---------- 공통: 반짝이는 주방 배경 · 곰 요리사 · 말풍선 · 반짝이 ---------- */
+function kcDefs(){return `<defs>
+  <linearGradient id="kcWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9C7"/><stop offset="1" stop-color="#FFD9A8"/></linearGradient>
+  <pattern id="kcTile" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="none"/><path d="M0 0 L40 0 M0 0 L0 40" stroke="#F5C88E" stroke-width="2"/></pattern>
+  <linearGradient id="kcWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8A766"/><stop offset="1" stop-color="#C47A3D"/></linearGradient>
+  <linearGradient id="kcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FD0FF"/><stop offset="1" stop-color="#CFF0FF"/></linearGradient>
+  <radialGradient id="kcShine" cx=".3" cy=".25" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="kcMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F7FB"/><stop offset=".5" stop-color="#C9D1DC"/><stop offset="1" stop-color="#9AA3B5"/></linearGradient>
+  <linearGradient id="kcBowl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5FB8F0"/><stop offset=".35" stop-color="#9ED8FF"/><stop offset="1" stop-color="#3D8FD0"/></linearGradient>
+  <radialGradient id="kcDough" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF3D6"/><stop offset=".6" stop-color="#F3D9A4"/><stop offset="1" stop-color="#DDB774"/></radialGradient>
+  <radialGradient id="kcBaked" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F2C27A"/><stop offset=".6" stop-color="#D9973F"/><stop offset="1" stop-color="#B0702A"/></radialGradient>
+  <radialGradient id="kcBatter" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FFF0C9"/><stop offset="1" stop-color="#E9C27E"/></radialGradient>
+  <radialGradient id="kcGlow" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#FFE066"/><stop offset=".6" stop-color="#FF9F43"/><stop offset="1" stop-color="#E0552B"/></radialGradient>
+  <linearGradient id="kcOil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD25A"/><stop offset="1" stop-color="#E89B2A"/></linearGradient>
+  <filter id="kcSh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="3" flood-color="#5A3A1E" flood-opacity=".28"/></filter>
+  <mask id="kcBite"><rect width="400" height="420" fill="#fff"/>${(kc.bites||[]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="40" fill="#000"/>${[-30,0,30].map(d=>`<circle cx="${x+d}" cy="${y+(y<230?34:-34)}" r="12" fill="#fff"/>`).join('')}`).join('')}</mask></defs>`}
+function kcBg(){return `<rect width="400" height="420" rx="28" fill="url(#kcWall)"/><rect width="400" height="300" fill="url(#kcTile)"/>
+  <g><rect x="22" y="26" width="104" height="86" rx="12" fill="url(#kcSky)" stroke="#fff" stroke-width="8"/><circle cx="98" cy="52" r="14" fill="#FFE066"/><path d="M34 98 Q60 80 82 96 Q100 84 118 98 L118 108 L34 108 Z" fill="#8FD98A"/><path d="M74 26 L74 112 M22 68 L126 68" stroke="#fff" stroke-width="6"/>
+    <path d="M14 20 Q40 60 30 118 L14 118 Z M134 20 Q108 60 118 118 L134 118 Z" fill="#FF8FC1" stroke="${KI}" stroke-width="3"/><rect x="10" y="14" width="128" height="10" rx="5" fill="#C47A3D"/></g>
+  <g><rect x="250" y="86" width="132" height="10" rx="4" fill="#C47A3D"/>${[[268,'#FF9F43'],[302,'#6EC6F0'],[338,'#F2545B']].map(([x,c],i)=>`<g class="kc-jar" style="animation-delay:${i*.6}s"><rect x="${x-12}" y="${56+i%2*6}" width="26" height="${30-i%2*6}" rx="6" fill="${c}" stroke="${KI}" stroke-width="3"/><rect x="${x-14}" y="${52+i%2*6}" width="30" height="8" rx="3" fill="#fff" stroke="${KI}" stroke-width="3"/><rect x="${x-7}" y="${62+i%2*6}" width="5" height="16" rx="2.5" fill="#fff" opacity=".6"/></g>`).join('')}</g>
+  <g><path d="M170 30 L236 30" stroke="#9AA3B5" stroke-width="5" stroke-linecap="round"/><g class="kc-swing"><path d="M184 30 L184 74" stroke="#9AA3B5" stroke-width="5"/><ellipse cx="184" cy="84" rx="9" ry="13" fill="url(#kcMetal)" stroke="${KI}" stroke-width="3"/></g><g class="kc-swing" style="animation-delay:.7s"><path d="M222 30 L222 66" stroke="#9AA3B5" stroke-width="5"/><path d="M214 66 Q222 100 230 66 M218 66 Q222 94 226 66" fill="none" stroke="#9AA3B5" stroke-width="3"/></g></g>
+  <rect y="300" width="400" height="120" fill="url(#kcWood)"/><rect y="292" width="400" height="14" rx="4" fill="#F0B577"/><path d="M0 330 Q120 322 240 334 T400 328 M0 370 Q140 362 260 376 T400 368" stroke="#B36B2E" stroke-width="3" fill="none" opacity=".5"/>`}
+function kcChef(){return `<g id="kcChef" transform="translate(348 414)"><g class="kc-chefb"><ellipse cx="0" cy="-30" rx="34" ry="32" fill="#C98A5B" stroke="${KI}" stroke-width="4"/><path d="M-22 -40 Q0 -28 22 -40 L24 -6 L-24 -6 Z" fill="#fff" stroke="${KI}" stroke-width="3"/>
+  <g class="kc-arm"><path d="M24 -40 Q44 -54 46 -72" stroke="${KI}" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M24 -40 Q44 -54 46 -72" stroke="#C98A5B" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="46" cy="-76" r="9" fill="#C98A5B" stroke="${KI}" stroke-width="3"/></g>
+  <circle cx="-22" cy="-102" r="11" fill="#C98A5B" stroke="${KI}" stroke-width="4"/><circle cx="22" cy="-102" r="11" fill="#C98A5B" stroke="${KI}" stroke-width="4"/>
+  <circle cx="0" cy="-82" r="28" fill="#D9A06B" stroke="${KI}" stroke-width="4"/><ellipse cx="0" cy="-72" rx="13" ry="9" fill="#F3D3B0"/><ellipse cx="0" cy="-77" rx="5" ry="4" fill="${KI}"/>
+  <g class="kc-eyes"><circle cx="-10" cy="-88" r="3.8" fill="${KI}"/><circle cx="10" cy="-88" r="3.8" fill="${KI}"/></g><path d="M-5 -68 Q0 -62 5 -68" stroke="${KI}" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="-17" cy="-74" r="4.5" fill="#FF8FC1" opacity=".7"/><circle cx="17" cy="-74" r="4.5" fill="#FF8FC1" opacity=".7"/>
+  <path d="M-20 -106 L-20 -120 Q-34 -126 -26 -140 Q-20 -156 0 -150 Q20 -156 26 -140 Q34 -126 20 -120 L20 -106 Z" fill="#fff" stroke="${KI}" stroke-width="4"/></g>
+  <g transform="translate(0 -150)"><g id="kcSay" class="kc-say" opacity="0"><path d="M-150 -212 L-10 -212 Q2 -212 2 -200 L2 -168 Q2 -156 -10 -156 L-30 -156 L-40 -140 L-48 -156 L-150 -156 Q-162 -156 -162 -168 L-162 -200 Q-162 -212 -150 -212 Z" fill="#fff" stroke="${KI}" stroke-width="3.5"/><text id="kcSayT" x="-80" y="-177" text-anchor="middle" font-size="20" font-weight="900" fill="${KI}"></text></g></g></g>`}
+function kcSay(txt){const s=document.getElementById('kcSay');if(!s)return;document.getElementById('kcSayT').textContent=txt;s.classList.remove('on');void s.getBBox();s.classList.add('on')}
+function kcCheer(txt){const c=document.getElementById('kcChef');if(c){c.classList.remove('cheer');void c.getBBox();c.classList.add('cheer')}if(txt)kcSay(txt);
+  const v=$('game').querySelector('.kc-view');if(v){const r=v.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.45,'#FFE066',18)}[784,988,1318].forEach((f,i)=>tone(f,.1,i*.08,.13))}
+function kcFx(svg,html,ms){const fx=document.getElementById('kcFx');if(!fx)return;const g=document.createElementNS(NS,'g');g.innerHTML=html;fx.appendChild(g);setTimeout(()=>g.remove(),ms||1200)}
+function kcPuff(x,y,c,n){kcFx(null,[...Array(n||8)].map((_,i)=>{const a=i/(n||8)*Math.PI*2,d=26+Math.random()*24;return `<circle class="kc-puff" style="--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-10}px;animation-delay:${Math.random()*.08}s" cx="${x}" cy="${y}" r="${6+Math.random()*6}" fill="${c||'#fff'}"/>`}).join(''),1000)}
+function kcStars(x,y){kcFx(null,[...Array(6)].map((_,i)=>{const a=i/6*Math.PI*2;return `<path class="kc-twinkle" style="--dx:${Math.cos(a)*44}px;--dy:${Math.sin(a)*44}px" d="${starD(x,y,10,4)}" fill="#FFE066" stroke="${KI}" stroke-width="2"/>`}).join(''),900)}
+/* ---------- 모양 ---------- */
+function kcShape(k,x,y,s,fill,stroke){const T=`transform="translate(${x} ${y}) scale(${s})"`,st=`stroke="${stroke||KI}" stroke-width="${5/s}" stroke-linejoin="round"`;
   if(k==='star')return `<path ${T} d="${starD(0,0,46,22)}" fill="${fill}" ${st}/>`;
   if(k==='heart')return `<path ${T} d="${HEART_D(0,2,42)}" fill="${fill}" ${st}/>`;
   if(k==='bear')return `<g ${T}><circle cx="-28" cy="-28" r="16" fill="${fill}" ${st}/><circle cx="28" cy="-28" r="16" fill="${fill}" ${st}/><circle r="38" fill="${fill}" ${st}/></g>`;
   if(k==='car')return `<path ${T} d="M-46 14 L-46 -6 Q-44 -14 -32 -16 L-22 -34 Q-18 -40 -8 -40 L18 -40 Q26 -40 30 -34 L38 -16 Q46 -14 48 -4 L48 14 Q48 22 40 22 L-38 22 Q-46 22 -46 14 Z" fill="${fill}" ${st}/>`;
   if(k==='flower')return `<g ${T}>${[0,72,144,216,288].map(a=>`<circle cx="0" cy="-24" r="20" transform="rotate(${a})" fill="${fill}" ${st}/>`).join('')}<circle r="20" fill="${fill}"/></g>`;
   return `<circle ${T} r="40" fill="${fill}" ${st}/>`}
-function kcSpr(k,x,y,a){if(k==='star')return `<path d="${starD(x,y,6,2.6)}" fill="#FFD93D"/>`;if(k==='heart')return `<path d="${HEART_D(x,y,5)}" fill="#FF3D7F"/>`;
+function kcCookieFace(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})" opacity=".55"><circle cx="-10" cy="-4" r="3" fill="${KI}"/><circle cx="10" cy="-4" r="3" fill="${KI}"/><path d="M-6 6 Q0 11 6 6" stroke="${KI}" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`}
+function kcSpr(k,x,y,a){if(k==='star')return `<path d="${starD(x,y,6,2.6)}" fill="#FFD93D" stroke="${KI}" stroke-width="1"/>`;if(k==='heart')return `<path d="${HEART_D(x,y,5)}" fill="#FF3D7F" stroke="${KI}" stroke-width="1"/>`;
   if(k==='choco')return `<rect x="${x-5}" y="${y-2}" width="10" height="4" rx="2" fill="#5A3A1E" transform="rotate(${a} ${x} ${y})"/>`;
   return `<rect x="${x-6}" y="${y-2}" width="12" height="4.5" rx="2.2" fill="${['#F2545B','#FFD93D','#6EC6F0','#5BC27A','#9B6BE0','#fff'][Math.abs(Math.round(x*7+y*3))%6]}" transform="rotate(${a} ${x} ${y})"/>`}
-function kcLayer(k,x,y,s){const W=220*s,ink='#2B2D42',sw=Math.max(2,6*s);const B=(c,h,extra)=>`<rect x="${x-W/2}" y="${y-h}" width="${W}" height="${h}" rx="${h/2}" fill="${c}" stroke="${ink}" stroke-width="${sw}"/>${extra||''}`;
+function kcLayer(k,x,y,s){const W=220*s,ink=KI,sw=Math.max(2,6*s);const B=(c,h)=>`<rect x="${x-W/2}" y="${y-h}" width="${W}" height="${h}" rx="${h/2}" fill="${c}" stroke="${ink}" stroke-width="${sw}"/><rect x="${x-W/2+10*s}" y="${y-h+3*s}" width="${W*.5}" height="${Math.max(2,h*.22)}" rx="${h*.1}" fill="#fff" opacity=".35"/>`;
   if(k==='bunB')return `<path d="M${x-W/2} ${y-28*s} L${x+W/2} ${y-28*s} Q${x+W/2} ${y} ${x+W/2-24*s} ${y} L${x-W/2+24*s} ${y} Q${x-W/2} ${y} ${x-W/2} ${y-28*s} Z" fill="#E8B66A" stroke="${ink}" stroke-width="${sw}"/>`;
-  if(k==='bunT')return `<path d="M${x-W/2} ${y} Q${x-W/2+6*s} ${y-90*s} ${x} ${y-92*s} Q${x+W/2-6*s} ${y-90*s} ${x+W/2} ${y} Z" fill="#E8B66A" stroke="${ink}" stroke-width="${sw}"/>${[[-50,-50],[0,-66],[46,-44],[-20,-30],[26,-24]].map(([a,b])=>`<ellipse cx="${x+a*s}" cy="${y+b*s}" rx="${7*s}" ry="${4*s}" fill="#FFF6D0"/>`).join('')}`;
+  if(k==='bunT')return `<path d="M${x-W/2} ${y} Q${x-W/2+6*s} ${y-90*s} ${x} ${y-92*s} Q${x+W/2-6*s} ${y-90*s} ${x+W/2} ${y} Z" fill="#E8B66A" stroke="${ink}" stroke-width="${sw}"/><path d="M${x-W/2+30*s} ${y-40*s} Q${x-30*s} ${y-80*s} ${x+10*s} ${y-82*s}" stroke="#fff" stroke-width="${8*s}" fill="none" stroke-linecap="round" opacity=".45"/>${[[-50,-50],[0,-66],[46,-44],[-20,-30],[26,-24]].map(([a,b])=>`<ellipse cx="${x+a*s}" cy="${y+b*s}" rx="${7*s}" ry="${4*s}" fill="#FFF6D0"/>`).join('')}`;
   const L=KC_BURG.find(b=>b[0]===k);const c=L[2],h=L[3]*s;
   if(k==='lettuce')return `<path d="M${x-W/2-10*s} ${y-h} ${[...Array(9)].map((_,i)=>`L${x-W/2-10*s+(W+20*s)*(i+.5)/9} ${y+(i%2?2:-2)*s} L${x-W/2-10*s+(W+20*s)*(i+1)/9} ${y-h}`).join(' ')} Z" fill="${c}" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>`;
   if(k==='cheese')return `<path d="M${x-W/2-6*s} ${y-h} L${x+W/2+6*s} ${y-h} L${x+W/2+6*s} ${y} L${x+30*s} ${y} L${x+20*s} ${y+18*s} L${x+10*s} ${y} L${x-W/2-6*s} ${y} Z" fill="${c}" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>`;
@@ -2874,59 +2974,155 @@ function kcLayer(k,x,y,s){const W=220*s,ink='#2B2D42',sw=Math.max(2,6*s);const B
   if(k==='onion')return [-50,10,64].map(d=>`<ellipse cx="${x+d*s}" cy="${y-h/2}" rx="${32*s}" ry="${h/2+1}" fill="none" stroke="#B48CD9" stroke-width="${5*s}"/>`).join('');
   if(k==='bacon')return `<path d="M${x-W/2} ${y-h/2} q${W/8} ${-h} ${W/4} 0 t${W/4} 0 t${W/4} 0 t${W/4} 0" fill="none" stroke="${ink}" stroke-width="${h+sw}" stroke-linecap="round"/><path d="M${x-W/2} ${y-h/2} q${W/8} ${-h} ${W/4} 0 t${W/4} 0 t${W/4} 0 t${W/4} 0" fill="none" stroke="${c}" stroke-width="${h-2*s}" stroke-linecap="round"/>`;
   return B(c,h)}
-function kcDraw(){const v=$('game').querySelector('.bt-view'),k=kc.k,s=kc.step,ink='#2B2D42';let body='';
-  const bg=`<rect width="400" height="420" rx="28" fill="#FFF6E5"/><g opacity=".5">${[...Array(10)].map((_,i)=>`<rect x="${i*40}" y="330" width="20" height="90" fill="#FFC6DC"/>`).join('')}</g><rect y="330" width="400" height="90" fill="#FFE3EE" opacity=".5"/>`;
-  const oven=inner=>`<rect x="40" y="80" width="320" height="260" rx="28" fill="#C9CED9" stroke="${ink}" stroke-width="7"/><rect x="70" y="120" width="260" height="170" rx="16" fill="#3A3A48" stroke="${ink}" stroke-width="6"/><rect x="80" y="130" width="240" height="150" rx="12" fill="#FF9F43" opacity=".85" class="kc-glow"/>${inner}<circle cx="110" cy="102" r="9" fill="#F2545B"/><circle cx="140" cy="102" r="9" fill="#FFD93D"/><rect x="230" y="96" width="100" height="12" rx="6" fill="#3A3A48"/>`;
-  if(k==='cookie'){
-    if(s<2){const rx=60+Math.min(kc.roll,5)*22,ry=46+Math.min(kc.roll,5)*20;
-      body=`<rect x="20" y="70" width="360" height="280" rx="24" fill="#E8C391" stroke="${ink}" stroke-width="6"/>${[110,190,270].map(y=>`<path d="M30 ${y} L370 ${y}" stroke="#D4A970" stroke-width="3"/>`).join('')}
-        <rect x="${200-rx}" y="${210-ry}" width="${rx*2}" height="${ry*2}" rx="${Math.max(30,60-kc.roll*6)}" fill="#F3D9A4" stroke="${ink}" stroke-width="6"/>
-        ${kc.cookies.map(c=>`<g>${kcShape(c.k,c.x,c.y,.8,'#E9C98C')}</g>`).join('')}
-        ${s===0?`<g class="kc-pin" style="transform:translateY(${(kc.roll%2)*30-10}px)"><rect x="60" y="${150}" width="280" height="40" rx="20" fill="#C98A4B" stroke="${ink}" stroke-width="6"/><rect x="20" y="158" width="46" height="24" rx="10" fill="#A8714A" stroke="${ink}" stroke-width="5"/><rect x="334" y="158" width="46" height="24" rx="10" fill="#A8714A" stroke="${ink}" stroke-width="5"/></g>`:''}`}
-    else if(s===2)body=oven(kc.cookies.map((c,i)=>kcShape(c.k,110+i%3*90,180+Math.floor(i/3)*70,.45,kc.baked?'#D9A05B':'#F3D9A4')).join(''));
-    else body=`<ellipse cx="200" cy="230" rx="185" ry="150" fill="#fff" stroke="${ink}" stroke-width="6"/>${kc.cookies.map((c,i)=>{const[x,y]=KC_SLOTS[i];return `<g class="kc-ck" data-i="${i}">${kcShape(c.k,x,y,.85,'#D9A05B')}${c.icing?kcShape(c.k,x,y,.66,c.icing,'transparent'):''}${(c.spr||[]).map(([dx,dy,a],j)=>c.chip?'':kcSpr('rainbow',x+dx,y+dy,a)).join('')}${(c.chips||[]).map(([dx,dy])=>`<circle cx="${x+dx}" cy="${y+dy}" r="5" fill="#5A3A1E"/>`).join('')}</g>`}).join('')}`}
-  if(k==='cupcake'){const cup=`<path d="M128 250 L272 250 L252 360 L148 360 Z" fill="${kc.cup}" stroke="${ink}" stroke-width="7" stroke-linejoin="round"/>${[150,175,200,225,250].map(x=>`<path d="M${x} 254 L${x+(x-200)*.14} 356" stroke="${mixHex(kc.cup,'#000000',.18)}" stroke-width="4"/>`).join('')}`;
-    const fillH=Math.min(kc.batter,3)*22;const batter=kc.batter&&!kc.baked?`<path d="M${134+ (3-Math.min(kc.batter,3))*0} ${250+(66-fillH)} L${266} ${250+(66-fillH)} L272 250 L128 250 Z" fill="#F5D59A" opacity="0"/>`:'';
-    const dome=kc.baked?`<path d="M122 252 Q124 180 200 178 Q276 180 278 252 Z" fill="#E8B66A" stroke="${ink}" stroke-width="7" class="${s===1?'kc-rise':''}"/>`:(kc.batter?`<path d="M132 ${252-kc.batter*8} Q200 ${236-kc.batter*10} 268 ${252-kc.batter*8} L272 252 L128 252 Z" fill="#F5D59A" stroke="${ink}" stroke-width="5"/>`:'');
-    const cream=[...Array(kc.cream)].map((_,i)=>{const w=[86,66,44][i],y=[214,176,144][i];return `<path d="M${200-w} ${y+26} Q${200-w-6} ${y} ${200-w*.6} ${y-6} Q${200} ${y-24} ${200+w*.6} ${y-6} Q${200+w+6} ${y} ${200+w} ${y+26} Z" fill="${kc.col}" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/>`}).join('')+(kc.cream>=3?`<path d="M190 128 Q200 100 210 128 Z" fill="${kc.col}" stroke="${ink}" stroke-width="5"/>`:'');
-    body=(s===1&&!kc.baked?oven(`<g transform="translate(100 60) scale(.5)">${cup}${dome}</g>`):`<ellipse cx="200" cy="364" rx="120" ry="14" fill="#E9D5C2"/>${cup}${dome}${cream}<g>${kc.tops.map(o=>cdTop(o.k,o.x,o.y,1.5)).join('')}</g>`)+kcBites()}
-  if(k==='donut'){const fc=mixHex('#F7E3B5','#C9873C',Math.min(kc.fried,3)/3);const ring=(r1,r2)=>`M${200-r1} 220 A${r1} ${r1} 0 1 0 ${200+r1} 220 A${r1} ${r1} 0 1 0 ${200-r1} 220 Z M${200-r2} 220 A${r2} ${r2} 0 1 1 ${200+r2} 220 A${r2} ${r2} 0 1 1 ${200-r2} 220 Z`;
-    const glaze=kc.glaze?`<path fill-rule="evenodd" d="M${88} 214 Q94 112 200 104 Q306 112 312 214 Q300 250 280 228 Q262 262 236 238 Q210 270 186 240 Q158 266 140 236 Q114 258 104 232 Q90 244 88 214 Z M160 220 A40 40 0 1 1 240 220 A40 40 0 1 1 160 220 Z" fill="${kc.glaze}" stroke="${ink}" stroke-width="5"/>`:'';
-    body=(s===0?`<path d="M30 250 L370 250 L350 380 Q200 400 50 380 Z" fill="#9AA3B5" stroke="${ink}" stroke-width="7"/><ellipse cx="200" cy="250" rx="170" ry="34" fill="#F6B73C" stroke="${ink}" stroke-width="6"/>${[...Array(8)].map((_,i)=>`<circle class="kc-bub" style="animation-delay:${i*.2}s" cx="${70+i*38}" cy="248" r="${5+i%3*2}" fill="#FFE08A"/>`).join('')}<g transform="translate(0 30) scale(1 .82)" style="transform-origin:200px 220px"><path fill-rule="evenodd" d="${ring(118,40)}" fill="${fc}" stroke="${ink}" stroke-width="7"/></g>`
-      :`<ellipse cx="200" cy="342" rx="150" ry="20" fill="#E9D5C2"/><path fill-rule="evenodd" d="${ring(118,40)}" fill="${fc}" stroke="${ink}" stroke-width="7"/>${glaze}${kc.spr.map(([c,x,y,a])=>kcSpr(c,x,y,a)).join('')}`)+kcBites()}
-  if(k==='gimbap'){const mat=`<rect x="30" y="80" width="340" height="270" rx="14" fill="#E9D59A" stroke="${ink}" stroke-width="6"/>${[...Array(14)].map((_,i)=>`<path d="M40 ${94+i*18} L360 ${94+i*18}" stroke="#C9B26E" stroke-width="3"/>`).join('')}`;
-    if(s<=2)body=mat+(kc.nori?`<rect x="60" y="100" width="280" height="230" rx="6" fill="#2F4F3A" stroke="${ink}" stroke-width="6"/>`:'')+(kc.rice?`<rect x="64" y="${330-46*Math.min(kc.rice,4)}" width="272" height="${46*Math.min(kc.rice,4)}" fill="#FBFBF7" opacity=".98"/>${[...Array(kc.rice*12)].map((_,i)=>`<ellipse cx="${74+(i*53)%256}" cy="${322-(i*37)%(46*Math.min(kc.rice,4)-10)}" rx="5" ry="3" fill="#E9E6DA"/>`).join('')}`:'')+kc.fill.map((f,i)=>{const c=KC_FILL.find(x=>x[0]===f)[2];return `<rect x="70" y="${296-i*24}" width="260" height="18" rx="6" fill="${c}" stroke="${ink}" stroke-width="3" class="mk-in"/>`}).join('');
-    else if(s===3)body=mat+(kc.rolled?`<rect x="50" y="170" width="300" height="100" rx="50" fill="#2F4F3A" stroke="${ink}" stroke-width="7" class="mk-in"/><path d="M90 186 Q200 176 310 186" stroke="#4A6E55" stroke-width="5" fill="none"/>`:`<rect x="60" y="100" width="280" height="230" rx="6" fill="#2F4F3A" stroke="${ink}" stroke-width="6"/><rect x="64" y="146" width="272" height="184" fill="#FBFBF7"/>${kc.fill.map((f,i)=>`<rect x="70" y="${296-i*24}" width="260" height="18" rx="6" fill="${KC_FILL.find(x=>x[0]===f)[2]}" stroke="${ink}" stroke-width="3"/>`).join('')}`);
-    else{const n=s===4?kc.cut:7;const slice=(x,y)=>`<circle cx="${x}" cy="${y}" r="34" fill="#2F4F3A" stroke="${ink}" stroke-width="5"/><circle cx="${x}" cy="${y}" r="27" fill="#FBFBF7"/>${kc.fill.slice(0,6).map((f,i)=>{const c=KC_FILL.find(z=>z[0]===f)[2],a=i/Math.max(1,kc.fill.length)*Math.PI*2;return `<rect x="${x+Math.cos(a)*11-6}" y="${y+Math.sin(a)*11-6}" width="12" height="12" rx="3" fill="${c}"/>`}).join('')}`;
-      body=`<ellipse cx="200" cy="250" rx="180" ry="110" fill="#fff" stroke="${ink}" stroke-width="6"/>`+(s===4?`<rect x="${70+n*30}" y="200" width="${Math.max(0,260-n*30)}" height="80" rx="40" fill="#2F4F3A" stroke="${ink}" stroke-width="6"/>`:'')+[...Array(n)].map((_,i)=>kc.eaten.includes(i)?'':`<g class="kc-sl" data-i="${i}">${s===4?slice(60+i*30+ (i?0:0),240):slice(80+(i%4)*80,(i<4?210:290)+(i<4?0:0)+(i>=4?0:0)+(i>=4?0:0)-(i>=4?0:0))}</g>`).join('')+(s===4?`<g class="kc-knife"><path d="M${74+n*30} 120 L${84+n*30} 120 L${86+n*30} 200 L${72+n*30} 200 Z" fill="#DDE3EA" stroke="${ink}" stroke-width="4"/><rect x="${70+n*30}" y="90" width="18" height="34" rx="6" fill="#5A3A1E" stroke="${ink}" stroke-width="4"/></g>`:'')}}
-  if(k==='burger'){let y=360;body=`<ellipse cx="200" cy="368" rx="150" ry="18" fill="#fff" stroke="${ink}" stroke-width="6"/>`;
-    kc.stack.forEach((c,i)=>{body+=`<g class="${i===kc.stack.length-1?'kc-drop':''}">${kcLayer(c,200,y,1)}</g>`;y-=(c==='bunB'?28:c==='bunT'?0:(KC_BURG.find(b=>b[0]===c)||[0,0,0,14])[3]+2)});body+=kcBites()}
-  v.innerHTML=`<svg viewBox="0 0 400 420" class="bt-svg kc-svg">${bg}${body}</svg>`;
-  const sv=v.querySelector('svg');sv.addEventListener('pointerdown',e=>{const pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;kcTap(pt.matrixTransform(sv.getScreenCTM().inverse()),e)})}
-function kcBites(){return kc.bites?[...Array(kc.bites)].map((_,i)=>{const[x,y]=[[300,170],[110,200],[290,300],[120,300]][i%4];return `<circle cx="${x}" cy="${y}" r="56" fill="#FFF6E5"/>${[0,1,2].map(j=>`<circle cx="${x+(j-1)*30}" cy="${y+(i%2?-44:44)}" r="0"/>`).join('')}`}).join(''):''}
-function kcEat(){if(kc.bites>=4)return;kc.bites++;[330,262].forEach((f,i)=>tone(f,.06,i*.08,.14));speak(['냠!','냠냠!','맛있다!','다 먹었다!'][kc.bites-1]);kcDraw();if(kc.bites>=4)later(kcFinish,700)}
-function kcTap(p,e){const k=kc.k,s=kc.step;const pop=()=>burst(e.clientX,e.clientY,'#FFF3B0',10);
-  if(k==='cookie'){if(s===0){if(kc.roll<5){kc.roll++;tone(260+kc.roll*30,.12,0,.1);kcDraw();if(kc.roll===5){speak('반죽이 넓게 펴졌어요!');later(kcNext,800)}}return}
-    if(s===1){if(kc.cookies.length>=6){speak('반죽을 다 썼어요! 다음으로!');return}const i=kc.cookies.length,[x,y]=[110+(i%3)*90,150+Math.floor(i/3)*110];kc.cookies.push({k:kc.cutter,x,y});tone(900,.05);tone(600,.08,.06);pop();kcDraw();return}
-    if(s===3){const i=KC_SLOTS.slice(0,kc.cookies.length).findIndex(([x,y])=>Math.hypot(p.x-x,p.y-y)<52);if(i<0)return;const c=kc.cookies[i];
-      if(kc.mode==='icing'){c.icing=kc.col;[700,900].forEach((f,j)=>tone(f,.06,j*.06,.12))}else if(kc.mode==='spr'){c.spr=(c.spr||[]).concat([...Array(5)].map(()=>[Math.round(Math.random()*44-22),Math.round(Math.random()*44-22),Math.round(Math.random()*180)]));tone(1200,.04);tone(1400,.04,.05)}
-      else{c.chips=(c.chips||[]).concat([...Array(3)].map(()=>[Math.round(Math.random()*40-20),Math.round(Math.random()*40-20)]));tone(500,.05)}pop();kcDraw()}return}
-  if(k==='cupcake'){if(s===0){if(kc.batter<3){kc.batter++;tone(400+kc.batter*80,.12,0,.1);speak(['주르륵','주르륵','가득!'][kc.batter-1]);kcDraw();if(kc.batter===3)later(kcNext,800)}return}
-    if(s===2){if(kc.cream<3){kc.cream++;tone(600+kc.cream*120,.1,0,.12);pop();kcDraw()}return}
-    if(s===3){if(p.y>250||!kc.cream)return;if(kc.tops.length>=12)kc.tops.shift();kc.tops.push({k:kc.top,x:Math.round(p.x),y:Math.round(p.y)});tone(880,.06);tone(1175,.06,.06);kcDraw();return}
-    if(s===4)kcEat();return}
-  if(k==='donut'){const onD=Math.hypot(p.x-200,p.y-220)<125;if(!onD)return;
-    if(s===0){if(kc.fried<3){kc.fried++;for(let i=0;i<5;i++)tone(1400+Math.random()*600,.03,i*.05,.05);speak(['지글지글','노릇노릇','다 튀겨졌어요!'][kc.fried-1]);kcDraw();if(kc.fried===3)later(kcNext,900)}return}
-    if(s===1){kc.glaze=kc.col;[600,800].forEach((f,i)=>tone(f,.08,i*.07,.12));pop();kcDraw();return}
-    if(s===2){for(let i=0;i<6;i++){const a=Math.random()*Math.PI*2,r=50+Math.random()*58;kc.spr.push([kc.sprK,Math.round(200+Math.cos(a)*r),Math.round(220+Math.sin(a)*r*.9-8),Math.round(Math.random()*180)])}if(kc.spr.length>90)kc.spr.splice(0,6);tone(1300,.04);tone(1500,.04,.05);kcDraw();return}
-    if(s===3)kcEat();return}
-  if(k==='gimbap'){if(s===0&&!kc.nori){kc.nori=true;tone(500,.1);speak('김을 깔았어요!');kcDraw();later(kcNext,700);return}
-    if(s===1&&kc.rice<4){kc.rice++;tone(450+kc.rice*60,.08);kcDraw();if(kc.rice===4){speak('밥을 골고루 폈어요!');later(kcNext,800)}return}
-    if(s===3&&!kc.rolled){kc.rolled=true;[300,360,420,480].forEach((f,i)=>tone(f,.1,i*.1,.1));speak('돌돌돌! 김밥이 됐어요!');kcDraw();later(kcNext,1000);return}
-    if(s===4&&kc.cut<7){kc.cut++;tone(1100,.04);tone(700,.05,.05);kcDraw();if(kc.cut===7){speak('다 썰었어요!');later(kcNext,800)}return}
-    if(s===5){const g=e.target.closest('.kc-sl');if(!g)return;const i=+g.dataset.i;if(kc.eaten.includes(i))return;kc.eaten.push(i);[330,262].forEach((f,j)=>tone(f,.06,j*.08,.14));speak(['냠!','냠냠!','맛있다!'][kc.eaten.length%3]);kcDraw();if(kc.eaten.length>=7)later(kcFinish,600)}return}
-  if(k==='burger'&&s===1)kcEat();
+/* ---------- 그리기 ---------- */
+function kcBowlSvg(content){return `<g filter="url(#kcSh)"><ellipse cx="200" cy="222" rx="122" ry="30" fill="#2F6FA3" stroke="${KI}" stroke-width="6"/>
+  <clipPath id="kcIn"><ellipse cx="200" cy="224" rx="114" ry="24"/></clipPath><g clip-path="url(#kcIn)">${content}</g>
+  <path d="M78 222 Q82 330 200 334 Q318 330 322 222 Q318 252 200 254 Q82 252 78 222 Z" fill="url(#kcBowl)" stroke="${KI}" stroke-width="6" stroke-linejoin="round"/><path d="M100 250 Q120 300 170 312" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".55"/></g>`}
+function kcDraw(){const v=$('game').querySelector('.kc-view'),k=kc.k,key=kcKey();let body='',over='';const fresh=kc.fresh;kc.fresh=null;
+  if(key==='ing'||key==='mix'){const p=Math.min(1,kc.mixA/(Math.PI*6));
+    const ings=kc.ing.map((n,i)=>{const c=KC_ING[n][1],x=150+i*26,cls=fresh==='ing'&&i===kc.ing.length-1?'kc-land':'';
+      if(n==='egg')return `<g class="${cls}"><ellipse cx="${x}" cy="222" rx="22" ry="12" fill="#fff"/><circle cx="${x}" cy="220" r="9" fill="#FFB627"/></g>`;
+      if(n==='butter')return `<rect class="${cls}" x="${x-14}" y="208" width="28" height="18" rx="4" fill="#FFE066" stroke="${KI}" stroke-width="3"/>`;
+      if(n==='milk')return `<ellipse class="${cls}" cx="200" cy="230" rx="100" ry="16" fill="#F4FBFF"/>`;
+      if(n==='choco')return `<g class="${cls}">${[0,1,2,3].map(j=>`<rect x="${x-18+j*10}" y="${212+(j%2)*6}" width="9" height="9" rx="2" fill="#6B3E26"/>`).join('')}</g>`;
+      return `<path class="${cls}" d="M${x-30} 232 Q${x} 196 ${x+30} 232 Z" fill="${c}" stroke="#E9E0CC" stroke-width="2"/>`}).join('');
+    const bat=`<g id="kcBat" opacity="${p}"><ellipse cx="200" cy="224" rx="114" ry="26" fill="${k==='cupcake'?'#E9B26A':'url(#kcBatter)'}"/><g id="kcSwirl" style="transform:rotate(${kc.mixA*57}deg);transform-origin:200px 224px"><path d="M120 224 Q160 206 200 222 Q240 238 280 224 M150 234 Q190 214 230 230" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/></g></g>`;
+    body=kcBowlSvg(`<g id="kcIng" opacity="${1-p}">${ings}</g>${bat}`);
+    if(key==='mix'){const a=kc.mixA,sx=200+Math.cos(a)*70,sy=222+Math.sin(a)*16;
+      over=`<g id="kcSpoon" style="transform:translate(${sx-200}px,${sy-222}px)"><path d="M200 220 L236 96" stroke="${KI}" stroke-width="16" stroke-linecap="round"/><path d="M200 220 L236 96" stroke="#E8A766" stroke-width="9" stroke-linecap="round"/><ellipse cx="198" cy="222" rx="16" ry="9" fill="#E8A766" stroke="${KI}" stroke-width="4"/></g>
+        <circle cx="200" cy="140" r="26" fill="#fff" stroke="#E9E0CC" stroke-width="6"/><circle id="kcRing" cx="200" cy="140" r="26" fill="none" stroke="#5BC27A" stroke-width="6" stroke-dasharray="163" stroke-dashoffset="${163*(1-p)}" transform="rotate(-90 200 140)" stroke-linecap="round"/><text x="200" y="149" text-anchor="middle" font-size="24">🥄</text>
+        ${kc.mixDone?`<g class="kc-pop">${k==='cookie'?`<ellipse cx="200" cy="200" rx="70" ry="46" fill="url(#kcDough)" stroke="${KI}" stroke-width="6"/><ellipse cx="176" cy="186" rx="20" ry="10" fill="#fff" opacity=".6"/>`:''}</g>`:''}`}
+    if(key==='ing')over=`<g opacity=".9"><text x="200" y="140" text-anchor="middle" font-size="22" font-weight="900" fill="#C47A3D">${kc.ing.length} / ${KC_INFO[k].ings.length}</text></g>`}
+  if(key==='roll'){const r=Math.min(1,kc.roll),rx=72+r*110,ry=46+r*56;
+    body=`<g filter="url(#kcSh)"><rect x="18" y="130" width="364" height="210" rx="26" fill="#E8C391" stroke="${KI}" stroke-width="6"/>${[170,220,270,310].map(y=>`<path d="M34 ${y} L366 ${y}" stroke="#D4A970" stroke-width="3"/>`).join('')}</g>
+      ${[...Array(14)].map((_,i)=>`<circle cx="${40+(i*61)%330}" cy="${150+(i*37)%170}" r="${2+i%3}" fill="#fff" opacity=".7"/>`).join('')}
+      <ellipse id="kcDoughE" cx="200" cy="236" rx="${rx}" ry="${ry}" fill="url(#kcDough)" stroke="${KI}" stroke-width="6"/><ellipse cx="${200-rx*.35}" cy="${236-ry*.4}" rx="${rx*.25}" ry="${ry*.18}" fill="#fff" opacity=".45"/>`;
+    over=`<g id="kcPin" style="transform:translateX(${kc.pinX-200}px)"><rect x="166" y="150" width="68" height="190" rx="10" fill="#fff" opacity="0"/><g filter="url(#kcSh)"><rect x="186" y="128" width="28" height="30" rx="10" fill="#B36B2E" stroke="${KI}" stroke-width="5"/><rect x="186" y="314" width="28" height="30" rx="10" fill="#B36B2E" stroke="${KI}" stroke-width="5"/>
+      <rect x="176" y="154" width="48" height="164" rx="22" fill="#E8A766" stroke="${KI}" stroke-width="6"/><g id="kcPinStripes" style="transform:translateY(${(kc.pinX*1.3)%24}px)">${[0,1,2,3,4,5,6].map(i=>`<path d="M180 ${150+i*24} L220 ${150+i*24}" stroke="#C98A4B" stroke-width="3"/>`).join('')}</g><rect x="184" y="160" width="10" height="150" rx="5" fill="#fff" opacity=".5"/></g></g>
+      <g class="kc-hintarrow"><path d="M120 380 L90 380 M90 380 L104 368 M90 380 L104 392 M280 380 L310 380 M310 380 L296 368 M310 380 L296 392" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M120 380 L90 380 M90 380 L104 368 M90 380 L104 392 M280 380 L310 380 M310 380 L296 368 M310 380 L296 392" stroke="#FF9F43" stroke-width="4" stroke-linecap="round" fill="none"/></g>`}
+  if(key==='cut'){body=`<g filter="url(#kcSh)"><rect x="18" y="130" width="364" height="210" rx="26" fill="#E8C391" stroke="${KI}" stroke-width="6"/></g><rect x="40" y="146" width="320" height="176" rx="40" fill="url(#kcDough)" stroke="${KI}" stroke-width="6"/>
+      ${KC_SLOTS.map(([x,y],i)=>i<kc.cookies.length?`<g class="${fresh==='cut'&&i===kc.cookies.length-1?'kc-pop':''}">${kcShape(kc.cookies[i].k,x,y,.62,'#C9A56A')}${kcShape(kc.cookies[i].k,x,y-3,.62,'url(#kcDough)')}</g>`:'').join('')}`;
+    if(fresh==='cut'){const i=kc.cookies.length-1,[x,y]=KC_SLOTS[i];over=`<g class="kc-press" style="transform-origin:${x}px ${y}px">${kcShape(kc.cutter,x,y,.72,'none','#E0552B')}<rect x="${x-10}" y="${y-70}" width="20" height="26" rx="6" fill="#FF8FC1" stroke="${KI}" stroke-width="4"/></g>`}}
+  if(key==='oven')body=kcOvenSvg(false);
+  if(key==='deco'){body=`<ellipse cx="200" cy="310" rx="176" ry="26" fill="#C47A3D" opacity=".35"/><g filter="url(#kcSh)"><ellipse cx="200" cy="232" rx="180" ry="120" fill="#fff" stroke="${KI}" stroke-width="6"/><ellipse cx="200" cy="232" rx="150" ry="96" fill="none" stroke="#FFD6E6" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round"/></g>
+      ${kc.cookies.map((c,i)=>{const[x,y]=KC_SLOTS[i];return `<g class="kc-ck" data-i="${i}">${kcShape(c.k,x,y,.74,'url(#kcBaked)')}${c.icing?`<g class="${fresh==='ice'+i?'kc-pop':''}">${kcShape(c.k,x,y-1,.58,c.icing,'transparent')}<path d="M${x-14} ${y-12} Q${x-6} ${y-18} ${x+2} ${y-14}" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/></g>`:''}${(c.spr||[]).map(([dx,dy,a])=>kcSpr('rainbow',x+dx,y+dy,a)).join('')}${(c.chips||[]).map(([dx,dy])=>`<circle cx="${x+dx}" cy="${y+dy}" r="5" fill="#5A3A1E"/>`).join('')}${c.icing?kcCookieFace(x,y+2,.9):''}</g>`}).join('')}`}
+  if(k==='cupcake'&&(key==='pour'||key==='cream'||key==='top'||key==='eat')){
+    const cupC=kc.cup,cup=`<path d="M124 262 L276 262 L254 376 L146 376 Z" fill="${cupC}" stroke="${KI}" stroke-width="7" stroke-linejoin="round"/>${[150,175,200,225,250].map(x=>`<path d="M${x} 266 L${x+(x-200)*.14} 372" stroke="${mixHex(cupC,'#000000',.2)}" stroke-width="5"/>`).join('')}<path d="M136 270 L150 368" stroke="#fff" stroke-width="7" opacity=".45" stroke-linecap="round"/>`;
+    const fillH=Math.min(kc.batter,3)/3;
+    const batter=key==='pour'?`<clipPath id="kcCupIn"><path d="M128 262 L272 262 L251 372 L149 372 Z"/></clipPath><g clip-path="url(#kcCupIn)"><rect class="kc-fillup" x="120" y="${372-110*fillH}" width="160" height="${110*fillH+4}" fill="#F0CC86"/></g>`:'';
+    const dome=key!=='pour'?`<path d="M118 264 Q120 186 200 184 Q280 186 282 264 Z" fill="url(#kcBaked)" stroke="${KI}" stroke-width="7"/><path d="M140 230 Q160 200 196 198" stroke="#fff" stroke-width="7" fill="none" opacity=".4" stroke-linecap="round"/>`:'';
+    const creams=[...Array(kc.cream)].map((_,i)=>{const w=[90,70,48][i],y=[220,182,150][i];return `<g class="${fresh==='cream'&&i===kc.cream-1?'kc-squish':''}" style="transform-origin:200px ${y+26}px"><path d="M${200-w} ${y+26} Q${200-w-8} ${y} ${200-w*.6} ${y-6} Q${200} ${y-26} ${200+w*.6} ${y-6} Q${200+w+8} ${y} ${200+w} ${y+26} Z" fill="${kc.col}" stroke="${KI}" stroke-width="6" stroke-linejoin="round"/><path d="M${200-w*.6} ${y+4} Q${200-w*.2} ${y-10} ${200+w*.1} ${y-6}" stroke="#fff" stroke-width="6" fill="none" opacity=".55" stroke-linecap="round"/></g>`}).join('')+(kc.cream>=3?`<path d="M188 136 Q200 104 212 136 Z" fill="${kc.col}" stroke="${KI}" stroke-width="5"/>`:'');
+    body=`<ellipse cx="200" cy="382" rx="120" ry="14" fill="#B36B2E" opacity=".4"/><g mask="url(#kcBite)" filter="url(#kcSh)">${cup}${batter}${dome}${creams}${kc.tops.map((o,i)=>`<g class="${fresh==='top'&&i===kc.tops.length-1?'kc-drop':''}">${cdTop(o.k,o.x,o.y,1.6)}</g>`).join('')}</g>`;
+    if(key==='pour')over=`<g id="kcPourBowl" class="${fresh==='pour'?'kc-tilt':''}" style="transform-origin:120px 150px"><path d="M40 110 Q44 190 120 192 Q196 190 200 110 Z" fill="url(#kcBowl)" stroke="${KI}" stroke-width="6"/><ellipse cx="120" cy="110" rx="80" ry="18" fill="#E9B26A" stroke="${KI}" stroke-width="6"/></g>${fresh==='pour'?`<path class="kc-stream" d="M196 120 Q214 180 200 300" stroke="#F0CC86" stroke-width="14" fill="none" stroke-linecap="round"/>`:''}`;
+    if(key==='cream')over=`<g class="kc-bag ${fresh==='cream'?'squeeze':''}" style="transform-origin:200px 60px"><path d="M150 30 L250 30 L210 118 L190 118 Z" fill="#fff" stroke="${KI}" stroke-width="6" stroke-linejoin="round"/><path d="M160 34 L240 34 L206 108 L194 108 Z" fill="${kc.col}" opacity=".85"/><path d="M190 118 L210 118 L204 134 L196 134 Z" fill="#C9D1DC" stroke="${KI}" stroke-width="4"/></g>`;
+  }
+  if(k==='donut'){const fc=mixHex('#F7E3B5','#C9873C',Math.min(kc.fried,3)/3);
+    const ring=(cx,cy,r1,r2)=>`M${cx-r1} ${cy} A${r1} ${r1} 0 1 0 ${cx+r1} ${cy} A${r1} ${r1} 0 1 0 ${cx-r1} ${cy} Z M${cx-r2} ${cy} A${r2} ${r2} 0 1 1 ${cx+r2} ${cy} A${r2} ${r2} 0 1 1 ${cx-r2} ${cy} Z`;
+    const donut=(cx,cy)=>`<path fill-rule="evenodd" d="${ring(cx,cy,112,38)}" fill="${fc}" stroke="${KI}" stroke-width="7"/><path d="M${cx-80} ${cy-50} Q${cx-40} ${cy-92} ${cx+10} ${cy-94}" stroke="#fff" stroke-width="8" fill="none" opacity=".35" stroke-linecap="round"/>`;
+    const glz=(cx,cy)=>kc.glaze?`<g class="${fresh==='glaze'?'kc-drip':''}" style="transform-origin:${cx}px ${cy-110}px"><path fill-rule="evenodd" d="M${cx-110} ${cy-6} Q${cx-104} ${cy-106} ${cx} ${cy-114} Q${cx+104} ${cy-106} ${cx+110} ${cy-6} Q${cx+98} ${cy+30} ${cx+80} ${cy+8} Q${cx+62} ${cy+44} ${cx+36} ${cy+18} Q${cx+10} ${cy+50} ${cx-14} ${cy+20} Q${cx-42} ${cy+46} ${cx-60} ${cy+14} Q${cx-86} ${cy+36} ${cx-96} ${cy+10} Q${cx-108} ${cy+22} ${cx-110} ${cy-6} Z M${cx-40} ${cy} A40 40 0 1 1 ${cx+40} ${cy} A40 40 0 1 1 ${cx-40} ${cy} Z" fill="${kc.glaze}" stroke="${KI}" stroke-width="5"/><path d="M${cx-70} ${cy-60} Q${cx-30} ${cy-96} ${cx+20} ${cy-98}" stroke="#fff" stroke-width="9" fill="none" opacity=".5" stroke-linecap="round"/></g>`:'';
+    if(key==='fry'){body=`<g filter="url(#kcSh)"><path d="M22 214 L378 214 L356 380 Q200 400 44 380 Z" fill="url(#kcMetal)" stroke="${KI}" stroke-width="7"/><rect x="4" y="228" width="30" height="16" rx="8" fill="#3A3A48"/><rect x="366" y="228" width="30" height="16" rx="8" fill="#3A3A48"/></g><ellipse cx="200" cy="216" rx="176" ry="34" fill="url(#kcOil)" stroke="${KI}" stroke-width="6"/>
+      ${[...Array(10)].map((_,i)=>`<circle class="kc-bub" style="animation-delay:${(i*.17)%1}s" cx="${50+i*32}" cy="${214+(i%3)*6}" r="${4+i%3*2}" fill="#FFF3B0"/>`).join('')}
+      <g class="kc-float"><g class="${fresh==='fry'?'kc-flip':''}" style="transform-origin:200px 196px"><g transform="translate(0 196) scale(1 .62) translate(0 -196)">${donut(200,196)}</g></g></g>
+      ${[90,200,310].map((x,i)=>`<path class="kc-steam" style="animation-delay:${i*.5}s" d="M${x} 170 Q${x-14} 140 ${x} 116 Q${x+14} 92 ${x} 70" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".7"/>`).join('')}`}
+    else{body=`<ellipse cx="200" cy="350" rx="170" ry="24" fill="#B36B2E" opacity=".35"/><g filter="url(#kcSh)"><ellipse cx="200" cy="330" rx="170" ry="30" fill="#fff" stroke="${KI}" stroke-width="6"/></g><g mask="url(#kcBite)"><g class="${fresh==='dip'?'kc-dip':''}">${donut(200,214)}${glz(200,214)}</g>${kc.spr.map(([c,x,y,a],i)=>`<g class="${fresh==='spr'&&i>=kc.spr.length-6?'kc-fall':''}" style="animation-delay:${(i%6)*.05}s">${kcSpr(c,x,y,a)}</g>`).join('')}</g>`}}
+  if(k==='gimbap'){const mat=`<g filter="url(#kcSh)"><rect x="26" y="120" width="348" height="230" rx="14" fill="#E9D59A" stroke="${KI}" stroke-width="6"/>${[...Array(12)].map((_,i)=>`<path d="M34 ${134+i*18} L366 ${134+i*18}" stroke="#C9B26E" stroke-width="3"/>`).join('')}</g>`;
+    const sheet=(cls)=>`<g class="kc-sheet ${cls||''}" style="transform-origin:200px 336px">${kc.nori?`<rect class="${fresh==='nori'?'kc-slide':''}" x="56" y="138" width="288" height="196" rx="8" fill="#2F4F3A" stroke="${KI}" stroke-width="6"/><path d="M70 150 L330 150" stroke="#4A6E55" stroke-width="4" opacity=".6"/>`:''}
+      <g id="kcRice">${kcRiceSvg()}</g>
+      ${kc.fill.map((f,i)=>{const c=KC_FILL.find(x=>x[0]===f)[2];return `<g class="${fresh==='fill'&&i===kc.fill.length-1?'kc-slidein':''}"><rect x="72" y="${300-i*24}" width="256" height="18" rx="7" fill="${c}" stroke="${KI}" stroke-width="3"/><rect x="80" y="${303-i*24}" width="120" height="4" rx="2" fill="#fff" opacity=".45"/></g>`}).join('')}</g>`;
+    if(key==='nori'||key==='rice'||key==='fill'){body=mat+sheet();if(key==='rice')over=`<g id="kcPaddle" style="transform:translate(${kc.pinX-200}px,${-150*Math.min(kc.rice,1)}px)"><g filter="url(#kcSh)"><ellipse cx="200" cy="330" rx="40" ry="26" fill="#F7F1E3" stroke="${KI}" stroke-width="5"/><rect x="192" y="240" width="16" height="70" rx="8" fill="#E8A766" stroke="${KI}" stroke-width="4"/></g></g>`}
+    else if(key==='roll2'){body=mat+(kc.rolled?`<g class="${fresh==='roll2'?'kc-rollin':''}" filter="url(#kcSh)"><rect x="46" y="190" width="308" height="104" rx="52" fill="#2F4F3A" stroke="${KI}" stroke-width="7"/><path d="M80 210 Q200 198 320 210" stroke="#4A6E55" stroke-width="6" fill="none"/><path d="M80 226 Q200 216 300 224" stroke="#fff" stroke-width="6" fill="none" opacity=".25" stroke-linecap="round"/></g>`:sheet())+(!kc.rolled?`<g class="kc-hintarrow2"><path d="M200 380 L200 330 M200 330 L186 344 M200 330 L214 344" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M200 380 L200 330 M200 330 L186 344 M200 330 L214 344" stroke="#FF9F43" stroke-width="5" stroke-linecap="round" fill="none"/></g>`:'')}
+    else{const slice=(x,y)=>`<circle cx="${x}" cy="${y}" r="34" fill="#2F4F3A" stroke="${KI}" stroke-width="5"/><circle cx="${x}" cy="${y}" r="27" fill="#FBFBF7"/>${kc.fill.slice(0,6).map((f,i)=>{const c=KC_FILL.find(z=>z[0]===f)[2],a=i/Math.max(1,kc.fill.length)*Math.PI*2;return `<rect x="${x+Math.cos(a)*11-6}" y="${y+Math.sin(a)*11-6}" width="12" height="12" rx="3" fill="${c}"/>`}).join('')}<path d="M${x-18} ${y-18} Q${x-8} ${y-26} ${x+4} ${y-26}" stroke="#fff" stroke-width="4" fill="none" opacity=".5"/>`;
+      const n=key==='slice'?kc.cut:7;
+      body=`<g filter="url(#kcSh)"><ellipse cx="200" cy="262" rx="186" ry="108" fill="#fff" stroke="${KI}" stroke-width="6"/></g>`+(key==='slice'&&n<7?`<rect x="${90+n*30}" y="214" width="${Math.max(0,250-n*30)}" height="80" rx="40" fill="#2F4F3A" stroke="${KI}" stroke-width="6"/>`:'')+
+        [...Array(n)].map((_,i)=>kc.eaten.includes(i)?'':`<g class="kc-sl ${fresh==='slice'&&i===n-1?'kc-popout':''}" data-i="${i}">${slice(key==='slice'?60+i*44:80+(i%4)*80,key==='slice'?(i%2?232:276):(i<4?220:300))}</g>`).join('')+
+        (key==='slice'&&n<7?`<g class="${fresh==='slice'?'kc-chop':''}" style="transform-origin:${96+n*30}px 120px"><path d="M${86+n*30} 110 L${104+n*30} 110 L${106+n*30} 214 L${84+n*30} 214 Z" fill="url(#kcMetal)" stroke="${KI}" stroke-width="4"/><rect x="${84+n*30}" y="74" width="22" height="40" rx="7" fill="#5A3A1E" stroke="${KI}" stroke-width="4"/></g>`:'')}}
+  if(k==='burger'){
+    if(key==='grill'){const pc=mixHex('#F28B8B','#6B3A1E',Math.min(kc.grill,3)/3);body=`<g filter="url(#kcSh)"><rect x="40" y="300" width="320" height="40" rx="10" fill="#3A3A48"/>${[...Array(7)].map((_,i)=>`<path class="kc-flame" style="animation-delay:${i*.13}s" d="M${80+i*40} 300 Q${70+i*40} 280 ${80+i*40} 262 Q${90+i*40} 280 ${80+i*40} 300 Z" fill="#FF9F43"/>`).join('')}
+      <ellipse cx="200" cy="262" rx="156" ry="40" fill="#3A3A48" stroke="${KI}" stroke-width="6"/><ellipse cx="200" cy="256" rx="140" ry="30" fill="#55586B"/><rect x="340" y="246" width="60" height="16" rx="8" fill="#3A3A48"/></g>
+      <g class="${fresh==='grill'?'kc-flip':''}" style="transform-origin:200px 248px"><ellipse cx="200" cy="248" rx="92" ry="22" fill="${pc}" stroke="${KI}" stroke-width="6"/>${kc.grill>=1?[-40,0,40].map(d=>`<path d="M${200+d-16} 240 L${200+d+16} 256" stroke="#3A1E0E" stroke-width="5" stroke-linecap="round" opacity=".6"/>`).join(''):''}</g>
+      ${[140,200,260].map((x,i)=>`<path class="kc-steam" style="animation-delay:${i*.4}s" d="M${x} 220 Q${x-12} 190 ${x} 170 Q${x+12} 150 ${x} 130" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/>`).join('')}`}
+    else{let y=372;body=`<g filter="url(#kcSh)"><ellipse cx="200" cy="378" rx="150" ry="20" fill="#fff" stroke="${KI}" stroke-width="6"/></g><g mask="url(#kcBite)" class="${fresh==='stack'&&kc.stack[kc.stack.length-1]==='bunT'?'kc-squash':''}" style="transform-origin:200px 372px">`;
+      kc.stack.forEach((c,i)=>{body+=`<g class="${fresh==='stack'&&i===kc.stack.length-1?'kc-drop':''}">${kcLayer(c,200,y,1)}</g>`;y-=(c==='bunB'?28:c==='bunT'?0:(KC_BURG.find(b=>b[0]===c)||[0,0,0,14])[3]+2)});body+='</g>'}}
+  v.innerHTML=`<svg viewBox="0 0 400 420" class="bt-svg kc-svg">${kcDefs()}${kcBg()}<g class="kc-work">${body}</g>${over}<g id="kcFx"></g>${kcChef()}</svg>`;
+  const sv=v.querySelector('svg');const P=e=>{const pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(sv.getScreenCTM().inverse())};
+  let down=null;
+  sv.addEventListener('pointerdown',e=>{try{sv.setPointerCapture(e.pointerId)}catch(_){}const p=P(e);down={p,last:p,moved:0};kcDown(p,e)});
+  sv.addEventListener('pointermove',e=>{if(!down)return;const p=P(e);const dx=p.x-down.last.x,dy=p.y-down.last.y;down.moved+=Math.hypot(dx,dy);kcDrag(p,dx,dy,down.last);down.last=p});
+  const up=e=>{if(!down)return;const d=down;down=null;if(d.moved<12)kcTap(d.p,e)};sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',()=>{down=null});
 }
+/* ---------- 손가락 문지르기 (밀대·섞기·주걱·말기) ---------- */
+function kcDown(p,e){}
+function kcDrag(p,dx,dy,last){const key=kcKey();
+  if(key==='mix'&&!kc.mixDone){const a0=Math.atan2((last.y-222)*4,last.x-200),a1=Math.atan2((p.y-222)*4,p.x-200);let d=a1-a0;if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;kcMix(Math.abs(d))}
+  if(key==='roll'&&kc.roll<1){kc.pinX=Math.max(90,Math.min(310,p.x));kc.roll+=Math.abs(dx)/800;kcRollUpd();if(Math.random()<.25)kcPuff(kc.pinX+(Math.random()<.5?-30:30),236+Math.random()*60,'#fff',3);if(Math.random()<.15)tone(180+Math.random()*60,.05,0,.05)}
+  if(key==='rice'&&kc.rice<1){kc.pinX=Math.max(90,Math.min(310,p.x));kc.rice+=Math.abs(dx)/1000+Math.abs(dy)/1000;kcFastRice()}
+  if(key==='roll2'&&!kc.rolled&&dy<-2){kc.upAcc=(kc.upAcc||0)-dy;if(kc.upAcc>90)kcRollUp()}
+}
+let kcMixT=0;
+function kcMix(d){kc.mixA+=d;const p=Math.min(1,kc.mixA/(Math.PI*6));const a=kc.mixA,sx=200+Math.cos(a)*70,sy=222+Math.sin(a)*16;
+  const sp=document.getElementById('kcSpoon');if(sp)sp.style.transform=`translate(${sx-200}px,${sy-222}px)`;const sw=document.getElementById('kcSwirl');if(sw)sw.style.transform=`rotate(${a*57}deg)`;
+  const ig=document.getElementById('kcIng');if(ig)ig.setAttribute('opacity',1-p);const bt=document.getElementById('kcBat');if(bt)bt.setAttribute('opacity',p);const rg=document.getElementById('kcRing');if(rg)rg.setAttribute('stroke-dashoffset',163*(1-p));
+  if(Date.now()-kcMixT>220){kcMixT=Date.now();tone(400+Math.random()*200,.05,0,.06)}
+  if(p>=1&&!kc.mixDone){kc.mixDone=true;kc.fresh='mix';kcDraw();kcCheer(kc.k==='cookie'?'반죽 완성!':'잘 섞였어요!');speak(kc.k==='cookie'?'말랑말랑 반죽 완성!':'부드럽게 잘 섞였어요!');later(()=>{if(kcKey()==='mix')kcNext()},1400)}}
+function kcRollUpd(){const r=Math.min(1,kc.roll),rx=72+r*110,ry=46+r*56;const d=document.getElementById('kcDoughE');if(d){d.setAttribute('rx',rx);d.setAttribute('ry',ry)}
+  const pin=document.getElementById('kcPin');if(pin)pin.style.transform=`translateX(${kc.pinX-200}px)`;const st=document.getElementById('kcPinStripes');if(st)st.style.transform=`translateY(${(kc.pinX*1.3)%24}px)`;
+  if(kc.roll>=1&&!kc.rolledOnce){kc.rolledOnce=1;kcDraw();kcCheer('납작하게 폈어요!');speak('반죽이 넓게 펴졌어요!');later(()=>{if(kcKey()==='roll')kcNext()},1300)}}
+function kcRiceSvg(){const r=Math.min(kc.rice,1);return r?`<rect x="60" y="${334-160*r}" width="280" height="${160*r}" fill="#FBFBF7"/>${[...Array(Math.round(r*40))].map((_,i)=>`<ellipse cx="${70+(i*53)%262}" cy="${328-(i*37)%Math.max(8,160*r-8)}" rx="5" ry="3" fill="#E6E2D4"/>`).join('')}`:''}
+function kcFastRice(){if(Math.random()<.3)tone(500+Math.random()*200,.03,0,.05);const g=document.getElementById('kcRice');if(g)g.innerHTML=kcRiceSvg();const pd=document.getElementById('kcPaddle');if(pd)pd.style.transform=`translate(${kc.pinX-200}px,${-150*Math.min(kc.rice,1)}px)`;if(kc.rice>=1&&!kc.riceDone){kc.riceDone=1;kcCheer('밥을 다 폈어요!');speak('밥을 골고루 폈어요!');later(()=>{if(kcKey()==='rice')kcNext()},1200)}}
+function kcRollUp(){if(kc.rolled||kc.busy)return;kc.busy=true;const sh=$('game').querySelector('.kc-sheet');if(sh)sh.classList.add('kc-rollup');
+  [300,360,420,480,540].forEach((f,i)=>tone(f,.1,i*.1,.1));speak('돌돌돌!');
+  later(()=>{kc.rolled=true;kc.busy=false;kc.fresh='roll2';kcDraw();kcCheer('김밥이 됐어요!');later(()=>{if(kcKey()==='roll2')kcNext()},1300)},900)}
+/* ---------- 재료 넣기 ---------- */
+function kcAddIng(n){kc.pend=kc.pend||[];if(kc.ing.includes(n)||kc.pend.includes(n))return;kc.pend.push(n);const sv=$('game').querySelector('.kc-svg');
+  kcFx(null,`<g class="kc-fly" style="--sx:${-150+Math.random()*80}px">${`<g transform="translate(200 210)">${kcIngIcon(n,1.6)}</g>`}</g>`,800);tone(700,.08);tone(500,.1,.15);
+  later(()=>{kc.ing.push(n);kc.pend=kc.pend.filter(x=>x!==n);kc.fresh='ing';kcBar();kcDraw();kcPuff(200,222,n==='flour'?'#fff':n==='choco'?'#8B5A3C':'#FFF3B0',10);
+    if(n==='egg')[0,1].forEach(i=>kcFx(null,`<path class="kc-shell" style="--dx:${i?40:-40}px" d="M${i?204:176} 196 q10 -22 20 0 l-4 6 l-6 -6 l-6 6 Z" fill="#FFF8EE" stroke="${KI}" stroke-width="2"/>`,900));
+    tone(240,.12,0,.12);speak(KC_ING[n][0]+'!');
+    if(kc.ing.length===KC_INFO[kc.k].ings.length){kcCheer('재료 다 넣었어요!');later(()=>{if(kcKey()==='ing')kcNext()},1300)}},620)}
+/* ---------- 오븐 ---------- */
+function kcOvenItems(baked){if(kc.k==='cookie')return kc.cookies.map((c,i)=>kcShape(c.k,128+(i%3)*72,236+Math.floor(i/3)*44,.4,baked?'url(#kcBaked)':'url(#kcDough)')).join('');
+  return `<g transform="translate(200 270) scale(.42) translate(-200 -300)"><path d="M124 262 L276 262 L254 376 L146 376 Z" fill="${kc.cup}" stroke="${KI}" stroke-width="9"/>${baked?`<path d="M118 264 Q120 186 200 184 Q280 186 282 264 Z" fill="url(#kcBaked)" stroke="${KI}" stroke-width="9"/>`:`<path d="M130 262 Q200 236 270 262 Z" fill="#F0CC86" stroke="${KI}" stroke-width="7"/>`}</g>`}
+function kcOvenSvg(run){return `<g filter="url(#kcSh)"><rect x="46" y="96" width="308" height="250" rx="30" fill="url(#kcMetal)" stroke="${KI}" stroke-width="7"/><rect x="64" y="112" width="272" height="30" rx="10" fill="#3A3A48"/>
+  <g class="${run?'kc-dial':''}" style="transform-origin:300px 127px"><circle cx="300" cy="127" r="12" fill="#fff" stroke="${KI}" stroke-width="3"/><path d="M300 127 L300 118" stroke="#F2545B" stroke-width="4" stroke-linecap="round"/></g><circle cx="96" cy="127" r="8" fill="${run?'#F2545B':'#7C8496'}" class="${run?'kc-blink':''}"/><circle cx="122" cy="127" r="8" fill="#FFD93D"/></g>
+  <rect x="76" y="156" width="248" height="168" rx="18" fill="#2B2D42"/><rect id="kcOvGlow" x="84" y="164" width="232" height="152" rx="14" fill="url(#kcGlow)" opacity="${run?'.95':'.25'}" class="${run?'kc-glow2':''}"/>
+  <g class="${run?'kc-heat':''}">${[130,200,270].map(x=>`<path d="M${x} 300 Q${x-10} 280 ${x} 262 Q${x+10} 244 ${x} 226" stroke="#FFE066" stroke-width="5" fill="none" opacity=".0" class="kc-wave"/>`).join('')}</g>
+  <g id="kcTray" class="${run?'kc-trayin':''}"><rect x="96" y="268" width="208" height="10" rx="4" fill="#9AA3B5" stroke="${KI}" stroke-width="3"/><g class="kc-raw">${kcOvenItems(false)}</g><g class="kc-cooked" opacity="${kc.baked?1:0}">${kcOvenItems(true)}</g></g>
+  <g id="kcDoor" class="${run?'kc-door':''}" style="transform-origin:200px 324px"><rect x="70" y="150" width="260" height="180" rx="20" fill="#9ED8FF" fill-opacity=".28" stroke="${KI}" stroke-width="7"/><rect x="120" y="160" width="160" height="12" rx="6" fill="#3A3A48"/><path d="M92 300 L140 172" stroke="#fff" stroke-width="8" opacity=".45" stroke-linecap="round"/></g>`}
+function kcOvenRun(){if(kc.busy||kc.baked)return;kc.busy=true;const w=$('game').querySelector('.kc-work');if(!w)return;w.innerHTML=kcOvenSvg(true);speak('오븐에 넣어요! 따끈따끈 구워요');
+  tone(300,.1);tone(240,.1,.5);for(let i=0;i<8;i++)tone(1500,.02,1.2+i*.45,.05);
+  later(()=>{const c=w.querySelector('.kc-cooked');if(c)c.classList.add('kc-bake')},1400);
+  later(()=>{[1568,2093].forEach((f,i)=>tone(f,.25,i*.12,.16));kc.baked=true;w.querySelector('#kcDoor')?.classList.add('kc-dooropen');kcPuff(200,170,'#fff',12);kcCheer('띵! 다 구워졌어요!');speak('띵! 맛있게 구워졌어요!')},5000);
+  later(()=>{kc.busy=false;kcNext()},6600)}
+/* ---------- 콕 ---------- */
+function kcEat(p){if(kc.bites.length>=4)return;kc.bites.push([Math.round(p.x),Math.round(p.y)]);[330,262].forEach((f,i)=>tone(f,.06,i*.08,.14));kcPuff(p.x,p.y,'#E8B66A',7);speak(['냠!','냠냠!','맛있다!','다 먹었다!'][kc.bites.length-1]);kcDraw();if(kc.bites.length>=4)later(kcFinish,700);else kcSay(['냠!','냠냠!','맛있다!'][kc.bites.length-1])}
+function kcTap(p,e){const k=kc.k,key=kcKey();
+  if(key==='ing'){const nx=KC_INFO[k].ings.find(n=>!kc.ing.includes(n)&&!(kc.pend||[]).includes(n));if(nx)kcAddIng(nx);return}
+  if(key==='mix'){kcMix(Math.PI/2);return}
+  if(key==='roll'){if(kc.roll>=1)return;kc.pinX=kc.pinX<200?290:110;kc.roll+=.2;const pin=document.getElementById('kcPin');if(pin)pin.style.transition='transform .35s';kcRollUpd();setTimeout(()=>{if(pin)pin.style.transition=''},400);kcPuff(200,236,'#fff',6);tone(220,.12,0,.1);return}
+  if(key==='cut'){if(kc.cookies.length>=6){speak('반죽을 다 썼어요! 다음으로!');return}kc.cookies.push({k:kc.cutter});kc.fresh='cut';tone(900,.05);tone(500,.1,.12);kcDraw();const[x,y]=KC_SLOTS[kc.cookies.length-1];later(()=>kcStars(x,y),300);return}
+  if(key==='oven'){kcOvenRun();return}
+  if(key==='deco'){const i=KC_SLOTS.slice(0,kc.cookies.length).findIndex(([x,y])=>Math.hypot(p.x-x,p.y-y)<52);if(i<0)return;const c=kc.cookies[i];
+    if(kc.mode==='icing'){c.icing=kc.col;kc.fresh='ice'+i;[700,900].forEach((f,j)=>tone(f,.06,j*.06,.12))}else if(kc.mode==='spr'){c.spr=(c.spr||[]).concat([...Array(5)].map(()=>[Math.round(Math.random()*44-22),Math.round(Math.random()*44-22),Math.round(Math.random()*180)]));tone(1200,.04);tone(1400,.04,.05)}
+    else{c.chips=(c.chips||[]).concat([...Array(3)].map(()=>[Math.round(Math.random()*40-20),Math.round(Math.random()*40-20)]));tone(500,.05)}kcDraw();kcStars(KC_SLOTS[i][0],KC_SLOTS[i][1]);return}
+  if(key==='pour'){if(kc.batter>=3||kc.busy)return;kc.busy=true;kc.batter++;kc.fresh='pour';kcDraw();tone(400+kc.batter*80,.2,0,.1);speak(['주르륵','주르륵','가득!'][kc.batter-1]);later(()=>{kc.busy=false;if(kc.batter>=3){kcCheer('반죽 가득!');later(()=>{if(kcKey()==='pour')kcNext()},1100)}else kcDraw()},900);return}
+  if(key==='cream'){if(kc.cream>=3)return;kc.cream++;kc.fresh='cream';tone(600+kc.cream*120,.12,0,.12);kcDraw();if(kc.cream===3)kcCheer('크림 듬뿍!');return}
+  if(key==='top'){if(p.y>262||!kc.cream)return;if(kc.tops.length>=12)kc.tops.shift();kc.tops.push({k:kc.top,x:Math.round(p.x),y:Math.round(p.y)});kc.fresh='top';tone(880,.06);tone(1175,.06,.06);kcDraw();return}
+  if(key==='eat'){kcEat(p);return}
+  if(k==='donut'){const onD=Math.hypot(p.x-200,(p.y-(key==='fry'?196:214))*(key==='fry'?1.4:1))<125;if(!onD)return;
+    if(key==='fry'){if(kc.fried>=3||kc.busy)return;kc.busy=true;kc.fried++;kc.fresh='fry';kcDraw();for(let i=0;i<6;i++)tone(1400+Math.random()*700,.03,i*.05,.05);speak(['뒤집어! 지글지글','노릇노릇','다 튀겨졌어요!'][kc.fried-1]);kcPuff(200,190,'#FFF3B0',8);
+      later(()=>{kc.busy=false;if(kc.fried>=3){kcCheer('노릇노릇!');later(()=>{if(kcKey()==='fry')kcNext()},1100)}},700);return}
+    if(key==='glaze'){kc.glaze=kc.col;kc.fresh='glaze';[600,800].forEach((f,i)=>tone(f,.08,i*.07,.12));kcDraw();kcStars(200,150);return}
+    if(key==='spr'){for(let i=0;i<6;i++){const a=Math.random()*Math.PI*2,r=50+Math.random()*56;kc.spr.push([kc.sprK,Math.round(200+Math.cos(a)*r),Math.round(214+Math.sin(a)*r*.9-8),Math.round(Math.random()*180)])}if(kc.spr.length>90)kc.spr.splice(0,6);kc.fresh='spr';tone(1300,.04);tone(1500,.04,.05);kcDraw();return}}
+  if(key==='nori'&&!kc.nori){kc.nori=true;kc.fresh='nori';tone(500,.1);speak('김을 깔았어요!');kcDraw();later(()=>{if(kcKey()==='nori')kcNext()},900);return}
+  if(key==='rice'){if(kc.rice>=1)return;kc.rice=Math.min(1,kc.rice+.25);kc.pinX=110+Math.random()*180;kcFastRice();return}
+  if(key==='roll2'){kcRollUp();return}
+  if(key==='slice'){if(kc.cut>=7||kc.busy)return;kc.cut++;kc.fresh='slice';tone(1100,.04);tone(700,.05,.05);kcDraw();if(kc.cut===7){kcCheer('다 썰었어요!');later(()=>{if(kcKey()==='slice')kcNext()},1000)}return}
+  if(key==='eat2'){const g=e.target.closest&&e.target.closest('.kc-sl');if(!g)return;const i=+g.dataset.i;if(kc.eaten.includes(i))return;kc.eaten.push(i);[330,262].forEach((f,j)=>tone(f,.06,j*.08,.14));kcPuff(p.x,p.y,'#FBFBF7',6);speak(['냠!','냠냠!','맛있다!'][kc.eaten.length%3]);kcDraw();if(kc.eaten.length>=7)later(kcFinish,600);return}
+  if(key==='grill'){if(kc.grill>=3||kc.busy)return;if(Math.hypot(p.x-200,(p.y-250)*3)>110)return;kc.busy=true;kc.grill++;kc.fresh='grill';kcDraw();for(let i=0;i<8;i++)tone(1600+Math.random()*800,.02,i*.04,.05);speak(['뒤집기! 치익','치이익','다 구웠어요!'][kc.grill-1]);
+    later(()=>{kc.busy=false;if(kc.grill>=3){kcCheer('맛있게 구웠어요!');later(()=>{if(kcKey()==='grill')kcNext()},1100)}},700);return}
+  if(key==='eat'||(k==='burger'&&key==='eat'))kcEat(p);
+}
+
 function startCook(){
   clearTimers();done.hidden=true;ck=null;
   const g=$('game');g.innerHTML=`<div class="gchoose"><h3 class="psec">🍳 요리</h3><div class="gch-grid ck-menu" id="ckM1"></div><h3 class="psec">🧁 제빵 · 간식</h3><div class="gch-grid ck-menu" id="ckM2"></div></div>`;
@@ -4849,7 +5045,7 @@ setTimeout(()=>{try{showIntro()}catch(e){openPicker('modes')}},30);
   addEventListener('appinstalled',()=>{btn.hidden=true});
   if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   /* 새 버전 확인: 앱이 열리거나 다시 화면에 나올 때 */
-  const APP_V="31";
+  const APP_V="32";
   function checkUpdate(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
       if(!j||j.v===APP_V)return;
