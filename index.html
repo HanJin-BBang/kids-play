@@ -733,6 +733,19 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 .pk-car.nope .pk-body{animation:pkNo .4s}@keyframes pkNo{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 .pk-car.parked .pk-body{animation:pkOk .5s}@keyframes pkOk{50%{transform:scale(1.12)}}
 .pk-spot{cursor:pointer}.pk-bar{transform-box:fill-box;transform-origin:left center;transition:transform .8s}.pk-bar.up{transform:rotate(-80deg)}
+/* v31 주방 놀이 */
+.kc-steps{display:flex;gap:6px;flex-wrap:wrap}.kc-steps span{padding:6px 10px;border-radius:999px;background:#F1F3F7;font-weight:800;font-size:14px;color:#8A90A2}
+.kc-steps span.now{background:#FF9F43;color:#fff}.kc-steps span.ok{background:#DFF5E4;color:#3E9A5B}
+.kc-hint{font-weight:800;font-size:clamp(15px,2.2vh,19px);color:var(--ink);padding:2px 4px}
+.kc-glow{animation:kcGlow 1s ease-in-out infinite alternate}@keyframes kcGlow{to{opacity:.55}}
+.kc-rise{transform-box:fill-box;transform-origin:center bottom;animation:kcRise 1.2s ease-out}@keyframes kcRise{from{transform:scaleY(.2)}}
+.kc-bub{animation:kcBub 1s ease-in-out infinite}@keyframes kcBub{50%{transform:translateY(-14px)}}
+.kc-drop{animation:kcDrop .35s ease-out}@keyframes kcDrop{from{transform:translateY(-60px);opacity:.3}}
+.kc-pin{transition:transform .25s}
+/* v31 메인화면 버튼 · 뒤로 · 마을 소리 */
+.tool.tool-home{background:#5BC27A;color:#fff;box-shadow:0 6px 0 #3E9A5B}.tool.tool-home:active{box-shadow:0 2px 0 #3E9A5B}
+.tool.tool-home span{font-size:.92em}
+.tw-right{display:flex;gap:10px;pointer-events:auto}.tw-snd{font-size:clamp(16px,2.4vh,20px)}
 .tb-left{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
 .home-btn{flex:none;display:flex;align-items:center;gap:4px;border:0;border-radius:999px;padding:6px 14px 6px 8px;background:#5BC27A;color:#fff;font:inherit;font-weight:900;font-size:17px;box-shadow:0 4px 0 #3E9A5B;touch-action:manipulation;cursor:pointer}
 .home-btn svg{width:34px;height:34px}.home-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3E9A5B}
@@ -899,7 +912,7 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 
   <main class="stage">
     <div class="topbar">
-      <div class="tb-left"><button type="button" class="home-btn" id="homeBtn" aria-label="마을로 나가기"><svg viewBox="0 0 48 48"><path d="M6 24 L24 8 L42 24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 22 V40 H20 V30 H28 V40 H37 V22" fill="#fff"/></svg><span>마을</span></button><h1 id="picName" style="display:inline">물고기</h1><span class="hint">색을 고르고 그림을 콕!</span><span class="mission" id="mission" hidden><i id="mColor"></i><span>반짝이는 곳!</span><span class="stars" id="stars">★ 0</span></span></div>
+      <div class="tb-left"><h1 id="picName" style="display:inline">물고기</h1><span class="hint">색을 고르고 그림을 콕!</span><span class="mission" id="mission" hidden><i id="mColor"></i><span>반짝이는 곳!</span><span class="stars" id="stars">★ 0</span></span></div>
       <div class="seg" id="seg" role="group" aria-label="칠하는 방법">
         <button type="button" data-m="fill" aria-label="콕 채우기"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7-7 7z"/><path d="M19 15c0 1.7 1 2.6 1 3.5a1.5 1.5 0 0 1-3 0c0-.9 1-1.8 2-3.5z"/></svg><span>콕</span></button>
         <button type="button" data-m="brush" aria-label="쓱쓱 붓"><svg viewBox="0 0 24 24"><path d="M18 3l3 3-9 9-3-3z"/><path d="M9 12c-3 0-5 2-5 5 0 1-1 2-2 2 2 2 7 2 9-1 1-1.5 1-3.5-2-6z"/></svg><span>쓱쓱</span></button>
@@ -922,12 +935,13 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
       <div class="toast" id="toast" hidden></div>
       <div id="game" hidden></div>
       <div class="ur" id="ur"><button type="button" id="bUndo" aria-label="되돌리기"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button type="button" id="bRedo" aria-label="다시 하기"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button></div>
-      <div class="done" id="done" hidden><span id="doneText">다 칠했어요!</span> <button id="again" class="again" type="button">새로 칠하기</button><button id="next" type="button">다음 그림 ▶</button><button id="toTown" type="button">🏘️ 마을로</button></div>
+      <div class="done" id="done" hidden><span id="doneText">다 칠했어요!</span> <button id="again" class="again" type="button">새로 칠하기</button><button id="next" type="button">다음 그림 ▶</button><button id="toTown" type="button">🏠 메인화면</button></div>
     </div>
   </main>
 
   <nav class="tools" aria-label="도구">
-    <button class="tool" id="tPick" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span id="tPickL">마을</span></button>
+    <button class="tool tool-home" id="homeBtn" type="button" aria-label="메인화면으로"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h5v-6h3v6h5V10"/></svg><span>메인화면</span></button>
+    <button class="tool" id="tPick" type="button"><svg viewBox="0 0 24 24" id="tPickIco"><path d="M15 5 8 12l7 7"/></svg><span id="tPickL">뒤로</span></button>
     <button class="tool" id="tUndo" type="button"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>되돌리기</span></button>
     <button class="tool" id="tErase" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4.5 14.5 13 6a2 2 0 0 1 2.8 0l3.2 3.2a2 2 0 0 1 0 2.8L11.5 19.5H8z"/><path d="M9 10l5 5"/><path d="M12 20h8"/></svg><span>지우개</span></button>
     <button class="tool" id="tSound" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" id="soundIcon"></svg><span>소리</span></button>
@@ -2783,11 +2797,142 @@ const COOK_ICON={
   candy:'<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#FFF0F6"/><rect x="190" y="230" width="20" height="140" rx="8" fill="#E8B47A" stroke="#2B2D42" stroke-width="8"/><circle cx="200" cy="165" r="95" fill="#FFB3D1" stroke="#2B2D42" stroke-width="8"/><circle cx="125" cy="85" r="38" fill="#FFB3D1" stroke="#2B2D42" stroke-width="8"/><circle cx="275" cy="85" r="38" fill="#FFB3D1" stroke="#2B2D42" stroke-width="8"/><circle cx="200" cy="165" r="88" fill="#FFB3D1"/><circle cx="165" cy="150" r="10" fill="#2B2D42"/><circle cx="235" cy="150" r="10" fill="#2B2D42"/><ellipse cx="200" cy="182" rx="14" ry="10" fill="#2B2D42"/><circle cx="140" cy="190" r="14" fill="#FF6B9A" opacity=".6"/><circle cx="260" cy="190" r="14" fill="#FF6B9A" opacity=".6"/></svg>',
   pizza:'<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#FFF6E5"/><circle cx="200" cy="200" r="140" fill="#E8B47A" stroke="#2B2D42" stroke-width="8"/><circle cx="200" cy="200" r="112" fill="#F2545B"/><circle cx="200" cy="200" r="104" fill="#FFD93D"/><g fill="#C0392B" stroke="#2B2D42" stroke-width="5"><circle cx="160" cy="150" r="20"/><circle cx="245" cy="170" r="20"/><circle cx="190" cy="250" r="20"/><circle cx="260" cy="245" r="16"/></g><g fill="#5BC27A"><circle cx="140" cy="215" r="10"/><circle cx="225" cy="120" r="10"/></g><path d="M200 200 L200 60 M200 200 L330 245 M200 200 L95 300" stroke="#D39A5C" stroke-width="5"/></svg>',
   juice:'<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#EEFBEF"/><path d="M110 120 L290 120 L268 350 L132 350 Z" fill="#fff" stroke="#2B2D42" stroke-width="8" stroke-linejoin="round"/><path d="M118 190 L282 190 L268 342 L132 342 Z" fill="#FF9F43"/><path d="M240 40 L220 190" stroke="#F2545B" stroke-width="16" stroke-linecap="round"/><circle cx="285" cy="125" r="40" fill="#FFD93D" stroke="#2B2D42" stroke-width="8"/><path d="M285 85 L285 165 M245 125 L325 125 M257 97 L313 153 M313 97 L257 153" stroke="#FFF3B0" stroke-width="6"/></svg>'};
+COOK_ICON.cookie='<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#FFF6E5"/><path d="M200 70 L236 150 L322 156 L256 212 L278 296 L200 250 L122 296 L144 212 L78 156 L164 150 Z" fill="#D9A05B" stroke="#2B2D42" stroke-width="9" stroke-linejoin="round"/><path d="M200 108 L224 160 L280 164 L238 200 L252 256 L200 226 L148 256 L162 200 L120 164 L176 160 Z" fill="#FFB3D1"/><g fill="#fff"><circle cx="190" cy="180" r="7"/><circle cx="214" cy="200" r="7"/><circle cx="196" cy="216" r="6"/></g></svg>';
+COOK_ICON.cupcake='<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#FFF0F6"/><path d="M120 220 L280 220 L256 340 L144 340 Z" fill="#6EC6F0" stroke="#2B2D42" stroke-width="9" stroke-linejoin="round"/><path d="M110 224 Q110 150 200 150 Q290 150 290 224 Z" fill="#FFB3D1" stroke="#2B2D42" stroke-width="9"/><path d="M140 160 Q150 100 200 100 Q250 100 260 160 Z" fill="#FFC6DC" stroke="#2B2D42" stroke-width="9"/><circle cx="200" cy="86" r="22" fill="#F2545B" stroke="#2B2D42" stroke-width="8"/></svg>';
+COOK_ICON.donut='<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#F3EEFF"/><circle cx="200" cy="200" r="130" fill="#E8B66A" stroke="#2B2D42" stroke-width="9"/><path d="M84 190 Q90 84 200 76 Q310 84 316 190 Q300 230 270 206 Q250 240 220 214 Q190 250 160 216 Q120 240 110 206 Q90 224 84 190 Z" fill="#FF8FC1" stroke="#2B2D42" stroke-width="8"/><circle cx="200" cy="200" r="44" fill="#F3EEFF" stroke="#2B2D42" stroke-width="9"/><g stroke-width="10" stroke-linecap="round"><path d="M140 130 L156 122" stroke="#FFD93D"/><path d="M250 120 L266 130" stroke="#6EC6F0"/><path d="M270 180 L286 176" stroke="#5BC27A"/><path d="M120 170 L130 184" stroke="#fff"/></g></svg>';
+COOK_ICON.gimbap='<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#EEFBEF"/>'+[[130,170],[270,170],[200,280]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="70" fill="#2F4F3A" stroke="#2B2D42" stroke-width="8"/><circle cx="${x}" cy="${y}" r="58" fill="#fff"/><rect x="${x-14}" y="${y-30}" width="28" height="22" fill="#FFD93D"/><rect x="${x-30}" y="${y-2}" width="22" height="22" fill="#F2545B"/><rect x="${x+8}" y="${y-2}" width="22" height="22" fill="#5BC27A"/><rect x="${x-10}" y="${y+18}" width="22" height="16" fill="#FF9F43"/>`).join('')+'</svg>';
+COOK_ICON.burger='<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#FFF6E5"/><path d="M90 300 L310 300 Q310 340 270 340 L130 340 Q90 340 90 300 Z" fill="#E8B66A" stroke="#2B2D42" stroke-width="8"/><rect x="80" y="262" width="240" height="34" rx="16" fill="#7A4A2A" stroke="#2B2D42" stroke-width="8"/><path d="M80 254 L320 254 L300 270 L280 256 L260 272 L240 256 L220 272 L200 256 L180 272 L160 256 L140 272 L120 256 L100 272 Z" fill="#5BC27A" stroke="#2B2D42" stroke-width="6" stroke-linejoin="round"/><path d="M90 232 L310 232 L300 254 L100 254 Z" fill="#FFD93D" stroke="#2B2D42" stroke-width="6"/><path d="M90 230 Q94 120 200 116 Q306 120 310 230 Z" fill="#E8B66A" stroke="#2B2D42" stroke-width="8"/><g fill="#FFF6D0"><ellipse cx="160" cy="160" rx="8" ry="5"/><ellipse cx="210" cy="146" rx="8" ry="5"/><ellipse cx="250" cy="170" rx="8" ry="5"/></g></svg>';
+
+/* ===== v31 주방 놀이 (쿠키·컵케이크·도넛·김밥·햄버거): 단계마다 고르고 콕콕 ===== */
+let kc=null;
+const KC_ICING=['#FF8FC1','#FFFFFF','#FFD93D','#6EC6F0','#5BC27A','#9B6BE0','#8B5A3C','#F2545B'];
+const KC_CUT=[['star','별'],['heart','하트'],['bear','곰'],['car','자동차'],['flower','꽃'],['circle','동그라미']];
+const KC_SLOTS=[[110,150],[200,150],[290,150],[110,262],[200,262],[290,262]];
+const KC_FILL=[['danmuji','단무지','#FFD93D'],['ham','햄','#FF8FA8'],['spinach','시금치','#3FA34D'],['egg','계란','#FFE98A'],['carrot','당근','#FF9F43'],['crab','맛살','#F2545B']];
+const KC_BURG=[['patty','고기','#7A4A2A',30],['cheese','치즈','#FFD93D',12],['lettuce','양상추','#5BC27A',14],['tomato','토마토','#F2545B',14],['onion','양파','#F3E6FF',10],['pickle','피클','#8BBF4A',10],['egg','계란','#FFFFFF',16],['bacon','베이컨','#D9534F',12]];
+const KC_INFO={cookie:{name:'쿠키',steps:['반죽 밀기','모양 찍기','굽기','꾸미기']},cupcake:{name:'컵케이크',steps:['반죽 붓기','굽기','크림 짜기','토핑','냠냠']},donut:{name:'도넛',steps:['튀기기','글레이즈','스프링클','냠냠']},gimbap:{name:'김밥',steps:['김 깔기','밥 펴기','속 재료','돌돌 말기','썰기','냠냠']},burger:{name:'햄버거',steps:['쌓기','냠냠']}};
+function kcStart(k){clearTimers();done.hidden=true;ck=null;
+  kc={k,step:0,roll:0,cutter:'star',cookies:[],baked:false,col:KC_ICING[0],mode:'icing',cup:'#6EC6F0',batter:0,cream:0,tops:[],top:'berry',fried:0,glaze:null,spr:[],sprK:'rainbow',nori:false,rice:0,fill:[],rolled:false,cut:0,eaten:[],stack:['bunB'],bites:0,busy:false};
+  const g=$('game');g.innerHTML=`<div class="bt kc"><div class="bt-view"></div><div class="bt-side"><div class="kc-steps"></div><div class="kc-hint"></div><div class="bt-opts"></div><button type="button" class="mcb-go bt-go">다음 ▶</button></div></div>`;
+  onTap(g.querySelector('.bt-go'),kcNext);kcStep(0);setScore(S.cookstars||0)}
+function kcStep(i){kc.step=i;const I=KC_INFO[kc.k],g=$('game');
+  g.querySelector('.kc-steps').innerHTML=I.steps.map((s,j)=>`<span class="${j<i?'ok':j===i?'now':''}">${j+1}. ${s}</span>`).join('');
+  const H={cookie:['반죽을 콕콕 눌러 밀대로 밀어요','모양 틀을 고르고 반죽을 콕!','🔥 굽기를 눌러요','색을 고르고 쿠키를 콕 꾸며요'],cupcake:['컵 색을 고르고 반죽을 콕콕 부어요','🔥 굽기를 눌러요','크림 색을 고르고 콕콕 짜요','토핑을 골라 크림 위에 콕!','콕콕 냠냠 먹어요'],
+    donut:['도넛을 콕콕 눌러 노릇하게 튀겨요','글레이즈 색을 고르고 도넛을 콕!','스프링클을 골라 콕콕 뿌려요','콕콕 냠냠 먹어요'],gimbap:['김을 콕 깔아요','밥을 콕콕 펴요','속 재료를 골라 콕! 3개 이상','김밥을 콕 눌러 돌돌 말아요','칼로 콕콕 썰어요','김밥을 하나씩 콕 냠냠'],burger:['재료를 골라 쌓고, 마지막에 빵 뚜껑!','콕콕 냠냠 먹어요']}[kc.k][i];
+  g.querySelector('.kc-hint').textContent=H;speak(H.replace(/🔥/g,''));kcBar();kcDraw()}
+function kcNext(){const I=KC_INFO[kc.k],s=kc.step,ok=kcReady();if(!ok){tone(300,.1);speak(kcNeed());return}
+  if(s<I.steps.length-1){tone(660,.08);tone(880,.08,.08);kcStep(s+1)}else kcFinish()}
+function kcReady(){const k=kc.k,s=kc.step;
+  if(k==='cookie')return [kc.roll>=5,kc.cookies.length>0,kc.baked,true][s];
+  if(k==='cupcake')return [kc.batter>=3,kc.baked,kc.cream>0,true,true][s];
+  if(k==='donut')return [kc.fried>=3,!!kc.glaze,true,true][s];
+  if(k==='gimbap')return [kc.nori,kc.rice>=4,kc.fill.length>=3,kc.rolled,kc.cut>=6,true][s];
+  if(k==='burger')return [kc.stack[kc.stack.length-1]==='bunT',true][s];return true}
+function kcNeed(){return {cookie:['반죽을 더 밀어요!','모양을 하나 찍어 봐요!','먼저 구워요!',''],cupcake:['반죽을 더 부어요!','먼저 구워요!','크림을 짜 봐요!','',''],donut:['조금 더 튀겨요!','글레이즈를 발라요!','',''],gimbap:['김을 깔아요!','밥을 더 펴요!','속 재료를 3개 넣어요!','김밥을 말아요!','조금 더 썰어요!',''],burger:['마지막에 빵 뚜껑을 덮어요!','']}[kc.k][kc.step]||''}
+function kcFinish(){const n=KC_INFO[kc.k].name;speak(n+' 완성! 맛있겠다!');ckDone(n+' 완성!',()=>kcStart(kc.k))}
+function kcBtn(box,inner,lab,on,fn){const b=document.createElement('button');b.type='button';b.className='bt-pat';b.setAttribute('aria-pressed',String(!!on));b.innerHTML=inner+(lab?`<span>${lab}</span>`:'');onTap(b,fn);box.appendChild(b);return b}
+const kcSw=c=>`<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="${c}" stroke="#2B2D42" stroke-width="3"/></svg>`;
+function kcBar(){const box=$('game').querySelector('.bt-opts');box.innerHTML='';const k=kc.k,s=kc.step;
+  const go=$('game').querySelector('.bt-go');go.textContent=s===KC_INFO[k].steps.length-1?'🎉 완성!':'다음 ▶';
+  const colors=(arr,key,after)=>arr.forEach(c=>kcBtn(box,kcSw(c),'',kc[key]===c,()=>{kc[key]=c;tone(700,.06);kcBar();after&&after()}));
+  if(k==='cookie'){if(s===1)KC_CUT.forEach(([c,n])=>kcBtn(box,`<svg viewBox="-40 -40 80 80">${kcShape(c,0,0,.62,'#F3D9A4')}</svg>`,n,kc.cutter===c,()=>{kc.cutter=c;tone(640,.06);speak(n+'!');kcBar()}));
+    if(s===2)kcBtn(box,'<b style="font-size:36px">🔥</b>','굽기',false,kcBake);
+    if(s===3){colors(KC_ICING,'col',()=>{kc.mode='icing'});kcBtn(box,`<svg viewBox="0 0 60 60">${[...Array(8)].map((_,i)=>`<rect x="${10+(i*13)%40}" y="${12+(i*17)%36}" width="10" height="4" rx="2" fill="${['#F2545B','#FFD93D','#6EC6F0','#5BC27A'][i%4]}" transform="rotate(${i*40} ${15+(i*13)%40} ${14+(i*17)%36})"/>`).join('')}</svg>`,'스프링클',kc.mode==='spr',()=>{kc.mode='spr';tone(800,.05);kcBar()});
+      kcBtn(box,'<svg viewBox="0 0 60 60"><circle cx="20" cy="22" r="6" fill="#5A3A1E"/><circle cx="38" cy="30" r="6" fill="#5A3A1E"/><circle cx="26" cy="40" r="6" fill="#5A3A1E"/></svg>','초코칩',kc.mode==='chip',()=>{kc.mode='chip';tone(800,.05);kcBar()})}}
+  if(k==='cupcake'){if(s===0)colors(['#6EC6F0','#FF8FC1','#FFD93D','#5BC27A','#9B6BE0','#FF9F43'],'cup');
+    if(s===1)kcBtn(box,'<b style="font-size:36px">🔥</b>','굽기',false,kcBake);
+    if(s===2)colors(['#FFB3D1','#FFFFFF','#8B5A3C','#BFE6FA','#C8F0B0','#D8C2FF','#FFE08A'],'col');
+    if(s===3){CD_TOPS.forEach(([c,n])=>kcBtn(box,`<svg viewBox="-24 -24 48 48">${cdTop(c,0,0,1)}</svg>`,n,kc.top===c,()=>{kc.top=c;tone(700,.06);kcBar()}))}}
+  if(k==='donut'){if(s===1)colors(['#FF8FC1','#6B3E26','#FFFFFF','#9EE6CF','#FFD93D','#6EC6F0','#9B6BE0'],'col');
+    if(s===2)[['rainbow','무지개'],['star','별'],['heart','하트'],['choco','초코']].forEach(([c,n])=>kcBtn(box,`<svg viewBox="-30 -30 60 60">${kcSpr(c,-10,-6,0)}${kcSpr(c,10,4,60)}${kcSpr(c,-4,12,120)}</svg>`,n,kc.sprK===c,()=>{kc.sprK=c;tone(700,.06);kcBar()}))}
+  if(k==='gimbap'&&s===2)KC_FILL.forEach(([c,n,col])=>kcBtn(box,`<svg viewBox="0 0 60 60"><rect x="8" y="22" width="44" height="16" rx="5" fill="${col}" stroke="#2B2D42" stroke-width="3"/></svg>`,n,kc.fill.includes(c),()=>{if(kc.fill.includes(c)||kc.fill.length>=6)return;kc.fill.push(c);[620,780].forEach((f,i)=>tone(f,.06,i*.06,.12));speak(n+'!');kcBar();kcDraw()}));
+  if(k==='burger'&&s===0){KC_BURG.forEach(([c,n,col])=>kcBtn(box,`<svg viewBox="-2 18 64 30">${kcLayer(c,30,38,.26)}</svg>`,n,false,()=>{if(kc.stack[kc.stack.length-1]==='bunT')return;if(kc.stack.length>=12){speak('너무 높아요! 빵 뚜껑을 덮어요');return}kc.stack.push(c);tone(500+kc.stack.length*40,.07);speak(n);kcDraw()}));
+    kcBtn(box,`<svg viewBox="-2 16 64 32">${kcLayer('bunT',30,44,.26)}</svg>`,'빵 뚜껑',false,()=>{if(kc.stack[kc.stack.length-1]==='bunT')return;if(kc.stack.length<2){speak('먼저 재료를 쌓아요!');return}kc.stack.push('bunT');[523,659,784].forEach((f,i)=>tone(f,.1,i*.08,.14));speak('뚜껑 덮기! 햄버거 완성!');kcDraw()});
+    kcBtn(box,'<b style="font-size:28px">↺</b>','다시 쌓기',false,()=>{kc.stack=['bunB'];tone(400);kcDraw()})}
+}
+function kcBake(){if(kc.busy||kc.baked)return;kc.busy=true;kc.oven=true;kcDraw();speak('오븐에서 구워요. 따끈따끈!');for(let i=0;i<6;i++)tone(180+i*6,.25,i*.3,.05);
+  later(()=>{kc.busy=false;kc.oven=false;kc.baked=true;[784,988,1175].forEach((f,i)=>tone(f,.12,i*.1,.14));speak('띵! 다 구워졌어요!');kcDraw()},2400)}
+function kcShape(k,x,y,s,fill,stroke){const T=`transform="translate(${x} ${y}) scale(${s})"`,st=`stroke="${stroke||'#2B2D42'}" stroke-width="${5/s}" stroke-linejoin="round"`;
+  if(k==='star')return `<path ${T} d="${starD(0,0,46,22)}" fill="${fill}" ${st}/>`;
+  if(k==='heart')return `<path ${T} d="${HEART_D(0,2,42)}" fill="${fill}" ${st}/>`;
+  if(k==='bear')return `<g ${T}><circle cx="-28" cy="-28" r="16" fill="${fill}" ${st}/><circle cx="28" cy="-28" r="16" fill="${fill}" ${st}/><circle r="38" fill="${fill}" ${st}/></g>`;
+  if(k==='car')return `<path ${T} d="M-46 14 L-46 -6 Q-44 -14 -32 -16 L-22 -34 Q-18 -40 -8 -40 L18 -40 Q26 -40 30 -34 L38 -16 Q46 -14 48 -4 L48 14 Q48 22 40 22 L-38 22 Q-46 22 -46 14 Z" fill="${fill}" ${st}/>`;
+  if(k==='flower')return `<g ${T}>${[0,72,144,216,288].map(a=>`<circle cx="0" cy="-24" r="20" transform="rotate(${a})" fill="${fill}" ${st}/>`).join('')}<circle r="20" fill="${fill}"/></g>`;
+  return `<circle ${T} r="40" fill="${fill}" ${st}/>`}
+function kcSpr(k,x,y,a){if(k==='star')return `<path d="${starD(x,y,6,2.6)}" fill="#FFD93D"/>`;if(k==='heart')return `<path d="${HEART_D(x,y,5)}" fill="#FF3D7F"/>`;
+  if(k==='choco')return `<rect x="${x-5}" y="${y-2}" width="10" height="4" rx="2" fill="#5A3A1E" transform="rotate(${a} ${x} ${y})"/>`;
+  return `<rect x="${x-6}" y="${y-2}" width="12" height="4.5" rx="2.2" fill="${['#F2545B','#FFD93D','#6EC6F0','#5BC27A','#9B6BE0','#fff'][Math.abs(Math.round(x*7+y*3))%6]}" transform="rotate(${a} ${x} ${y})"/>`}
+function kcLayer(k,x,y,s){const W=220*s,ink='#2B2D42',sw=Math.max(2,6*s);const B=(c,h,extra)=>`<rect x="${x-W/2}" y="${y-h}" width="${W}" height="${h}" rx="${h/2}" fill="${c}" stroke="${ink}" stroke-width="${sw}"/>${extra||''}`;
+  if(k==='bunB')return `<path d="M${x-W/2} ${y-28*s} L${x+W/2} ${y-28*s} Q${x+W/2} ${y} ${x+W/2-24*s} ${y} L${x-W/2+24*s} ${y} Q${x-W/2} ${y} ${x-W/2} ${y-28*s} Z" fill="#E8B66A" stroke="${ink}" stroke-width="${sw}"/>`;
+  if(k==='bunT')return `<path d="M${x-W/2} ${y} Q${x-W/2+6*s} ${y-90*s} ${x} ${y-92*s} Q${x+W/2-6*s} ${y-90*s} ${x+W/2} ${y} Z" fill="#E8B66A" stroke="${ink}" stroke-width="${sw}"/>${[[-50,-50],[0,-66],[46,-44],[-20,-30],[26,-24]].map(([a,b])=>`<ellipse cx="${x+a*s}" cy="${y+b*s}" rx="${7*s}" ry="${4*s}" fill="#FFF6D0"/>`).join('')}`;
+  const L=KC_BURG.find(b=>b[0]===k);const c=L[2],h=L[3]*s;
+  if(k==='lettuce')return `<path d="M${x-W/2-10*s} ${y-h} ${[...Array(9)].map((_,i)=>`L${x-W/2-10*s+(W+20*s)*(i+.5)/9} ${y+(i%2?2:-2)*s} L${x-W/2-10*s+(W+20*s)*(i+1)/9} ${y-h}`).join(' ')} Z" fill="${c}" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+  if(k==='cheese')return `<path d="M${x-W/2-6*s} ${y-h} L${x+W/2+6*s} ${y-h} L${x+W/2+6*s} ${y} L${x+30*s} ${y} L${x+20*s} ${y+18*s} L${x+10*s} ${y} L${x-W/2-6*s} ${y} Z" fill="${c}" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+  if(k==='tomato')return [-60,0,60].map(d=>`<ellipse cx="${x+d*s}" cy="${y-h/2}" rx="${34*s}" ry="${h/2+1}" fill="${c}" stroke="${ink}" stroke-width="${sw}"/>`).join('');
+  if(k==='egg')return `<ellipse cx="${x}" cy="${y-h/2}" rx="${W/2}" ry="${h/2+2}" fill="#fff" stroke="${ink}" stroke-width="${sw}"/><ellipse cx="${x}" cy="${y-h/2}" rx="${30*s}" ry="${h/2-1}" fill="#FFC93C"/>`;
+  if(k==='pickle')return [-70,-24,24,70].map(d=>`<ellipse cx="${x+d*s}" cy="${y-h/2}" rx="${20*s}" ry="${h/2+1}" fill="${c}" stroke="${ink}" stroke-width="${sw}"/>`).join('');
+  if(k==='onion')return [-50,10,64].map(d=>`<ellipse cx="${x+d*s}" cy="${y-h/2}" rx="${32*s}" ry="${h/2+1}" fill="none" stroke="#B48CD9" stroke-width="${5*s}"/>`).join('');
+  if(k==='bacon')return `<path d="M${x-W/2} ${y-h/2} q${W/8} ${-h} ${W/4} 0 t${W/4} 0 t${W/4} 0 t${W/4} 0" fill="none" stroke="${ink}" stroke-width="${h+sw}" stroke-linecap="round"/><path d="M${x-W/2} ${y-h/2} q${W/8} ${-h} ${W/4} 0 t${W/4} 0 t${W/4} 0 t${W/4} 0" fill="none" stroke="${c}" stroke-width="${h-2*s}" stroke-linecap="round"/>`;
+  return B(c,h)}
+function kcDraw(){const v=$('game').querySelector('.bt-view'),k=kc.k,s=kc.step,ink='#2B2D42';let body='';
+  const bg=`<rect width="400" height="420" rx="28" fill="#FFF6E5"/><g opacity=".5">${[...Array(10)].map((_,i)=>`<rect x="${i*40}" y="330" width="20" height="90" fill="#FFC6DC"/>`).join('')}</g><rect y="330" width="400" height="90" fill="#FFE3EE" opacity=".5"/>`;
+  const oven=inner=>`<rect x="40" y="80" width="320" height="260" rx="28" fill="#C9CED9" stroke="${ink}" stroke-width="7"/><rect x="70" y="120" width="260" height="170" rx="16" fill="#3A3A48" stroke="${ink}" stroke-width="6"/><rect x="80" y="130" width="240" height="150" rx="12" fill="#FF9F43" opacity=".85" class="kc-glow"/>${inner}<circle cx="110" cy="102" r="9" fill="#F2545B"/><circle cx="140" cy="102" r="9" fill="#FFD93D"/><rect x="230" y="96" width="100" height="12" rx="6" fill="#3A3A48"/>`;
+  if(k==='cookie'){
+    if(s<2){const rx=60+Math.min(kc.roll,5)*22,ry=46+Math.min(kc.roll,5)*20;
+      body=`<rect x="20" y="70" width="360" height="280" rx="24" fill="#E8C391" stroke="${ink}" stroke-width="6"/>${[110,190,270].map(y=>`<path d="M30 ${y} L370 ${y}" stroke="#D4A970" stroke-width="3"/>`).join('')}
+        <rect x="${200-rx}" y="${210-ry}" width="${rx*2}" height="${ry*2}" rx="${Math.max(30,60-kc.roll*6)}" fill="#F3D9A4" stroke="${ink}" stroke-width="6"/>
+        ${kc.cookies.map(c=>`<g>${kcShape(c.k,c.x,c.y,.8,'#E9C98C')}</g>`).join('')}
+        ${s===0?`<g class="kc-pin" style="transform:translateY(${(kc.roll%2)*30-10}px)"><rect x="60" y="${150}" width="280" height="40" rx="20" fill="#C98A4B" stroke="${ink}" stroke-width="6"/><rect x="20" y="158" width="46" height="24" rx="10" fill="#A8714A" stroke="${ink}" stroke-width="5"/><rect x="334" y="158" width="46" height="24" rx="10" fill="#A8714A" stroke="${ink}" stroke-width="5"/></g>`:''}`}
+    else if(s===2)body=oven(kc.cookies.map((c,i)=>kcShape(c.k,110+i%3*90,180+Math.floor(i/3)*70,.45,kc.baked?'#D9A05B':'#F3D9A4')).join(''));
+    else body=`<ellipse cx="200" cy="230" rx="185" ry="150" fill="#fff" stroke="${ink}" stroke-width="6"/>${kc.cookies.map((c,i)=>{const[x,y]=KC_SLOTS[i];return `<g class="kc-ck" data-i="${i}">${kcShape(c.k,x,y,.85,'#D9A05B')}${c.icing?kcShape(c.k,x,y,.66,c.icing,'transparent'):''}${(c.spr||[]).map(([dx,dy,a],j)=>c.chip?'':kcSpr('rainbow',x+dx,y+dy,a)).join('')}${(c.chips||[]).map(([dx,dy])=>`<circle cx="${x+dx}" cy="${y+dy}" r="5" fill="#5A3A1E"/>`).join('')}</g>`}).join('')}`}
+  if(k==='cupcake'){const cup=`<path d="M128 250 L272 250 L252 360 L148 360 Z" fill="${kc.cup}" stroke="${ink}" stroke-width="7" stroke-linejoin="round"/>${[150,175,200,225,250].map(x=>`<path d="M${x} 254 L${x+(x-200)*.14} 356" stroke="${mixHex(kc.cup,'#000000',.18)}" stroke-width="4"/>`).join('')}`;
+    const fillH=Math.min(kc.batter,3)*22;const batter=kc.batter&&!kc.baked?`<path d="M${134+ (3-Math.min(kc.batter,3))*0} ${250+(66-fillH)} L${266} ${250+(66-fillH)} L272 250 L128 250 Z" fill="#F5D59A" opacity="0"/>`:'';
+    const dome=kc.baked?`<path d="M122 252 Q124 180 200 178 Q276 180 278 252 Z" fill="#E8B66A" stroke="${ink}" stroke-width="7" class="${s===1?'kc-rise':''}"/>`:(kc.batter?`<path d="M132 ${252-kc.batter*8} Q200 ${236-kc.batter*10} 268 ${252-kc.batter*8} L272 252 L128 252 Z" fill="#F5D59A" stroke="${ink}" stroke-width="5"/>`:'');
+    const cream=[...Array(kc.cream)].map((_,i)=>{const w=[86,66,44][i],y=[214,176,144][i];return `<path d="M${200-w} ${y+26} Q${200-w-6} ${y} ${200-w*.6} ${y-6} Q${200} ${y-24} ${200+w*.6} ${y-6} Q${200+w+6} ${y} ${200+w} ${y+26} Z" fill="${kc.col}" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/>`}).join('')+(kc.cream>=3?`<path d="M190 128 Q200 100 210 128 Z" fill="${kc.col}" stroke="${ink}" stroke-width="5"/>`:'');
+    body=(s===1&&!kc.baked?oven(`<g transform="translate(100 60) scale(.5)">${cup}${dome}</g>`):`<ellipse cx="200" cy="364" rx="120" ry="14" fill="#E9D5C2"/>${cup}${dome}${cream}<g>${kc.tops.map(o=>cdTop(o.k,o.x,o.y,1.5)).join('')}</g>`)+kcBites()}
+  if(k==='donut'){const fc=mixHex('#F7E3B5','#C9873C',Math.min(kc.fried,3)/3);const ring=(r1,r2)=>`M${200-r1} 220 A${r1} ${r1} 0 1 0 ${200+r1} 220 A${r1} ${r1} 0 1 0 ${200-r1} 220 Z M${200-r2} 220 A${r2} ${r2} 0 1 1 ${200+r2} 220 A${r2} ${r2} 0 1 1 ${200-r2} 220 Z`;
+    const glaze=kc.glaze?`<path fill-rule="evenodd" d="M${88} 214 Q94 112 200 104 Q306 112 312 214 Q300 250 280 228 Q262 262 236 238 Q210 270 186 240 Q158 266 140 236 Q114 258 104 232 Q90 244 88 214 Z M160 220 A40 40 0 1 1 240 220 A40 40 0 1 1 160 220 Z" fill="${kc.glaze}" stroke="${ink}" stroke-width="5"/>`:'';
+    body=(s===0?`<path d="M30 250 L370 250 L350 380 Q200 400 50 380 Z" fill="#9AA3B5" stroke="${ink}" stroke-width="7"/><ellipse cx="200" cy="250" rx="170" ry="34" fill="#F6B73C" stroke="${ink}" stroke-width="6"/>${[...Array(8)].map((_,i)=>`<circle class="kc-bub" style="animation-delay:${i*.2}s" cx="${70+i*38}" cy="248" r="${5+i%3*2}" fill="#FFE08A"/>`).join('')}<g transform="translate(0 30) scale(1 .82)" style="transform-origin:200px 220px"><path fill-rule="evenodd" d="${ring(118,40)}" fill="${fc}" stroke="${ink}" stroke-width="7"/></g>`
+      :`<ellipse cx="200" cy="342" rx="150" ry="20" fill="#E9D5C2"/><path fill-rule="evenodd" d="${ring(118,40)}" fill="${fc}" stroke="${ink}" stroke-width="7"/>${glaze}${kc.spr.map(([c,x,y,a])=>kcSpr(c,x,y,a)).join('')}`)+kcBites()}
+  if(k==='gimbap'){const mat=`<rect x="30" y="80" width="340" height="270" rx="14" fill="#E9D59A" stroke="${ink}" stroke-width="6"/>${[...Array(14)].map((_,i)=>`<path d="M40 ${94+i*18} L360 ${94+i*18}" stroke="#C9B26E" stroke-width="3"/>`).join('')}`;
+    if(s<=2)body=mat+(kc.nori?`<rect x="60" y="100" width="280" height="230" rx="6" fill="#2F4F3A" stroke="${ink}" stroke-width="6"/>`:'')+(kc.rice?`<rect x="64" y="${330-46*Math.min(kc.rice,4)}" width="272" height="${46*Math.min(kc.rice,4)}" fill="#FBFBF7" opacity=".98"/>${[...Array(kc.rice*12)].map((_,i)=>`<ellipse cx="${74+(i*53)%256}" cy="${322-(i*37)%(46*Math.min(kc.rice,4)-10)}" rx="5" ry="3" fill="#E9E6DA"/>`).join('')}`:'')+kc.fill.map((f,i)=>{const c=KC_FILL.find(x=>x[0]===f)[2];return `<rect x="70" y="${296-i*24}" width="260" height="18" rx="6" fill="${c}" stroke="${ink}" stroke-width="3" class="mk-in"/>`}).join('');
+    else if(s===3)body=mat+(kc.rolled?`<rect x="50" y="170" width="300" height="100" rx="50" fill="#2F4F3A" stroke="${ink}" stroke-width="7" class="mk-in"/><path d="M90 186 Q200 176 310 186" stroke="#4A6E55" stroke-width="5" fill="none"/>`:`<rect x="60" y="100" width="280" height="230" rx="6" fill="#2F4F3A" stroke="${ink}" stroke-width="6"/><rect x="64" y="146" width="272" height="184" fill="#FBFBF7"/>${kc.fill.map((f,i)=>`<rect x="70" y="${296-i*24}" width="260" height="18" rx="6" fill="${KC_FILL.find(x=>x[0]===f)[2]}" stroke="${ink}" stroke-width="3"/>`).join('')}`);
+    else{const n=s===4?kc.cut:7;const slice=(x,y)=>`<circle cx="${x}" cy="${y}" r="34" fill="#2F4F3A" stroke="${ink}" stroke-width="5"/><circle cx="${x}" cy="${y}" r="27" fill="#FBFBF7"/>${kc.fill.slice(0,6).map((f,i)=>{const c=KC_FILL.find(z=>z[0]===f)[2],a=i/Math.max(1,kc.fill.length)*Math.PI*2;return `<rect x="${x+Math.cos(a)*11-6}" y="${y+Math.sin(a)*11-6}" width="12" height="12" rx="3" fill="${c}"/>`}).join('')}`;
+      body=`<ellipse cx="200" cy="250" rx="180" ry="110" fill="#fff" stroke="${ink}" stroke-width="6"/>`+(s===4?`<rect x="${70+n*30}" y="200" width="${Math.max(0,260-n*30)}" height="80" rx="40" fill="#2F4F3A" stroke="${ink}" stroke-width="6"/>`:'')+[...Array(n)].map((_,i)=>kc.eaten.includes(i)?'':`<g class="kc-sl" data-i="${i}">${s===4?slice(60+i*30+ (i?0:0),240):slice(80+(i%4)*80,(i<4?210:290)+(i<4?0:0)+(i>=4?0:0)+(i>=4?0:0)-(i>=4?0:0))}</g>`).join('')+(s===4?`<g class="kc-knife"><path d="M${74+n*30} 120 L${84+n*30} 120 L${86+n*30} 200 L${72+n*30} 200 Z" fill="#DDE3EA" stroke="${ink}" stroke-width="4"/><rect x="${70+n*30}" y="90" width="18" height="34" rx="6" fill="#5A3A1E" stroke="${ink}" stroke-width="4"/></g>`:'')}}
+  if(k==='burger'){let y=360;body=`<ellipse cx="200" cy="368" rx="150" ry="18" fill="#fff" stroke="${ink}" stroke-width="6"/>`;
+    kc.stack.forEach((c,i)=>{body+=`<g class="${i===kc.stack.length-1?'kc-drop':''}">${kcLayer(c,200,y,1)}</g>`;y-=(c==='bunB'?28:c==='bunT'?0:(KC_BURG.find(b=>b[0]===c)||[0,0,0,14])[3]+2)});body+=kcBites()}
+  v.innerHTML=`<svg viewBox="0 0 400 420" class="bt-svg kc-svg">${bg}${body}</svg>`;
+  const sv=v.querySelector('svg');sv.addEventListener('pointerdown',e=>{const pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;kcTap(pt.matrixTransform(sv.getScreenCTM().inverse()),e)})}
+function kcBites(){return kc.bites?[...Array(kc.bites)].map((_,i)=>{const[x,y]=[[300,170],[110,200],[290,300],[120,300]][i%4];return `<circle cx="${x}" cy="${y}" r="56" fill="#FFF6E5"/>${[0,1,2].map(j=>`<circle cx="${x+(j-1)*30}" cy="${y+(i%2?-44:44)}" r="0"/>`).join('')}`}).join(''):''}
+function kcEat(){if(kc.bites>=4)return;kc.bites++;[330,262].forEach((f,i)=>tone(f,.06,i*.08,.14));speak(['냠!','냠냠!','맛있다!','다 먹었다!'][kc.bites-1]);kcDraw();if(kc.bites>=4)later(kcFinish,700)}
+function kcTap(p,e){const k=kc.k,s=kc.step;const pop=()=>burst(e.clientX,e.clientY,'#FFF3B0',10);
+  if(k==='cookie'){if(s===0){if(kc.roll<5){kc.roll++;tone(260+kc.roll*30,.12,0,.1);kcDraw();if(kc.roll===5){speak('반죽이 넓게 펴졌어요!');later(kcNext,800)}}return}
+    if(s===1){if(kc.cookies.length>=6){speak('반죽을 다 썼어요! 다음으로!');return}const i=kc.cookies.length,[x,y]=[110+(i%3)*90,150+Math.floor(i/3)*110];kc.cookies.push({k:kc.cutter,x,y});tone(900,.05);tone(600,.08,.06);pop();kcDraw();return}
+    if(s===3){const i=KC_SLOTS.slice(0,kc.cookies.length).findIndex(([x,y])=>Math.hypot(p.x-x,p.y-y)<52);if(i<0)return;const c=kc.cookies[i];
+      if(kc.mode==='icing'){c.icing=kc.col;[700,900].forEach((f,j)=>tone(f,.06,j*.06,.12))}else if(kc.mode==='spr'){c.spr=(c.spr||[]).concat([...Array(5)].map(()=>[Math.round(Math.random()*44-22),Math.round(Math.random()*44-22),Math.round(Math.random()*180)]));tone(1200,.04);tone(1400,.04,.05)}
+      else{c.chips=(c.chips||[]).concat([...Array(3)].map(()=>[Math.round(Math.random()*40-20),Math.round(Math.random()*40-20)]));tone(500,.05)}pop();kcDraw()}return}
+  if(k==='cupcake'){if(s===0){if(kc.batter<3){kc.batter++;tone(400+kc.batter*80,.12,0,.1);speak(['주르륵','주르륵','가득!'][kc.batter-1]);kcDraw();if(kc.batter===3)later(kcNext,800)}return}
+    if(s===2){if(kc.cream<3){kc.cream++;tone(600+kc.cream*120,.1,0,.12);pop();kcDraw()}return}
+    if(s===3){if(p.y>250||!kc.cream)return;if(kc.tops.length>=12)kc.tops.shift();kc.tops.push({k:kc.top,x:Math.round(p.x),y:Math.round(p.y)});tone(880,.06);tone(1175,.06,.06);kcDraw();return}
+    if(s===4)kcEat();return}
+  if(k==='donut'){const onD=Math.hypot(p.x-200,p.y-220)<125;if(!onD)return;
+    if(s===0){if(kc.fried<3){kc.fried++;for(let i=0;i<5;i++)tone(1400+Math.random()*600,.03,i*.05,.05);speak(['지글지글','노릇노릇','다 튀겨졌어요!'][kc.fried-1]);kcDraw();if(kc.fried===3)later(kcNext,900)}return}
+    if(s===1){kc.glaze=kc.col;[600,800].forEach((f,i)=>tone(f,.08,i*.07,.12));pop();kcDraw();return}
+    if(s===2){for(let i=0;i<6;i++){const a=Math.random()*Math.PI*2,r=50+Math.random()*58;kc.spr.push([kc.sprK,Math.round(200+Math.cos(a)*r),Math.round(220+Math.sin(a)*r*.9-8),Math.round(Math.random()*180)])}if(kc.spr.length>90)kc.spr.splice(0,6);tone(1300,.04);tone(1500,.04,.05);kcDraw();return}
+    if(s===3)kcEat();return}
+  if(k==='gimbap'){if(s===0&&!kc.nori){kc.nori=true;tone(500,.1);speak('김을 깔았어요!');kcDraw();later(kcNext,700);return}
+    if(s===1&&kc.rice<4){kc.rice++;tone(450+kc.rice*60,.08);kcDraw();if(kc.rice===4){speak('밥을 골고루 폈어요!');later(kcNext,800)}return}
+    if(s===3&&!kc.rolled){kc.rolled=true;[300,360,420,480].forEach((f,i)=>tone(f,.1,i*.1,.1));speak('돌돌돌! 김밥이 됐어요!');kcDraw();later(kcNext,1000);return}
+    if(s===4&&kc.cut<7){kc.cut++;tone(1100,.04);tone(700,.05,.05);kcDraw();if(kc.cut===7){speak('다 썰었어요!');later(kcNext,800)}return}
+    if(s===5){const g=e.target.closest('.kc-sl');if(!g)return;const i=+g.dataset.i;if(kc.eaten.includes(i))return;kc.eaten.push(i);[330,262].forEach((f,j)=>tone(f,.06,j*.08,.14));speak(['냠!','냠냠!','맛있다!'][kc.eaten.length%3]);kcDraw();if(kc.eaten.length>=7)later(kcFinish,600)}return}
+  if(k==='burger'&&s===1)kcEat();
+}
 function startCook(){
   clearTimers();done.hidden=true;ck=null;
-  const g=$('game');g.innerHTML=`<div class="gchoose"><h3 class="psec">무엇을 만들까요?</h3><div class="gch-grid ck-menu"></div></div>`;
-  const grid=g.querySelector('.ck-menu');
-  [['candy','솜사탕',startCandy],['pizza','피자',startPizza],['juice','과일 주스',startJuice]].forEach(([k,n,fn])=>{const b=document.createElement('button');b.type='button';b.className='pick';b.innerHTML=COOK_ICON[k]+`<span>${n}</span>`;onTap(b,()=>{tone(560);fn()});grid.appendChild(b)});
+  const g=$('game');g.innerHTML=`<div class="gchoose"><h3 class="psec">🍳 요리</h3><div class="gch-grid ck-menu" id="ckM1"></div><h3 class="psec">🧁 제빵 · 간식</h3><div class="gch-grid ck-menu" id="ckM2"></div></div>`;
+  const add=(grid,[k,n,fn])=>{const b=document.createElement('button');b.type='button';b.className='pick';b.innerHTML=COOK_ICON[k]+`<span>${n}</span>`;onTap(b,()=>{tone(560);fn()});grid.appendChild(b)};
+  [['pizza','피자',startPizza],['gimbap','김밥',()=>kcStart('gimbap')],['burger','햄버거',()=>kcStart('burger')],['juice','과일 주스',startJuice]].forEach(x=>add($('ckM1'),x));
+  [['cookie','쿠키 굽기',()=>kcStart('cookie')],['cupcake','컵케이크',()=>kcStart('cupcake')],['donut','도넛',()=>kcStart('donut')],['candy','솜사탕',startCandy]].forEach(x=>add($('ckM2'),x));
   setScore(S.cookstars||0);speak('요리 교실! 무엇을 만들까요?');
 }
 
@@ -3030,9 +3175,9 @@ function jcDraw(){const st=ck;if(!st||!jc)return;const c=st.ctx,{w,h}=st.V;ckCle
 }
 
 /* ===== 꾸미기 놀이: 네일 꾸미기 · 얼굴 꾸미기 (스티커 포함) ===== */
-const BT_COLS=['#FF6B9A','#F2545B','#FF9F43','#FFD93D','#5BC27A','#6EC6F0','#3D7BE0','#9B6BE0','#FFC6DC','#FFFFFF'];
-const BT_PATS=[['solid','한 색'],['dots','물방울'],['stripe','줄무늬'],['glitter','반짝이'],['rainbow','무지개'],['heart','하트']];
-const BT_STK=[['gem','보석'],['star','별'],['heart','하트'],['flower','꽃'],['bow','리본']];
+const BT_COLS=['#FF6B9A','#F2545B','#FF9F43','#FFD93D','#5BC27A','#6EC6F0','#3D7BE0','#9B6BE0','#FFC6DC','#FFFFFF','#E8C547','#C9D1DC','#9EE6CF','#FF7F6B','#2E3A6E'];
+const BT_PATS=[['solid','한 색'],['dots','물방울'],['stripe','줄무늬'],['glitter','반짝이'],['rainbow','무지개'],['heart','하트'],['french','프렌치'],['ombre','그라데이션'],['galaxy','별밤'],['check','체크'],['flowers','꽃무늬'],['leopard','점박이']];
+const BT_STK=[['gem','보석'],['star','별'],['heart','하트'],['flower','꽃'],['bow','리본'],['butterfly','나비'],['moon','달'],['crown','왕관'],['cherry','체리'],['rainbow','무지개']];
 const BT_ICON={
   nail:'<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#FFF0F6"/><path d="M110 380 L110 210 Q110 180 140 180 Q170 180 170 210 L170 380 Z" fill="#FFE0C8" stroke="#2B2D42" stroke-width="8"/><path d="M175 380 L175 150 Q175 120 205 120 Q235 120 235 150 L235 380 Z" fill="#FFE0C8" stroke="#2B2D42" stroke-width="8"/><path d="M240 380 L240 190 Q240 160 270 160 Q300 160 300 190 L300 380 Z" fill="#FFE0C8" stroke="#2B2D42" stroke-width="8"/><rect x="122" y="190" width="36" height="44" rx="16" fill="#FF6B9A" stroke="#2B2D42" stroke-width="6"/><rect x="187" y="130" width="36" height="44" rx="16" fill="#9B6BE0" stroke="#2B2D42" stroke-width="6"/><rect x="252" y="170" width="36" height="44" rx="16" fill="#6EC6F0" stroke="#2B2D42" stroke-width="6"/><circle cx="205" cy="150" r="7" fill="#fff"/><path d="M300 70 L310 92 L334 94 L316 110 L322 134 L300 122 L278 134 L284 110 L266 94 L290 92 Z" fill="#FFD93D" stroke="#2B2D42" stroke-width="6" stroke-linejoin="round"/></svg>',
   face:'<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#F3EEFF"/><circle cx="120" cy="110" r="50" fill="#8B5A3C" stroke="#2B2D42" stroke-width="8"/><circle cx="280" cy="110" r="50" fill="#8B5A3C" stroke="#2B2D42" stroke-width="8"/><circle cx="200" cy="215" r="125" fill="#FFE3C8" stroke="#2B2D42" stroke-width="8"/><path d="M80 190 Q90 95 200 95 Q310 95 320 190 Q260 150 200 165 Q140 150 80 190 Z" fill="#8B5A3C" stroke="#2B2D42" stroke-width="8"/><ellipse cx="150" cy="220" rx="16" ry="22" fill="#2B2D42"/><ellipse cx="250" cy="220" rx="16" ry="22" fill="#2B2D42"/><ellipse cx="125" cy="265" rx="24" ry="14" fill="#FF8FC1" opacity=".7"/><ellipse cx="275" cy="265" rx="24" ry="14" fill="#FF8FC1" opacity=".7"/><path d="M170 290 Q200 320 230 290 Q200 300 170 290 Z" fill="#F2545B" stroke="#2B2D42" stroke-width="6"/><path d="M300 40 L346 66 L300 92 Z" fill="#FF6B9A" stroke="#2B2D42" stroke-width="6"/></svg>'};
@@ -3051,23 +3196,35 @@ function btDefs(){return `<defs>
   <pattern id="btGlit" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="2" fill="#fff"/><circle cx="15" cy="9" r="1.6" fill="#FFF3B0"/><circle cx="9" cy="17" r="2.2" fill="#fff"/><path d="M18 16 l1.5 3 l3 1.5 l-3 1.5 l-1.5 3 l-1.5 -3 l-3 -1.5 l3 -1.5 Z" fill="#fff"/></pattern>
   <linearGradient id="btRain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2545B"/><stop offset=".25" stop-color="#FFD93D"/><stop offset=".5" stop-color="#5BC27A"/><stop offset=".75" stop-color="#3D7BE0"/><stop offset="1" stop-color="#9B6BE0"/></linearGradient>
   <pattern id="btHeart" width="26" height="26" patternUnits="userSpaceOnUse"><path d="${HEART_D(13,13,7)}" fill="#fff" opacity=".9"/></pattern>
+  <linearGradient id="btGal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E3A6E"/><stop offset=".6" stop-color="#5A3E9E"/><stop offset="1" stop-color="#9B6BE0"/></linearGradient>
+  <pattern id="btStars" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r="1.6" fill="#fff"/><circle cx="17" cy="14" r="1.2" fill="#FFF3B0"/><path d="M13 3 l1 2.4 l2.4 1 l-2.4 1 l-1 2.4 l-1 -2.4 l-2.4 -1 l2.4 -1 Z" fill="#fff"/><circle cx="6" cy="19" r="1" fill="#fff"/></pattern>
+  <pattern id="btCheck" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fff" opacity=".7"/><rect x="10" y="10" width="10" height="10" fill="#fff" opacity=".7"/></pattern>
+  <pattern id="btFlw" width="26" height="26" patternUnits="userSpaceOnUse">${[0,72,144,216,288].map(a=>`<circle cx="13" cy="9" r="3.4" fill="#fff" transform="rotate(${a} 13 13)"/>`).join('')}<circle cx="13" cy="13" r="2.6" fill="#FFD93D"/></pattern>
+  <pattern id="btLeo" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M4 6 q3 -4 6 0 q-1 4 -6 0 Z M15 15 q3 -4 6 0 q-1 4 -6 0 Z M16 3 q2 -2 4 0" fill="none" stroke="#5A3A1E" stroke-width="2.2" stroke-linecap="round"/><circle cx="7" cy="6" r="1.4" fill="#A8714A"/><circle cx="18" cy="15" r="1.4" fill="#A8714A"/></pattern>
+  <linearGradient id="btOmb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+  <linearGradient id="btFr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#fff"/><stop offset=".31" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
   <radialGradient id="btShine" cx=".35" cy=".25" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`}
-function btStk(k,x,y,s){s=s||1;const T=`transform="translate(${x} ${y}) scale(${s})"`;
+function btStk(k,x,y,s){s=s||1;const T=`transform="translate(${x} ${y}) scale(${s})"`;const st='stroke="#2B2D42" stroke-width="2.5" stroke-linejoin="round"';
+  if(k==='butterfly')return `<g ${T}><path d="M0 0 Q-16 -18 -14 -4 Q-16 10 0 2 Z M0 0 Q16 -18 14 -4 Q16 10 0 2 Z" fill="#B9A0FF" ${st}/><rect x="-1.6" y="-8" width="3.2" height="14" rx="1.6" fill="#2B2D42"/></g>`;
+  if(k==='moon')return `<g ${T}><path d="M4 -12 Q-14 -10 -12 4 Q-8 14 6 12 Q-6 4 4 -12 Z" fill="#FFE66D" ${st}/></g>`;
+  if(k==='crown')return `<g ${T}><path d="M-12 8 L-12 -6 L-6 0 L0 -10 L6 0 L12 -6 L12 8 Z" fill="#FFD93D" ${st}/><circle cx="0" cy="3" r="2.4" fill="#F2545B"/></g>`;
+  if(k==='cherry')return `<g ${T}><path d="M-5 2 Q-2 -12 6 -14 M5 3 Q4 -8 6 -14" stroke="#3A7D44" stroke-width="2.2" fill="none"/><circle cx="-6" cy="5" r="6" fill="#E0245E" ${st}/><circle cx="6" cy="6" r="6" fill="#E0245E" ${st}/></g>`;
+  if(k==='rainbow')return `<g ${T}>${['#F2545B','#FFD93D','#5BC27A','#6EC6F0'].map((c,i)=>`<path d="M${-13+i*3} 6 A${13-i*3} ${13-i*3} 0 0 1 ${13-i*3} 6" fill="none" stroke="${c}" stroke-width="3"/>`).join('')}</g>`;
   if(k==='gem')return `<g ${T}><path d="M-12 -6 L-6 -13 L6 -13 L12 -6 L0 12 Z" fill="#7FD4FF" stroke="#2B2D42" stroke-width="2.5" stroke-linejoin="round"/><path d="M-12 -6 L12 -6 M-6 -13 L0 -6 L6 -13 M0 -6 L0 12" stroke="#fff" stroke-width="1.6" fill="none"/></g>`;
   if(k==='star')return `<g ${T}><path d="${starD(0,0,13,6)}" fill="#FFD93D" stroke="#2B2D42" stroke-width="2.5" stroke-linejoin="round"/></g>`;
   if(k==='heart')return `<g ${T}><path d="${HEART_D(0,1,12)}" fill="#FF3D7F" stroke="#2B2D42" stroke-width="2.5" stroke-linejoin="round"/></g>`;
   if(k==='flower')return `<g ${T}>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-7" rx="5" ry="7" transform="rotate(${a})" fill="#FFB3D1" stroke="#2B2D42" stroke-width="2"/>`).join('')}<circle r="4.5" fill="#FFD93D" stroke="#2B2D42" stroke-width="2"/></g>`;
   return `<g ${T}><path d="M0 0 L-14 -8 L-14 8 Z M0 0 L14 -8 L14 8 Z" fill="#F2545B" stroke="#2B2D42" stroke-width="2.5" stroke-linejoin="round"/><circle r="4" fill="#F2545B" stroke="#2B2D42" stroke-width="2.5"/></g>`}
-function btFill(col,pat){if(pat==='rainbow')return 'url(#btRain)';return col}
-function btOver(pat){return {dots:'url(#btDots)',stripe:'url(#btStripe)',glitter:'url(#btGlit)',heart:'url(#btHeart)'}[pat]||''}
+function btFill(col,pat){if(pat==='rainbow')return 'url(#btRain)';if(pat==='galaxy')return 'url(#btGal)';return col}
+function btOver(pat){return {dots:'url(#btDots)',stripe:'url(#btStripe)',glitter:'url(#btGlit)',heart:'url(#btHeart)',galaxy:'url(#btStars)',check:'url(#btCheck)',flowers:'url(#btFlw)',leopard:'url(#btLeo)',ombre:'url(#btOmb)',french:'url(#btFr)'}[pat]||''}
 
 /* ---------- 네일 꾸미기: 매니큐어 색·무늬 고르고 손톱을 콕 → 보석 스티커 → 바람으로 말리기 ---------- */
 let nl=null;
 const NAILS=[[146,382,-56,118,56],[160,302,-9,150,50],[213,298,-2,172,52],[265,302,6,156,50],[313,316,15,118,44]];
 function startNails(){clearTimers();done.hidden=true;nl={col:BT_COLS[0],pat:'solid',tool:'paint',stk:'gem',nails:NAILS.map(()=>null),stks:NAILS.map(()=>[]),dry:false};
   const g=$('game');g.innerHTML=`<div class="bt"><div class="bt-view"></div><div class="bt-side"><div class="bt-tabs"></div><div class="bt-opts"></div><button type="button" class="mcb-go bt-go">💨 말리기</button></div></div>`;
-  const tabs=[['💅 매니큐어','paint'],['✨ 무늬','pat'],['💎 스티커','stk']];const tb=g.querySelector('.bt-tabs');
-  tabs.forEach(([n,k])=>{const b=document.createElement('button');b.type='button';b.className='mcb-tab';b.textContent=n;b.dataset.k=k;onTap(b,()=>{nl.tab=k;nl.tool=k==='stk'?'stk':'paint';tone(560,.06);nlBar()});tb.appendChild(b)});
+  const tabs=[['💅 매니큐어','paint'],['✨ 무늬','pat'],['💎 스티커','stk'],['💍 반지·팔찌','ring']];const tb=g.querySelector('.bt-tabs');nl.rings=NAILS.map(()=>null);nl.brace=null;nl.ring='gold';
+  tabs.forEach(([n,k])=>{const b=document.createElement('button');b.type='button';b.className='mcb-tab';b.textContent=n;b.dataset.k=k;onTap(b,()=>{nl.tab=k;nl.tool=k==='stk'?'stk':k==='ring'?'ring':'paint';tone(560,.06);nlBar();if(k==='ring')speak('반지를 고르고 손가락을 콕!')});tb.appendChild(b)});
   nl.tab='paint';onTap(g.querySelector('.bt-go'),nlDry);nlDrawHand();nlBar();setScore(S.btstars||0);
   speak('네일 꾸미기! 매니큐어 색을 고르고 손톱을 콕 눌러요!')}
 function nlBar(){const g=$('game'),box=g.querySelector('.bt-opts');g.querySelectorAll('.bt-tabs .mcb-tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===nl.tab)));box.innerHTML='';box.className='bt-opts';
@@ -3077,6 +3234,10 @@ function nlBar(){const g=$('game'),box=g.querySelector('.bt-opts');g.querySelect
   if(nl.tab==='pat')BT_PATS.forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.className='bt-pat';b.setAttribute('aria-pressed',String(nl.pat===k));
     b.innerHTML=`<svg viewBox="0 0 60 60">${btDefs()}<rect x="8" y="8" width="44" height="44" rx="14" fill="${btFill(nl.col,k)}" stroke="#2B2D42" stroke-width="3"/>${btOver(k)?`<rect x="8" y="8" width="44" height="44" rx="14" fill="${btOver(k)}"/>`:''}</svg><span>${n}</span>`;
     onTap(b,()=>{nl.pat=k;nl.tool='paint';tone(620,.08);speak(n);nlBar()});box.appendChild(b)});
+  if(nl.tab==='ring'){[['gold','금반지','#FFD93D','#FF6B9A'],['silver','은반지','#DDE3EA','#6EC6F0'],['heart','하트 반지','#FF8FC1','#F2545B']].forEach(([k,n,c,g2])=>{const b=document.createElement('button');b.type='button';b.className='bt-pat';b.setAttribute('aria-pressed',String(nl.ring===k));
+      b.innerHTML=`<svg viewBox="0 0 60 60"><circle cx="30" cy="36" r="15" fill="none" stroke="#2B2D42" stroke-width="9"/><circle cx="30" cy="36" r="15" fill="none" stroke="${c}" stroke-width="5"/>${k==='heart'?`<path d="${HEART_D(30,18,9)}" fill="${g2}" stroke="#2B2D42" stroke-width="2.5"/>`:`<circle cx="30" cy="19" r="8" fill="${g2}" stroke="#2B2D42" stroke-width="2.5"/>`}</svg><span>${n}</span>`;onTap(b,()=>{nl.ring=k;nl.tool='ring';tone(900,.06);speak(n+'! 손가락을 콕!');nlBar()});box.appendChild(b)});
+    [['beads','구슬 팔찌'],['pearl','진주 팔찌'],['chain','금 팔찌'],['none','팔찌 빼기']].forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.className='bt-pat';b.setAttribute('aria-pressed',String((nl.brace||'none')===k));
+      b.innerHTML=`<svg viewBox="0 0 60 60">${k==='none'?'<circle cx="30" cy="30" r="16" fill="none" stroke="#2B2D42" stroke-width="3"/><path d="M18 42 L42 18" stroke="#2B2D42" stroke-width="3"/>':nlBrace(k,6,30,.16)}</svg><span>${n}</span>`;onTap(b,()=>{nl.brace=k==='none'?null:k;[1046,1318].forEach((f,i)=>tone(f,.08,i*.07,.12));if(k!=='none')speak(n+'!');nlBar();nlPaintAll()});box.appendChild(b)})}
   if(nl.tab==='stk')BT_STK.forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.className='bt-pat';b.setAttribute('aria-pressed',String(nl.stk===k));
     b.innerHTML=`<svg viewBox="-20 -20 40 40">${btStk(k,0,0,1.1)}</svg><span>${n}</span>`;onTap(b,()=>{nl.stk=k;nl.tool='stk';tone(700,.08);speak(n+' 스티커! 손톱을 콕!');nlBar()});box.appendChild(b)});
 }
@@ -3090,7 +3251,7 @@ function nlDrawHand(){const v=$('game').querySelector('.bt-view');const ink='#2B
       <rect class="bt-nb" x="${nx}" y="${ny}" width="${nw}" height="${nh}" rx="${nw*.46}" fill="#FFF1EA" stroke="#D99C7E" stroke-width="3"/>
       <rect class="bt-no" x="${nx}" y="${ny}" width="${nw}" height="${nh}" rx="${nw*.46}" fill="none" pointer-events="none"/>
       <path d="M${nx+4} ${ny+nh-6} Q${bx} ${ny+nh-14} ${nx+nw-4} ${ny+nh-6}" fill="none" stroke="#fff" stroke-width="3" opacity=".55" pointer-events="none"/>
-      <ellipse class="bt-shine" cx="${nx+nw*.32}" cy="${ny+nh*.34}" rx="${nw*.12}" ry="${nh*.24}" fill="#fff" opacity="0" pointer-events="none"/><g class="bt-ns" pointer-events="none"></g></g>`}).join('');
+      <ellipse class="bt-shine" cx="${nx+nw*.32}" cy="${ny+nh*.34}" rx="${nw*.12}" ry="${nh*.24}" fill="#fff" opacity="0" pointer-events="none"/><g class="bt-ns" pointer-events="none"></g><g class="bt-ring" pointer-events="none"></g></g>`}).join('');
   v.innerHTML=`<svg viewBox="0 0 460 480" class="bt-svg">${btDefs()}<defs><linearGradient id="btSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9D6"/><stop offset="1" stop-color="#F7C9A6"/></linearGradient>
       <radialGradient id="btBg" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#FFF6FA"/><stop offset="1" stop-color="#F9D9E7"/></radialGradient></defs>
     <rect width="460" height="480" rx="28" fill="url(#btBg)"/><g opacity=".7">${[...Array(14)].map((_,i)=>`<path d="${starD((i*97)%440+10,(i*151)%300+20,6+i%3*3,3+i%3)}" fill="#fff"/>`).join('')}</g>
@@ -3098,13 +3259,21 @@ function nlDrawHand(){const v=$('game').querySelector('.bt-view');const ink='#2B
     <path d="M150 410 Q200 432 262 414" fill="none" stroke="#E5B08E" stroke-width="4" stroke-linecap="round"/><path d="M190 352 Q230 370 290 350" fill="none" stroke="#E5B08E" stroke-width="3" stroke-linecap="round" opacity=".7"/>
     ${NAILS.slice(1).map(crease).join('')}
     <path d="M140 452 L326 452 L330 480 L136 480 Z" fill="#FF8FC1" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/><path d="M140 462 L328 462" stroke="#fff" stroke-width="4" stroke-dasharray="4 10" stroke-linecap="round"/>
-    ${nails}</g><g class="bt-fan"></g></svg>`;
+    ${nails}<g class="bt-brace" pointer-events="none"></g></g><g class="bt-fan"></g></svg>`;
   v.querySelectorAll('.bt-nail').forEach(n=>onTap(n,()=>nlTap(+n.dataset.i)));nlPaintAll()}
 function nlPaintAll(){const v=$('game').querySelector('.bt-view');if(!v)return;v.querySelectorAll('.bt-nail').forEach(n=>{const i=+n.dataset.i,s=nl.nails[i];
   n.querySelector('.bt-nb').setAttribute('fill',s?btFill(s.col,s.pat):'#FFF5F0');n.querySelector('.bt-no').setAttribute('fill',s&&btOver(s.pat)||'none');
-  const [bx,by,a,L,W]=NAILS[i],y0=by-L+7;n.querySelector('.bt-ns').innerHTML=nl.stks[i].map((k,j)=>btStk(k,bx+(j%2?W*.12:-W*.1),y0+W*.2+j*W*.24,W/80)).join('');n.querySelector('.bt-shine').setAttribute('opacity',nl.dry&&s?'.8':'0')})}
+  const [bx,by,a,L,W]=NAILS[i],y0=by-L+7;n.querySelector('.bt-ns').innerHTML=nl.stks[i].map((k,j)=>btStk(k,bx+(j%2?W*.12:-W*.1),y0+W*.2+j*W*.24,W/80)).join('');n.querySelector('.bt-shine').setAttribute('opacity',nl.dry&&s?'.8':'0');
+  const r=(nl.rings||[])[i],rg=n.querySelector('.bt-ring');if(rg){const ry=by-L*.22,c={gold:'#FFD93D',silver:'#DDE3EA',heart:'#FF8FC1'}[r],g2={gold:'#FF6B9A',silver:'#6EC6F0',heart:'#F2545B'}[r];
+    rg.innerHTML=r?`<rect x="${bx-W/2-3}" y="${ry}" width="${W+6}" height="13" rx="6" fill="${c}" stroke="#2B2D42" stroke-width="3"/>${r==='heart'?`<path d="${HEART_D(bx,ry-2,10)}" fill="${g2}" stroke="#2B2D42" stroke-width="2.5"/>`:`<circle cx="${bx}" cy="${ry+1}" r="9" fill="${g2}" stroke="#2B2D42" stroke-width="2.5"/><circle cx="${bx-3}" cy="${ry-2}" r="2.5" fill="#fff"/>`}`:''}});
+  const br=v.querySelector('.bt-brace');if(br)br.innerHTML=nl.brace?nlBrace(nl.brace,150,444,1):''}
+function nlBrace(k,x0,y,s){const n=k==='chain'?14:10,w=180*s;return [...Array(n)].map((_,i)=>{const x=x0+w*(i+.5)/n;
+  if(k==='pearl')return `<circle cx="${x}" cy="${y}" r="${9*s+1}" fill="#FFF8EE" stroke="#2B2D42" stroke-width="${Math.max(1,2.5*s)}"/>`;
+  if(k==='chain')return `<ellipse cx="${x}" cy="${y}" rx="${7*s+1}" ry="${5*s+1}" fill="none" stroke="#E8B800" stroke-width="${Math.max(1.5,4*s)}"/>`;
+  return `<circle cx="${x}" cy="${y}" r="${9*s+1}" fill="${['#FF6B9A','#FFD93D','#6EC6F0','#5BC27A','#9B6BE0'][i%5]}" stroke="#2B2D42" stroke-width="${Math.max(1,2.5*s)}"/>`}).join('')}
 function nlTap(i){if(nl.dry){nl.dry=false}
   const n=$('game').querySelector(`.bt-nail[data-i="${i}"]`),r=n.getBoundingClientRect();
+  if(nl.tool==='ring'){nl.rings[i]=nl.rings[i]===nl.ring?null:nl.ring;[1318,1568].forEach((f,k)=>tone(f,.08,k*.07,.12));if(nl.rings[i])burst(r.left+r.width/2,r.top+r.height*.8,'#FFF3B0',10);nlPaintAll();return}
   if(nl.tool==='stk'){if(!nl.nails[i]){speak('먼저 매니큐어를 발라요!');tone(300,.08);return}if(nl.stks[i].length>=3){nl.stks[i].shift()}nl.stks[i].push(nl.stk);tone(880,.08);tone(1175,.08,.08);burst(r.left+r.width/2,r.top+r.height/2,'#FFF3B0',10);nlPaintAll();return}
   nl.nails[i]={col:nl.col,pat:nl.pat};[523,659].forEach((f,k)=>tone(f+i*30,.08,k*.06,.14));burst(r.left+r.width/2,r.top+r.height/2,nl.col==='#FFFFFF'?'#FFC6DC':nl.col,12);
   n.classList.remove('pop');void n.getBBox();n.classList.add('pop');nlPaintAll();
@@ -3413,7 +3582,7 @@ function buildTown(){
   const trees=[...Array(16)].map((_,i)=>{const x=40+i*250+((i*97)%80);return `<g transform="translate(${x} 470)"><rect x="-8" y="20" width="16" height="60" fill="#A8714A" stroke="#2B2D42" stroke-width="4"/><circle r="40" fill="${i%3?'#5BC27A':'#3FA35B'}" stroke="#2B2D42" stroke-width="5"/></g>`}).join('');
   const flowers=[...Array(40)].map((_,i)=>`<circle cx="${30+i*98}" cy="${TOWN_BASE+8+(i%2)*6}" r="7" fill="${['#FF8FC1','#FFD93D','#fff','#F2545B'][i%4]}" stroke="#2B2D42" stroke-width="2"/>`).join('');
   const cars=townCarImgs().concat(townCarImgs().slice(0,2)).map((u,i)=>`<g class="tcar c${i}${i%2?' rev':''}"><image href="${u}" x="-90" y="${i%2?686:758}" width="180" height="180" ${i%2?'transform="scale(-1 1)"':''}/></g>`).join('');
-  ov.innerHTML=`<div class="tw-top"><b class="tw-title">🏘️ 콕콕 마을</b><button class="tw-stk" type="button">⭐ <span id="twStk">0</span></button></div>
+  ov.innerHTML=`<div class="tw-top"><b class="tw-title">🏘️ 콕콕 마을</b><div class="tw-right"><button class="tw-stk tw-snd" id="twSnd" type="button"></button><button class="tw-stk" type="button">⭐ <span id="twStk">0</span></button></div></div>
   <div class="tw-scroll" id="twScroll"><svg class="tw-svg" viewBox="0 0 ${TOWN_W} ${TOWN_H}" preserveAspectRatio="xMinYMid meet">
     <defs><linearGradient id="twSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ED8F7"/><stop offset="1" stop-color="#E4F6FF"/></linearGradient></defs>
     <rect width="${TOWN_W}" height="${TOWN_H}" fill="url(#twSky)"/>
@@ -3435,13 +3604,14 @@ function buildTown(){
   document.body.appendChild(ov);townBuilt=true;
   const sc=ov.querySelector('#twScroll');
   ov.querySelectorAll('.tb').forEach(g=>onTap(g,e=>townTap(g.dataset.id,g)));
-  ov.querySelector('.tw-stk').addEventListener('click',()=>{tone(784);showStickers()});
+  ov.querySelector('.tw-stk:not(.tw-snd)').addEventListener('click',()=>{tone(784);showStickers()});ov.querySelector('#twSnd').addEventListener('click',()=>{$('tSound').click()});
   $('twX').addEventListener('click',()=>{$('twIn').hidden=true;tone(400)});
   sc.addEventListener('scroll',()=>{try{localStorage.setItem('town.x',String(Math.round(sc.scrollLeft)))}catch(e){}},{passive:true});
   /* 신호등 깜빡: 빨강→초록→노랑 */
   let tl=0;setInterval(()=>{if(ov.hidden)return;tl=(tl+1)%3;ov.querySelectorAll('.tl').forEach(c=>{const on=c.classList.contains(['r1','g1','y1'][tl]);c.setAttribute('fill',on?(tl===0?'#F2545B':tl===1?'#5BC27A':'#FFD93D'):'#555')})},1600);
 }
-function openTown(){
+function twSndSync(){const b=$('twSnd');if(b)b.textContent=['🔇 소리 끔','🔊 소리만','🎵 음악 켬'][S.audio]}
+function openTown(){setTimeout(twSndSync,0);
   if(!pickBuilt)buildPicker();if(!townBuilt)buildTown();const ov=$('town');picker.hidden=true;
   $('twStk').textContent=(S.stickers2||[]).length;ov.hidden=false;$('twIn').hidden=true;
   const sc=$('twScroll');let x=0;try{x=+localStorage.getItem('town.x')||0}catch(e){}requestAnimationFrame(()=>{sc.scrollLeft=x});
@@ -4284,9 +4454,9 @@ function render(){
   $('guideBtn').hidden=S.level!==2;
   drawGuide();
   const game=$('game');game.hidden=true;game.innerHTML='';clearTimers();videoPlaying=false;
-  const isGame=GAME_MODES.includes(S.mode);document.querySelector('.app').classList.toggle('game',isGame);{const l=$('tPickL');if(l)l.textContent=S.mode==='color'?'그림':'마을'}
+  const isGame=GAME_MODES.includes(S.mode);document.querySelector('.app').classList.toggle('game',isGame);{const l=$('tPickL');if(l)l.textContent=S.mode==='color'?'그림':'뒤로';$('tPickIco').innerHTML=S.mode==='color'?'<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>':'<path d="M15 5 8 12l7 7"/>'}
   if(isGame){done.hidden=true;$('picName').textContent=GAME_TITLE[S.mode];document.querySelector('.hint').textContent=GAME_HINT[S.mode];
-    game.hidden=false;({parking:startParking,firefight:startFire,english:startEnglish,cook:startCook,beauty:startBeauty,build:startBuild,rail:startRail,oldbook:startOld,count:startCount,hangul:startHangul,signal:startSignal,quiz:startQuiz,match:startMatch,book:showBooks,album:showAlbum,puzzle:startPuzzle,shadow:startShadow,spot:startSpot,wash:startWash,garage:startGarage,drive:startDrive,videos:showVideos})[S.mode]();syncTools();return}
+    game.hidden=false;({parking:startParking,firefight:startFire,english:startEnglish,cook:startCook,beauty:startBeauty,build:startBuild,rail:startRail,oldbook:startOld,count:startCount,hangul:startHangul,signal:startSignal,quiz:startQuiz,match:startMatch,book:showBooks,album:showAlbum,puzzle:startPuzzle,shadow:startShadow,spot:startSpot,wash:startWash,garage:startGarage,drive:startDrive,videos:showVideos})[S.mode]();firstScreen=game.firstElementChild;syncTools();return}
   if(draw){$('picName').textContent='자유 그리기';done.hidden=true;sizePaper();syncTools();return}
   const p=PICS[S.pic];
   board.insertAdjacentHTML('afterbegin',makeSvg(p));
@@ -4495,7 +4665,7 @@ $('tErase').addEventListener('click',()=>{S.eraser=!S.eraser;syncTools();if(S.er
 $('tSound').addEventListener('click',()=>{S.audio=(S.audio+2)%3;
   if(S.audio!==2)musicOff();if(S.audio===0)try{speechSynthesis.cancel()}catch(e){}
   syncTools();save();tone(600);
-  if(S.audio===2){musicOn();toast('음악 + 소리')}else if(S.audio===1){speak('소리만');toast('소리만 (음악 끔)')}else toast('조용히 (소리 끔)')});
+  twSndSync();if(S.audio===2){musicOn();toast('음악 + 소리')}else if(S.audio===1){speak('소리만');toast('소리만 (음악 끔)')}else toast('조용히 (소리 끔)')});
 const redoS={},redoDraw=[];
 const snapPic=id=>JSON.parse(JSON.stringify({f:S.fills[id]||{},p:S.paints[id]||{},d:S.pdone[id]||[],s:S.stickers[id]||[]}));
 function doRedo(){
@@ -4614,11 +4784,22 @@ function imgOf(sv){const im=new Image();im.decoding='async';im.alt='';im.classNa
 /* 앱이 쉬는 틈에 미리 만들어 두기 → 처음 열 때도 빨라요 */
 setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>{try{if(!pickBuilt)buildPicker();refreshPickThumbs()}catch(e){}}),2500);
 /* v27: 어느 놀이에서든 마을(메인)로 나가기 — 진행 중인 소리·영상·움직임을 멈추고 마을로 */
-function goHome(){tone(480);clearTimers();bookTok++;if(typeof book!=='undefined')book.b=-1;try{speechSynthesis.cancel()}catch(e){}
-  document.querySelectorAll('#game video').forEach(v=>{try{v.pause()}catch(e){}});if(videoPlaying){videoPlaying=false}ck=null;done.hidden=true;
+function stopPlay(){clearTimers();bookTok++;if(typeof book!=='undefined')book.b=-1;try{speechSynthesis.cancel()}catch(e){}
+  document.querySelectorAll('#game video').forEach(v=>{try{v.pause()}catch(e){}});if(videoPlaying){videoPlaying=false}ck=null;done.hidden=true}
+/* v31 뒤로가기: 놀이 안쪽 화면 → 그 놀이 첫 화면 → 건물 안 고르기 창 → 메인화면 */
+let firstScreen=null;
+const BACK_INNER=['cook','beauty','book','videos','puzzle','garage','wash','drive','build','oldbook','spot','shadow','match'];
+function goBack(){
+  if(S.mode==='color'){tone(480);openPicker('color');return}
+  const g=$('game');
+  if(GAME_MODES.includes(S.mode)&&BACK_INNER.includes(S.mode)&&g.firstElementChild&&g.firstElementChild!==firstScreen){tone(480);stopPlay();render();return}
+  const m=S.mode==='draw'?'draw':S.mode,bld=[...TOWN,...TOWN2].find(b=>b.sub&&b.sub.includes(m));
+  if(bld){tone(480);stopPlay();const r=$('tPick').getBoundingClientRect();irisGo(r.left+r.width/2,r.top+r.height/2,()=>{openTown();townInside(bld);musicOn()});return}
+  goHome()}
+function goHome(){tone(480);stopPlay();
   const b=$('homeBtn').getBoundingClientRect();irisGo(b.left+b.width/2,b.top+b.height/2,()=>{openTown();musicOn()})}
 onTap($('homeBtn'),goHome);
-$('tPick').addEventListener('click',()=>{if(S.mode==='color'){tone(480);openPicker('color')}else goHome()});
+$('tPick').addEventListener('click',goBack);
 $('pClose').addEventListener('click',()=>{picker.hidden=true});
 picker.addEventListener('click',e=>{if(e.target===picker)picker.hidden=true});
 onTap($('again'),()=>{const p=PICS[S.pic];S.fills[p.id]={};S.paints[p.id]={};S.pdone[p.id]=[];S.stickers[p.id]=[];stacks[p.id]=[];save();render();speak('새로 칠해요! 그림첩에 그대로 있어요.');tone(600)});
@@ -4668,7 +4849,7 @@ setTimeout(()=>{try{showIntro()}catch(e){openPicker('modes')}},30);
   addEventListener('appinstalled',()=>{btn.hidden=true});
   if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   /* 새 버전 확인: 앱이 열리거나 다시 화면에 나올 때 */
-  const APP_V="30";
+  const APP_V="31";
   function checkUpdate(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
       if(!j||j.v===APP_V)return;
