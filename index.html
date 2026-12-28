@@ -821,6 +821,21 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 .kc-shred{animation:kcShred .35s ease-in both}@keyframes kcShred{from{transform:translateY(-40px);opacity:0}}
 .kc-lift{animation:kcLift .9s ease-out forwards}@keyframes kcLift{40%{transform:translate(var(--dx),var(--dy)) scale(1.08)}100%{transform:translate(calc(var(--dx) * 1.6),calc(var(--dy) * 1.6 - 60px)) scale(.6);opacity:0}}
 .kc-string{stroke-dasharray:200;animation:kcStr .9s ease-out forwards}@keyframes kcStr{0%{stroke-dashoffset:200}40%{stroke-dashoffset:0}100%{opacity:0}}
+/* v35 장난감 광택 */
+.gcarw > svg{filter:url(#toyGloss)}
+.tbg{}
+
+.tstage .actor .fl{filter:url(#toyGlossSm)}
+.qcard svg,.cnt-it svg,.front svg{filter:url(#toyGlossSm)}
+.pk-car .pk-body{filter:url(#toyGlossSm)}
+.bt-view .bt-svg > g,.bt-view .dr-svg > g{filter:url(#toyGlossSm)}
+.qcard,.cnt-it,.mcard .front,.pick{background-image:linear-gradient(180deg,#fff 0%,#fff 60%,#F2F4F8 100%)}
+.qcard,.cnt-it{border-radius:28px;box-shadow:0 6px 0 var(--tool-shadow),inset 0 -6px 0 rgba(43,45,66,.05)}
+.qcard:active,.cnt-it:active,.pick:active{transform:translateY(3px) scale(.97)}
+.back{background:linear-gradient(160deg,#FF9F6B,#F26B3D) ,radial-gradient(rgba(255,255,255,.35) 3px,transparent 3.5px) 0 0/22px 22px;background-blend-mode:overlay;box-shadow:0 6px 0 #C9502C,inset 0 6px 0 rgba(255,255,255,.25)}
+.back i{text-shadow:0 3px 0 rgba(0,0,0,.15)}
+.cnt-num{background:linear-gradient(#fff,#EEF1F6);box-shadow:0 6px 0 var(--tool-shadow),inset 0 0 0 3px #fff;font-weight:900;color:var(--ink)}
+.cnt-num:nth-child(5n+1){color:#F2545B}.cnt-num:nth-child(5n+2){color:#3D7BE0}.cnt-num:nth-child(5n+3){color:#2E8B57}.cnt-num:nth-child(5n+4){color:#9B6BE0}.cnt-num:nth-child(5n){color:#E0852F}
 .tb-left{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
 .home-btn{flex:none;display:flex;align-items:center;gap:4px;border:0;border-radius:999px;padding:6px 14px 6px 8px;background:#5BC27A;color:#fff;font:inherit;font-weight:900;font-size:17px;box-shadow:0 4px 0 #3E9A5B;touch-action:manipulation;cursor:pointer}
 .home-btn svg{width:34px;height:34px}.home-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3E9A5B}
@@ -1024,6 +1039,23 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
   </nav>
 </div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="toyGloss" x="-6%" y="-6%" width="112%" height="120%" color-interpolation-filters="sRGB">
+ <feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="lum"/><feGaussianBlur in="lum" stdDeviation="3.2" result="bump"/>
+ <feSpecularLighting in="bump" surfaceScale="6" specularConstant="1.1" specularExponent="20" lighting-color="#ffffff" result="spec"><feDistantLight azimuth="235" elevation="48"/></feSpecularLighting>
+ <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+ <feDiffuseLighting in="bump" surfaceScale="5" diffuseConstant="1" lighting-color="#ffffff" result="dif"><feDistantLight azimuth="235" elevation="60"/></feDiffuseLighting>
+ <feComposite in="SourceGraphic" in2="dif" operator="arithmetic" k1=".55" k2=".5" k3="0" k4="0" result="shade"/>
+ <feComposite in="shade" in2="specIn" operator="arithmetic" k1="0" k2="1" k3=".7" k4="-.16" result="lit"/>
+ <feComposite in="lit" in2="SourceAlpha" operator="in" result="litIn"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="sh"/><feOffset in="sh" dy="9" result="sho"/><feComponentTransfer in="sho" result="sha"><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+ <feMerge><feMergeNode in="sha"/><feMergeNode in="litIn"/></feMerge></filter>
+<filter id="toyGlossSm" x="-4%" y="-4%" width="108%" height="112%" color-interpolation-filters="sRGB">
+ <feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="lum"/><feGaussianBlur in="lum" stdDeviation="2" result="bump"/>
+ <feSpecularLighting in="bump" surfaceScale="4" specularConstant="1" specularExponent="20" lighting-color="#ffffff" result="spec"><feDistantLight azimuth="235" elevation="48"/></feSpecularLighting>
+ <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+ <feComposite in="SourceGraphic" in2="specIn" operator="arithmetic" k1="0" k2="1" k3=".7" k4="-.17"/></filter>
+</defs></svg>
 <div class="picker" id="picker" hidden>
   <div class="picker-card" role="dialog" aria-label="그림 고르기">
     <div class="picker-head"><h2>무엇을 하고 놀까?</h2><button class="close" id="pClose" type="button" aria-label="닫기">✕</button></div>
@@ -3808,15 +3840,24 @@ function cdBlow(){if(!cd.candles||!cd.lit){speak('예쁜 케이크 완성!');btD
 let pk=null;
 const PK_COLS=[['#F2545B','빨간'],['#FFD93D','노란'],['#3D7BE0','파란'],['#5BC27A','초록'],['#FF9F43','주황'],['#9B6BE0','보라'],['#FF8FC1','분홍']];
 function startParking(){clearTimers();done.hidden=true;pk={round:0,stars:S.pkstars||0};pkRound()}
-function pkCar(c,num){return `<g class="pk-body"><rect x="-32" y="-52" width="64" height="104" rx="18" fill="${c}" stroke="#2B2D42" stroke-width="6"/><rect x="-24" y="-34" width="48" height="24" rx="7" fill="#BFE6FA" stroke="#2B2D42" stroke-width="4"/><rect x="-24" y="18" width="48" height="18" rx="6" fill="#BFE6FA" stroke="#2B2D42" stroke-width="4"/><rect x="-40" y="-40" width="10" height="22" rx="4" fill="#3A3A48"/><rect x="30" y="-40" width="10" height="22" rx="4" fill="#3A3A48"/><rect x="-40" y="20" width="10" height="22" rx="4" fill="#3A3A48"/><rect x="30" y="20" width="10" height="22" rx="4" fill="#3A3A48"/><circle cx="-18" cy="-48" r="5" fill="#FFF3B0"/><circle cx="18" cy="-48" r="5" fill="#FFF3B0"/>${num?`<circle cx="0" cy="4" r="15" fill="#fff" stroke="#2B2D42" stroke-width="3"/><text x="0" y="11" text-anchor="middle" font-size="20" font-weight="900" fill="#2B2D42">${num}</text>`:''}</g>`}
+function pkCar(c,num){const id='pk'+c.slice(1);return `<g class="pk-body"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${mixHex(c,'#000000',.18)}"/><stop offset=".35" stop-color="${mixHex(c,'#ffffff',.25)}"/><stop offset=".65" stop-color="${c}"/><stop offset="1" stop-color="${mixHex(c,'#000000',.25)}"/></linearGradient></defs>
+  <ellipse cx="4" cy="8" rx="40" ry="58" fill="#000" opacity=".22"/><rect x="-44" y="-40" width="12" height="24" rx="5" fill="#2B2D42"/><rect x="32" y="-40" width="12" height="24" rx="5" fill="#2B2D42"/><rect x="-44" y="20" width="12" height="24" rx="5" fill="#2B2D42"/><rect x="32" y="20" width="12" height="24" rx="5" fill="#2B2D42"/>
+  <rect x="-34" y="-56" width="68" height="112" rx="22" fill="url(#${id})" stroke="#2B2D42" stroke-width="6"/><rect x="-24" y="-24" width="48" height="50" rx="12" fill="${mixHex(c,'#ffffff',.15)}" stroke="#2B2D42" stroke-width="4"/>
+  <path d="M-26 -36 Q0 -46 26 -36 L22 -22 Q0 -28 -22 -22 Z" fill="#BFE6FA" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round"/><path d="M-22 30 Q0 36 22 30 L24 42 Q0 48 -24 42 Z" fill="#9ED3EE" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M-18 -34 L-8 -40" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="-20" y="-20" width="12" height="40" rx="6" fill="#fff" opacity=".35"/>
+  <circle cx="-20" cy="-52" r="6" fill="#FFF3B0" stroke="#2B2D42" stroke-width="3"/><circle cx="20" cy="-52" r="6" fill="#FFF3B0" stroke="#2B2D42" stroke-width="3"/><rect x="-26" y="50" width="12" height="6" rx="3" fill="#F2545B"/><rect x="14" y="50" width="12" height="6" rx="3" fill="#F2545B"/>
+  ${num?`<circle cx="0" cy="2" r="16" fill="#fff" stroke="#2B2D42" stroke-width="3"/><text x="0" y="10" text-anchor="middle" font-size="21" font-weight="900" fill="#2B2D42">${num}</text>`:''}</g>`}
 function pkRound(){const n=[3,4,6][S.level]||4,num=S.level===2,cols=shuffle(PK_COLS.slice()).slice(0,n);
   const W=800,H=560,sw=Math.min(118,(W-60)/n),sx=(W-sw*n)/2;
   const spots=cols.map((c,i)=>({c:c[0],name:c[1],num:i+1,x:sx+sw*i+sw/2,y:130}));
   const order=shuffle(spots.map((s,i)=>i));const cars=order.map((si,k)=>({si,x:sx+sw*k+sw/2,y:440,parked:false}));
   pk.spots=spots;pk.cars=cars;pk.sel=-1;pk.num=num;pk.left=n;
-  const g=$('game');g.innerHTML=`<svg class="pk-svg" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" rx="28" fill="#8E96A8"/><rect x="0" y="0" width="${W}" height="250" rx="28" fill="#7C8496"/>
-    <path d="M30 262 L${W-30} 262" stroke="#FFD93D" stroke-width="8" stroke-dasharray="40 26"/><rect x="${W-120}" y="${H-90}" width="100" height="60" rx="10" fill="#5BC27A" stroke="#2B2D42" stroke-width="5"/><text x="${W-70}" y="${H-52}" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">입구</text>
-    ${spots.map((s,i)=>`<g class="pk-spot" data-i="${i}"><rect x="${s.x-sw/2+6}" y="24" width="${sw-12}" height="200" rx="10" fill="${num?'#9AA3B5':mixHex(s.c,'#7C8496',.55)}" stroke="${num?'#fff':s.c}" stroke-width="8"/>${num?`<text x="${s.x}" y="210" text-anchor="middle" font-size="40" font-weight="900" fill="#fff">${s.num}</text>`:`<path d="M${s.x-16} 200 L${s.x} 184 L${s.x+16} 200" stroke="${s.c}" stroke-width="7" fill="none" stroke-linecap="round"/>`}</g>`).join('')}
+  const g=$('game');g.innerHTML=`<svg class="pk-svg" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="pkAs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A8296"/><stop offset="1" stop-color="#5E6578"/></linearGradient><pattern id="pkDots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.4" fill="#fff" opacity=".12"/><circle cx="13" cy="12" r="1" fill="#000" opacity=".15"/></pattern></defs>
+    <rect width="${W}" height="${H}" rx="28" fill="#8FD98A"/>${[[30,40],[770,60],[40,520],[760,500]].map(([x,y])=>`<g><circle cx="${x}" cy="${y}" r="34" fill="#4CAF6A" stroke="#2B2D42" stroke-width="5"/><circle cx="${x-10}" cy="${y-10}" r="12" fill="#7BD389"/></g>`).join('')}
+    <rect x="50" y="10" width="${W-100}" height="${H-20}" rx="24" fill="url(#pkAs)" stroke="#2B2D42" stroke-width="6"/><rect x="50" y="10" width="${W-100}" height="${H-20}" rx="24" fill="url(#pkDots)"/>
+    <g transform="translate(${W-40} 120)"><rect x="-4" y="0" width="8" height="120" fill="#9AA3B5" stroke="#2B2D42" stroke-width="3"/><rect x="-26" y="-48" width="52" height="52" rx="10" fill="#3D7BE0" stroke="#2B2D42" stroke-width="5"/><text x="0" y="-8" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">P</text></g>
+    <path d="M70 262 L${W-70} 262" stroke="#FFD93D" stroke-width="8" stroke-dasharray="40 26"/><rect x="${W-120}" y="${H-90}" width="100" height="60" rx="10" fill="#5BC27A" stroke="#2B2D42" stroke-width="5"/><text x="${W-70}" y="${H-52}" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">입구</text>
+    ${spots.map((s,i)=>`<g class="pk-spot" data-i="${i}"><rect x="${s.x-sw/2+6}" y="24" width="${sw-12}" height="200" rx="10" fill="${num?'#8A93A8':mixHex(s.c,'#6E768A',.6)}" stroke="#fff" stroke-width="6"/><rect x="${s.x-sw/2+14}" y="32" width="${sw-28}" height="184" rx="8" fill="none" stroke="${num?'#fff':s.c}" stroke-width="7" stroke-dasharray="${num?'0':'18 10'}"/><rect x="${s.x-22}" y="40" width="44" height="12" rx="6" fill="#FFD93D" stroke="#2B2D42" stroke-width="3"/>${num?`<text x="${s.x}" y="210" text-anchor="middle" font-size="40" font-weight="900" fill="#fff">${s.num}</text>`:`<path d="M${s.x-16} 200 L${s.x} 184 L${s.x+16} 200" stroke="${s.c}" stroke-width="7" fill="none" stroke-linecap="round"/>`}</g>`).join('')}
     <g class="pk-cars">${cars.map((c,k)=>`<g class="pk-car" data-k="${k}" style="transform:translate(${c.x}px,${c.y}px)">${pkCar(spots[c.si].c,num?spots[c.si].num:0)}</g>`).join('')}</g>
     <g class="pk-gate"><rect x="20" y="${H-60}" width="16" height="40" fill="#3A3A48"/><rect class="pk-bar" x="28" y="${H-66}" width="160" height="14" rx="7" fill="#F2545B" stroke="#2B2D42" stroke-width="4"/></g></svg>`;
   const sv=g.querySelector('svg');
@@ -4180,7 +4221,7 @@ function startWash(){
 }
 function washGo(p){
   const g=$('game'),L=S.level;
-  g.innerHTML=`<div class="garage"><div class="stagebox"><svg class="gstage wstage" viewBox="0 0 800 450">${WASH_BG}<g class="gcarw"></g></svg></div><div class="tray"><div class="gtools"></div></div></div>`;
+  g.innerHTML=`<div class="garage"><div class="stagebox"><svg class="gstage wstage" viewBox="0 0 800 450">${toyBake("wash",WASH_BG)}<g class="tlight" pointer-events="none"><defs><radialGradient id="tlL" cx=".3" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="tlV" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#2B2D42" stop-opacity="0"/><stop offset="1" stop-color="#2B2D42" stop-opacity=".18"/></radialGradient></defs><rect width="800" height="450" fill="url(#tlL)"/><rect width="800" height="450" fill="url(#tlV)"/></g><g class="gcarw"></g></svg></div><div class="tray"><div class="gtools"></div></div></div>`;
   const st=g.querySelector('.wstage'),sv=thumb(p);sv.querySelector('.scene')?.remove();sv.classList.add('noscene');
   const W=360,gy=(SCENE_OF[p.id]&&SCENE_OF[p.id][1])||330;
   sv.setAttribute('x',400-W/2);sv.setAttribute('y',382-gy/400*W);sv.setAttribute('width',W);sv.setAttribute('height',W);Object.assign(sv.style,{width:W+'px',height:W+'px',overflow:'visible'});
@@ -4280,13 +4321,19 @@ const GARAGE_BG=`<rect width="800" height="450" fill="#FFF1D6"/><rect y="0" widt
  <rect x="640" y="150" width="130" height="80" rx="8" fill="#BFE6FA" stroke="#2B2D42" stroke-width="5"/><path d="M705 150 L705 230 M640 190 L770 190" stroke="#2B2D42" stroke-width="4"/>
  <rect x="0" y="380" width="800" height="70" fill="#C9C9D6"/><path d="M0 380 L800 380" stroke="#2B2D42" stroke-width="5"/>${[...Array(20)].map((_,i)=>`<path d="M${i*40} 446 L${i*40+20} 426 L${i*40+40} 426 L${i*40+20} 446 Z" fill="#FFD93D"/>`).join('')}<rect y="426" width="800" height="4" fill="#2B2D42"/>
  <rect x="168" y="150" width="26" height="232" fill="#F2545B" stroke="#2B2D42" stroke-width="5"/><rect x="606" y="150" width="26" height="232" fill="#F2545B" stroke="#2B2D42" stroke-width="5"/>`;
+/* v35 정적인 배경은 광택 필터를 입힌 그림 한 장으로 구워 둠(움직이는 부분만 따로) → 움직여도 느려지지 않게 */
+const TOY_BAKE={};
+function toyBake(key,src){if(TOY_BAKE[key])return TOY_BAKE[key];
+  const anim=[];const stat=src.replace(/<g class="(gclock|wlamps|wsprays|wcol[^"]*)"[^>]*>[\s\S]*?<\/g>/g,m=>{anim.push(m);return ''});
+  const f=document.getElementById('toyGlossSm');const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="1600" height="900"><style>.o{stroke:#3A3A48;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}text{font-family:sans-serif;font-weight:700}</style><defs>${f?f.outerHTML:''}</defs><g filter="url(#toyGlossSm)">${stat}</g></svg>`;
+  return TOY_BAKE[key]=`<image href="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}" width="800" height="450"/>${anim.join('')}`}
 function startGarage(){
   done.hidden=true;clearTimers();gar=null;const g=$('game');
   selTool=null;carChooser('어떤 차를 고칠까?',WHEELED().filter(x=>(x.svg.match(/class="wheel"/g)||[]).length<=3),garageGo,'gstars2');
 }
 function garageGo(p){
   const g=$('game');
-  g.innerHTML=`<div class="garage"><div class="stagebox"><svg class="gstage" viewBox="0 0 800 450">${GARAGE_BG}<g class="glift"><rect class="gplat" x="186" y="352" width="428" height="18" rx="5" fill="#9AA3B5" stroke="#2B2D42" stroke-width="5"/><g class="gcarw"></g></g><g class="gfx"></g></svg></div><div class="tray"></div></div>`;
+  g.innerHTML=`<div class="garage"><div class="stagebox"><svg class="gstage" viewBox="0 0 800 450">${toyBake("garage",GARAGE_BG)}<g class="tlight" pointer-events="none"><defs><radialGradient id="tlL" cx=".3" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="tlV" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#2B2D42" stop-opacity="0"/><stop offset="1" stop-color="#2B2D42" stop-opacity=".18"/></radialGradient></defs><rect width="800" height="450" fill="url(#tlL)"/><rect width="800" height="450" fill="url(#tlV)"/></g><g class="glift"><rect class="gplat" x="186" y="352" width="428" height="18" rx="5" fill="#9AA3B5" stroke="#2B2D42" stroke-width="5"/><g class="gcarw"></g></g><g class="gfx"></g></svg></div><div class="tray"></div></div>`;
   const st=g.querySelector('.gstage'),sv=thumb(p);sv.querySelector('.scene')?.remove();sv.classList.add('noscene');
   const W=340,gy=(SCENE_OF[p.id]&&SCENE_OF[p.id][1])||330;
   sv.setAttribute('x',400-W/2);sv.setAttribute('y',352-gy/400*W);sv.setAttribute('width',W);sv.setAttribute('height',W);Object.assign(sv.style,{width:W+'px',height:W+'px',overflow:'visible'});
@@ -4408,7 +4455,7 @@ const SIG_BG=(()=>{const ink='#2B2D42',W=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" w
   <rect x="620" y="398" width="16" height="30" rx="5" fill="#F2545B" stroke="${ink}" stroke-width="3"/><rect x="615" y="406" width="26" height="6" rx="3" fill="#F2545B" stroke="${ink}" stroke-width="2"/></g>`})();
 function startSignal(){
   done.hidden=true;clearTimers();if(sig&&sig.raf)cancelAnimationFrame(sig.raf);const g=$('game'),L=S.level;
-  g.innerHTML=`<div class="stagebox"><svg class="gstage sgstage" viewBox="0 0 800 450">${SIG_BG}<g class="sgcars"></g><g class="sgpeds"></g>
+  g.innerHTML=`<div class="stagebox"><svg class="gstage sgstage" viewBox="0 0 800 450">${toyBake("sig",SIG_BG)}<g class="tlight" pointer-events="none"><defs><radialGradient id="tlL" cx=".3" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="tlV" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#2B2D42" stop-opacity="0"/><stop offset="1" stop-color="#2B2D42" stop-opacity=".18"/></radialGradient></defs><rect width="800" height="450" fill="url(#tlL)"/><rect width="800" height="450" fill="url(#tlV)"/></g><g class="sgcars"></g><g class="sgpeds"></g>
     <g class="sglight"><rect x="485" y="210" width="14" height="52" fill="#4A4A5C" stroke="#2B2D42" stroke-width="3"/><rect x="474" y="256" width="36" height="8" rx="3" fill="#4A4A5C"/>
       <rect x="456" y="18" width="72" height="200" rx="20" fill="#3A3A48" stroke="#2B2D42" stroke-width="5"/><rect x="462" y="24" width="12" height="188" rx="6" fill="#55566A"/>
       <circle class="sg-glow r" cx="492" cy="58" r="34" fill="url(#sgGlowR)"/><circle class="sg-glow y" cx="492" cy="118" r="34" fill="url(#sgGlowY)"/><circle class="sg-glow g" cx="492" cy="178" r="34" fill="url(#sgGlowG)"/>
@@ -5172,7 +5219,7 @@ setTimeout(()=>{try{showIntro()}catch(e){openPicker('modes')}},30);
   addEventListener('appinstalled',()=>{btn.hidden=true});
   if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   /* 새 버전 확인: 앱이 열리거나 다시 화면에 나올 때 */
-  const APP_V="34";
+  const APP_V="35";
   function checkUpdate(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
       if(!j||j.v===APP_V)return;
