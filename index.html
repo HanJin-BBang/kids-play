@@ -793,6 +793,13 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 .kc-door{animation:kcDoor 2s ease-in-out both}@keyframes kcDoor{0%{transform:none}15%,62%{transform:translateY(160px) scaleY(.08)}80%,100%{transform:none}}
 .kc-dooropen{animation:kcDoorO .6s ease-out forwards}@keyframes kcDoorO{to{transform:translateY(160px) scaleY(.08)}}
 .kc-cooked{transition:opacity 3.4s linear}.kc-cooked.kc-bake{opacity:1}
+.kc-view,.kc-svg{touch-action:none;-webkit-user-select:none;user-select:none}
+.kc-splash{animation:kcSplash .6s ease-out forwards}@keyframes kcSplash{0%{transform:none;opacity:1}50%{transform:translate(var(--dx),-36px)}100%{transform:translate(calc(var(--dx) * 1.4),10px);opacity:0}}
+.kc-track{animation:kcTrack .7s ease-out forwards}@keyframes kcTrack{from{opacity:.75}to{opacity:0}}
+.kc-wob{transform-box:fill-box;transform-origin:center;animation:kcWob .35s ease-out}@keyframes kcWob{40%{transform:scale(1.03,.97)}}
+.kc-hand-circle{animation:kcHandC 1.6s linear infinite}@keyframes kcHandC{0%{transform:translate(70px,40px)}25%{transform:translate(0,58px)}50%{transform:translate(-70px,40px)}75%{transform:translate(0,22px)}100%{transform:translate(70px,40px)}}
+.kc-hand-swipe{animation:kcHandS 1.4s ease-in-out infinite}@keyframes kcHandS{0%,100%{transform:translateX(-90px)}50%{transform:translateX(90px)}}
+#kcPin,#kcWhisk{transition:none}
 .tb-left{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
 .home-btn{flex:none;display:flex;align-items:center;gap:4px;border:0;border-radius:999px;padding:6px 14px 6px 8px;background:#5BC27A;color:#fff;font:inherit;font-weight:900;font-size:17px;box-shadow:0 4px 0 #3E9A5B;touch-action:manipulation;cursor:pointer}
 .home-btn svg{width:34px;height:34px}.home-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3E9A5B}
@@ -2979,27 +2986,31 @@ function kcBowlSvg(content){return `<g filter="url(#kcSh)"><ellipse cx="200" cy=
   <clipPath id="kcIn"><ellipse cx="200" cy="224" rx="114" ry="24"/></clipPath><g clip-path="url(#kcIn)">${content}</g>
   <path d="M78 222 Q82 330 200 334 Q318 330 322 222 Q318 252 200 254 Q82 252 78 222 Z" fill="url(#kcBowl)" stroke="${KI}" stroke-width="6" stroke-linejoin="round"/><path d="M100 250 Q120 300 170 312" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".55"/></g>`}
 function kcDraw(){const v=$('game').querySelector('.kc-view'),k=kc.k,key=kcKey();let body='',over='';const fresh=kc.fresh;kc.fresh=null;
-  if(key==='ing'||key==='mix'){const p=Math.min(1,kc.mixA/(Math.PI*6));
+  if(key==='ing'||key==='mix'){const p=Math.min(1,kc.mixA/KC_MIXN);
     const ings=kc.ing.map((n,i)=>{const c=KC_ING[n][1],x=150+i*26,cls=fresh==='ing'&&i===kc.ing.length-1?'kc-land':'';
       if(n==='egg')return `<g class="${cls}"><ellipse cx="${x}" cy="222" rx="22" ry="12" fill="#fff"/><circle cx="${x}" cy="220" r="9" fill="#FFB627"/></g>`;
       if(n==='butter')return `<rect class="${cls}" x="${x-14}" y="208" width="28" height="18" rx="4" fill="#FFE066" stroke="${KI}" stroke-width="3"/>`;
       if(n==='milk')return `<ellipse class="${cls}" cx="200" cy="230" rx="100" ry="16" fill="#F4FBFF"/>`;
       if(n==='choco')return `<g class="${cls}">${[0,1,2,3].map(j=>`<rect x="${x-18+j*10}" y="${212+(j%2)*6}" width="9" height="9" rx="2" fill="#6B3E26"/>`).join('')}</g>`;
       return `<path class="${cls}" d="M${x-30} 232 Q${x} 196 ${x+30} 232 Z" fill="${c}" stroke="#E9E0CC" stroke-width="2"/>`}).join('');
-    const bat=`<g id="kcBat" opacity="${p}"><ellipse cx="200" cy="224" rx="114" ry="26" fill="${k==='cupcake'?'#E9B26A':'url(#kcBatter)'}"/><g id="kcSwirl" style="transform:rotate(${kc.mixA*57}deg);transform-origin:200px 224px"><path d="M120 224 Q160 206 200 222 Q240 238 280 224 M150 234 Q190 214 230 230" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/></g></g>`;
-    body=kcBowlSvg(`<g id="kcIng" opacity="${1-p}">${ings}</g>${bat}`);
-    if(key==='mix'){const a=kc.mixA,sx=200+Math.cos(a)*70,sy=222+Math.sin(a)*16;
-      over=`<g id="kcSpoon" style="transform:translate(${sx-200}px,${sy-222}px)"><path d="M200 220 L236 96" stroke="${KI}" stroke-width="16" stroke-linecap="round"/><path d="M200 220 L236 96" stroke="#E8A766" stroke-width="9" stroke-linecap="round"/><ellipse cx="198" cy="222" rx="16" ry="9" fill="#E8A766" stroke="${KI}" stroke-width="4"/></g>
-        <circle cx="200" cy="140" r="26" fill="#fff" stroke="#E9E0CC" stroke-width="6"/><circle id="kcRing" cx="200" cy="140" r="26" fill="none" stroke="#5BC27A" stroke-width="6" stroke-dasharray="163" stroke-dashoffset="${163*(1-p)}" transform="rotate(-90 200 140)" stroke-linecap="round"/><text x="200" y="149" text-anchor="middle" font-size="24">🥄</text>
-        ${kc.mixDone?`<g class="kc-pop">${k==='cookie'?`<ellipse cx="200" cy="200" rx="70" ry="46" fill="url(#kcDough)" stroke="${KI}" stroke-width="6"/><ellipse cx="176" cy="186" rx="20" ry="10" fill="#fff" opacity=".6"/>`:''}</g>`:''}`}
+    const batC=kc.k==='cupcake'?'#E9B26A':'#EBC98A';
+    const swirl=`<g id="kcSwirl" style="transform:rotate(${kc.mixA*40}deg) scaleY(.22);transform-origin:200px 224px">${[0,1,2].map(j=>`<path d="M200 224 m${-90+j*18} 0 a${90-j*18} ${90-j*18} 0 1 1 ${(90-j*18)*1.6} ${20}" stroke="#fff" stroke-width="${16-j*4}" fill="none" stroke-linecap="round" opacity="${.5-j*.1}"/>`).join('')}</g>`;
+    const bat=`<g id="kcBat" opacity="${Math.min(1,p*1.4)}"><ellipse cx="200" cy="224" rx="116" ry="28" fill="${batC}"/><ellipse cx="170" cy="216" rx="50" ry="8" fill="#fff" opacity=".35"/></g>`;
+    body=`<g id="kcBowlG" style="transform-origin:200px 300px">`+kcBowlSvg(`<g id="kcIngR" style="transform:rotate(${kc.mixA*40}deg) scaleY(1);transform-origin:200px 224px"><g id="kcIng" opacity="${Math.max(0,1-p*1.3)}">${ings}</g></g>${bat}${swirl}`)+`</g>`;
+    if(key==='mix'){const w=kc.whisk||{x:250,y:224,a:0};
+      over=`<g id="kcWhisk" style="transform:translate(${w.x-200}px,${w.y-224}px) rotate(${w.a}deg)">${kcWhiskSvg()}</g>
+        <g transform="translate(330 150)"><circle r="30" fill="#fff" stroke="#E9E0CC" stroke-width="7"/><circle id="kcRing" r="30" fill="none" stroke="#5BC27A" stroke-width="7" stroke-dasharray="188.5" stroke-dashoffset="${188.5*(1-p)}" transform="rotate(-90)" stroke-linecap="round"/><text id="kcPct" y="8" text-anchor="middle" font-size="20" font-weight="900" fill="#3E9A5B">${Math.round(p*100)}%</text></g>
+        ${!kc.mixA?`<g class="kc-hand-circle"><g transform="translate(200 180)">${kcHandSvg()}</g></g>`:''}
+        ${kc.mixDone?`<g class="kc-pop">${kc.k==='cookie'?`<ellipse cx="200" cy="200" rx="70" ry="46" fill="url(#kcDough)" stroke="${KI}" stroke-width="6"/><ellipse cx="176" cy="186" rx="20" ry="10" fill="#fff" opacity=".6"/>`:''}</g>`:''}`}
     if(key==='ing')over=`<g opacity=".9"><text x="200" y="140" text-anchor="middle" font-size="22" font-weight="900" fill="#C47A3D">${kc.ing.length} / ${KC_INFO[k].ings.length}</text></g>`}
-  if(key==='roll'){const r=Math.min(1,kc.roll),rx=72+r*110,ry=46+r*56;
-    body=`<g filter="url(#kcSh)"><rect x="18" y="130" width="364" height="210" rx="26" fill="#E8C391" stroke="${KI}" stroke-width="6"/>${[170,220,270,310].map(y=>`<path d="M34 ${y} L366 ${y}" stroke="#D4A970" stroke-width="3"/>`).join('')}</g>
-      ${[...Array(14)].map((_,i)=>`<circle cx="${40+(i*61)%330}" cy="${150+(i*37)%170}" r="${2+i%3}" fill="#fff" opacity=".7"/>`).join('')}
-      <ellipse id="kcDoughE" cx="200" cy="236" rx="${rx}" ry="${ry}" fill="url(#kcDough)" stroke="${KI}" stroke-width="6"/><ellipse cx="${200-rx*.35}" cy="${236-ry*.4}" rx="${rx*.25}" ry="${ry*.18}" fill="#fff" opacity=".45"/>`;
-    over=`<g id="kcPin" style="transform:translateX(${kc.pinX-200}px)"><rect x="166" y="150" width="68" height="190" rx="10" fill="#fff" opacity="0"/><g filter="url(#kcSh)"><rect x="186" y="128" width="28" height="30" rx="10" fill="#B36B2E" stroke="${KI}" stroke-width="5"/><rect x="186" y="314" width="28" height="30" rx="10" fill="#B36B2E" stroke="${KI}" stroke-width="5"/>
-      <rect x="176" y="154" width="48" height="164" rx="22" fill="#E8A766" stroke="${KI}" stroke-width="6"/><g id="kcPinStripes" style="transform:translateY(${(kc.pinX*1.3)%24}px)">${[0,1,2,3,4,5,6].map(i=>`<path d="M180 ${150+i*24} L220 ${150+i*24}" stroke="#C98A4B" stroke-width="3"/>`).join('')}</g><rect x="184" y="160" width="10" height="150" rx="5" fill="#fff" opacity=".5"/></g></g>
-      <g class="kc-hintarrow"><path d="M120 380 L90 380 M90 380 L104 368 M90 380 L104 392 M280 380 L310 380 M310 380 L296 368 M310 380 L296 392" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M120 380 L90 380 M90 380 L104 368 M90 380 L104 392 M280 380 L310 380 M310 380 L296 368 M310 380 L296 392" stroke="#FF9F43" stroke-width="4" stroke-linecap="round" fill="none"/></g>`}
+  if(key==='roll'){const R=kcRollRad();
+    body=`<g filter="url(#kcSh)"><rect x="14" y="126" width="372" height="222" rx="26" fill="#E8C391" stroke="${KI}" stroke-width="6"/>${[166,206,246,286,326].map(y=>`<path d="M30 ${y} Q200 ${y-4} 370 ${y}" stroke="#D4A970" stroke-width="3" fill="none"/>`).join('')}</g>
+      ${[...Array(18)].map((_,i)=>`<circle cx="${34+(i*61)%336}" cy="${144+(i*37)%190}" r="${2+i%3}" fill="#fff" opacity=".75"/>`).join('')}
+      <g id="kcDoughG" filter="url(#kcSh)"><rect id="kcDoughE" x="${200-R.rx}" y="${238-R.ry}" width="${R.rx*2}" height="${R.ry*2}" rx="${R.rr}" fill="url(#kcDough)" stroke="${KI}" stroke-width="6"/>
+      <ellipse id="kcDoughHi" cx="${200-R.rx*.35}" cy="${238-R.ry*.45}" rx="${R.rx*.28}" ry="${Math.max(6,R.ry*.16)}" fill="#fff" opacity=".45"/><g id="kcTrack"></g></g>`;
+    const pn=kc.pin||{x:200,y:238};
+    over=`<g id="kcPin" style="transform:translate(${pn.x-200}px,${pn.y-238}px)">${kcPinSvg()}</g>${kc.roll?'':`<g class="kc-hand-swipe"><g transform="translate(200 280)">${kcHandSvg()}</g></g>`}
+      <g transform="translate(330 104)"><rect x="-44" y="-14" width="88" height="28" rx="14" fill="#fff" stroke="#E9E0CC" stroke-width="5"/><rect id="kcRollBar" x="-40" y="-10" width="${80*Math.min(1,kc.roll)}" height="20" rx="10" fill="#FF9F43"/></g>`}
   if(key==='cut'){body=`<g filter="url(#kcSh)"><rect x="18" y="130" width="364" height="210" rx="26" fill="#E8C391" stroke="${KI}" stroke-width="6"/></g><rect x="40" y="146" width="320" height="176" rx="40" fill="url(#kcDough)" stroke="${KI}" stroke-width="6"/>
       ${KC_SLOTS.map(([x,y],i)=>i<kc.cookies.length?`<g class="${fresh==='cut'&&i===kc.cookies.length-1?'kc-pop':''}">${kcShape(kc.cookies[i].k,x,y,.62,'#C9A56A')}${kcShape(kc.cookies[i].k,x,y-3,.62,'url(#kcDough)')}</g>`:'').join('')}`;
     if(fresh==='cut'){const i=kc.cookies.length-1,[x,y]=KC_SLOTS[i];over=`<g class="kc-press" style="transform-origin:${x}px ${y}px">${kcShape(kc.cutter,x,y,.72,'none','#E0552B')}<rect x="${x-10}" y="${y-70}" width="20" height="26" rx="6" fill="#FF8FC1" stroke="${KI}" stroke-width="4"/></g>`}}
@@ -3046,27 +3057,54 @@ function kcDraw(){const v=$('game').querySelector('.kc-view'),k=kc.k,key=kcKey()
   v.innerHTML=`<svg viewBox="0 0 400 420" class="bt-svg kc-svg">${kcDefs()}${kcBg()}<g class="kc-work">${body}</g>${over}<g id="kcFx"></g>${kcChef()}</svg>`;
   const sv=v.querySelector('svg');const P=e=>{const pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(sv.getScreenCTM().inverse())};
   let down=null;
-  sv.addEventListener('pointerdown',e=>{try{sv.setPointerCapture(e.pointerId)}catch(_){}const p=P(e);down={p,last:p,moved:0};kcDown(p,e)});
+  sv.addEventListener('pointerdown',e=>{e.preventDefault();try{sv.setPointerCapture(e.pointerId)}catch(_){}const p=P(e);down={p,last:p,moved:0};kcDown(p,e)});sv.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
   sv.addEventListener('pointermove',e=>{if(!down)return;const p=P(e);const dx=p.x-down.last.x,dy=p.y-down.last.y;down.moved+=Math.hypot(dx,dy);kcDrag(p,dx,dy,down.last);down.last=p});
   const up=e=>{if(!down)return;const d=down;down=null;if(d.moved<12)kcTap(d.p,e)};sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',()=>{down=null});
 }
 /* ---------- 손가락 문지르기 (밀대·섞기·주걱·말기) ---------- */
-function kcDown(p,e){}
+function kcDown(p,e){const key=kcKey();
+  if(key==='mix'&&!kc.mixDone){kc.lastA=null;kcWhiskTo(p)}
+  if(key==='roll'&&kc.roll<1){kc.pinGrab=true;kcPinTo(p,0,0)}}
+const KC_MIXN=Math.PI*5;
 function kcDrag(p,dx,dy,last){const key=kcKey();
-  if(key==='mix'&&!kc.mixDone){const a0=Math.atan2((last.y-222)*4,last.x-200),a1=Math.atan2((p.y-222)*4,p.x-200);let d=a1-a0;if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;kcMix(Math.abs(d))}
-  if(key==='roll'&&kc.roll<1){kc.pinX=Math.max(90,Math.min(310,p.x));kc.roll+=Math.abs(dx)/800;kcRollUpd();if(Math.random()<.25)kcPuff(kc.pinX+(Math.random()<.5?-30:30),236+Math.random()*60,'#fff',3);if(Math.random()<.15)tone(180+Math.random()*60,.05,0,.05)}
+  if(key==='mix'&&!kc.mixDone){kcWhiskTo(p);const a=Math.atan2(p.y-230,p.x-200);if(kc.lastA!=null){let d=a-kc.lastA;if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;kcMix(Math.abs(d)*.9+Math.hypot(dx,dy)*.004)}kc.lastA=a}
+  if(key==='roll'&&kc.roll<1)kcPinTo(p,dx,dy);
   if(key==='rice'&&kc.rice<1){kc.pinX=Math.max(90,Math.min(310,p.x));kc.rice+=Math.abs(dx)/1000+Math.abs(dy)/1000;kcFastRice()}
   if(key==='roll2'&&!kc.rolled&&dy<-2){kc.upAcc=(kc.upAcc||0)-dy;if(kc.upAcc>90)kcRollUp()}
 }
-let kcMixT=0;
-function kcMix(d){kc.mixA+=d;const p=Math.min(1,kc.mixA/(Math.PI*6));const a=kc.mixA,sx=200+Math.cos(a)*70,sy=222+Math.sin(a)*16;
-  const sp=document.getElementById('kcSpoon');if(sp)sp.style.transform=`translate(${sx-200}px,${sy-222}px)`;const sw=document.getElementById('kcSwirl');if(sw)sw.style.transform=`rotate(${a*57}deg)`;
-  const ig=document.getElementById('kcIng');if(ig)ig.setAttribute('opacity',1-p);const bt=document.getElementById('kcBat');if(bt)bt.setAttribute('opacity',p);const rg=document.getElementById('kcRing');if(rg)rg.setAttribute('stroke-dashoffset',163*(1-p));
-  if(Date.now()-kcMixT>220){kcMixT=Date.now();tone(400+Math.random()*200,.05,0,.06)}
+function kcHandSvg(){return `<g opacity=".9"><path d="M0 0 L-6 -40 Q-6 -50 2 -50 Q10 -50 10 -40 L12 -14 L28 -12 Q40 -10 38 4 L34 28 Q30 40 14 40 L-4 40 Q-18 38 -22 26 L-30 4 Q-34 -6 -24 -8 Q-16 -8 -12 0 Z" fill="#FFE0C8" stroke="${KI}" stroke-width="4" stroke-linejoin="round"/></g>`}
+function kcWhiskSvg(){return `<g transform="rotate(18 200 224)"><path d="M200 214 L200 70" stroke="${KI}" stroke-width="20" stroke-linecap="round"/><path d="M200 214 L200 70" stroke="#FF8FC1" stroke-width="12" stroke-linecap="round"/><rect x="194" y="84" width="5" height="80" rx="2.5" fill="#fff" opacity=".6"/>
+  ${[-26,-13,0,13,26].map(d=>`<path d="M200 214 Q${200+d*1.4} ${250} ${200+d*.5} ${262} Q200 270 ${200-d*.5} ${262}" fill="none" stroke="#9AA3B5" stroke-width="4"/>`).join('')}<path d="M200 214 L200 264" stroke="#C9D1DC" stroke-width="4"/><rect x="190" y="200" width="20" height="18" rx="5" fill="url(#kcMetal)" stroke="${KI}" stroke-width="3"/></g>`}
+function kcWhiskTo(p){const dx=p.x-200,dy=p.y-230,ang=Math.atan2(dy,dx),dist=Math.min(1,Math.hypot(dx,dy)/120);
+  const x=200+Math.cos(ang)*96*dist,y=224+Math.sin(ang)*20*dist-30;const prev=kc.whisk||{x,y,a:0};const a=Math.max(-25,Math.min(25,(x-prev.x)*1.6));
+  kc.whisk={x,y,a:prev.a*.6+a*.4};const w=document.getElementById('kcWhisk');if(w)w.style.transform=`translate(${x-200}px,${y-224}px) rotate(${kc.whisk.a}deg)`;
+  const h=document.querySelector('.kc-hand-circle');if(h)h.remove()}
+let kcMixT=0,kcSplT=0;
+function kcMix(d){kc.mixA+=d;const p=Math.min(1,kc.mixA/KC_MIXN);
+  const r=document.getElementById('kcIngR');if(r)r.style.transform=`rotate(${kc.mixA*40}deg) scaleY(${1-p*.4})`;
+  const sw=document.getElementById('kcSwirl');if(sw)sw.style.transform=`rotate(${kc.mixA*40}deg) scaleY(.22)`;
+  const ig=document.getElementById('kcIng');if(ig)ig.setAttribute('opacity',Math.max(0,1-p*1.3));const bt=document.getElementById('kcBat');if(bt)bt.setAttribute('opacity',Math.min(1,p*1.4));
+  const rg=document.getElementById('kcRing');if(rg)rg.setAttribute('stroke-dashoffset',188.5*(1-p));const pc=document.getElementById('kcPct');if(pc)pc.textContent=Math.round(p*100)+'%';
+  const bw=document.getElementById('kcBowlG');if(bw)bw.style.transform=`rotate(${Math.sin(kc.mixA*3)*2}deg)`;
+  if(Date.now()-kcMixT>150){kcMixT=Date.now();tone(360+Math.random()*180,.05,0,.07)}
+  if(Date.now()-kcSplT>500&&kc.whisk){kcSplT=Date.now();const w=kc.whisk;kcFx(null,[0,1,2].map(i=>`<circle class="kc-splash" style="--dx:${(i-1)*26}px" cx="${w.x}" cy="${w.y+30}" r="${4+i%2*2}" fill="${kc.k==='cupcake'?'#E9B26A':'#F3D9A4'}" stroke="${KI}" stroke-width="1.5"/>`).join(''),700)}
   if(p>=1&&!kc.mixDone){kc.mixDone=true;kc.fresh='mix';kcDraw();kcCheer(kc.k==='cookie'?'반죽 완성!':'잘 섞였어요!');speak(kc.k==='cookie'?'말랑말랑 반죽 완성!':'부드럽게 잘 섞였어요!');later(()=>{if(kcKey()==='mix')kcNext()},1400)}}
-function kcRollUpd(){const r=Math.min(1,kc.roll),rx=72+r*110,ry=46+r*56;const d=document.getElementById('kcDoughE');if(d){d.setAttribute('rx',rx);d.setAttribute('ry',ry)}
-  const pin=document.getElementById('kcPin');if(pin)pin.style.transform=`translateX(${kc.pinX-200}px)`;const st=document.getElementById('kcPinStripes');if(st)st.style.transform=`translateY(${(kc.pinX*1.3)%24}px)`;
-  if(kc.roll>=1&&!kc.rolledOnce){kc.rolledOnce=1;kcDraw();kcCheer('납작하게 폈어요!');speak('반죽이 넓게 펴졌어요!');later(()=>{if(kcKey()==='roll')kcNext()},1300)}}
+function kcRollRad(){const r=Math.min(1,kc.roll),tot=(kc.rollH||0)+(kc.rollV||0)+.001,hs=(kc.rollH||0)/tot;return {rx:66+r*(90+hs*30),ry:50+r*(40+(1-hs)*30),rr:Math.max(24,50-r*26)}}
+function kcPinSvg(){return `<g filter="url(#kcSh)"><rect x="184" y="${238-122}" width="32" height="34" rx="12" fill="#B36B2E" stroke="${KI}" stroke-width="5"/><rect x="184" y="${238+88}" width="32" height="34" rx="12" fill="#B36B2E" stroke="${KI}" stroke-width="5"/>
+  <rect x="172" y="${238-92}" width="56" height="184" rx="26" fill="#E8A766" stroke="${KI}" stroke-width="6"/><clipPath id="kcPinC"><rect x="175" y="${238-89}" width="50" height="178" rx="23"/></clipPath><g clip-path="url(#kcPinC)"><g id="kcPinStripes" style="transform:translateX(${(kc.pinRot||0)%28}px)">${[...Array(6)].map((_,i)=>`<path d="M${150+i*28} ${238-92} L${150+i*28} ${238+92}" stroke="#C98A4B" stroke-width="4"/>`).join('')}</g></g><rect x="182" y="${238-84}" width="10" height="168" rx="5" fill="#fff" opacity=".5"/></g>`}
+let kcRollT=0;
+function kcPinTo(p,dx,dy){const x=Math.max(70,Math.min(330,p.x)),y=Math.max(190,Math.min(290,p.y));const pn=kc.pin||{x:200,y:238};
+  const mx=x-pn.x,my=y-pn.y;kc.pin={x,y};kc.pinRot=(kc.pinRot||0)+mx*1.2;
+  const d=Math.hypot(mx,my);if(d>0&&kc.roll<1){kc.roll+=d/700;kc.rollH=(kc.rollH||0)+Math.abs(mx)/520;kc.rollV=(kc.rollV||0)+Math.abs(my)/300}
+  const el=document.getElementById('kcPin');if(el)el.style.transform=`translate(${x-200}px,${y-238}px) rotate(${Math.max(-8,Math.min(8,my*.6))}deg)`;const st=document.getElementById('kcPinStripes');if(st)st.style.transform=`translateX(${kc.pinRot%28}px)`;
+  const R=kcRollRad(),de=document.getElementById('kcDoughE');if(de){de.setAttribute('x',200-R.rx);de.setAttribute('y',238-R.ry);de.setAttribute('width',R.rx*2);de.setAttribute('height',R.ry*2);de.setAttribute('rx',R.rr)}
+  const hi=document.getElementById('kcDoughHi');if(hi){hi.setAttribute('cx',200-R.rx*.35);hi.setAttribute('cy',238-R.ry*.45);hi.setAttribute('rx',R.rx*.28)}
+  const tr=document.getElementById('kcTrack');if(tr&&d>3&&Math.abs(x-200)<R.rx){const s=document.createElementNS(NS,'rect');s.setAttribute('x',x-24);s.setAttribute('y',238-R.ry+6);s.setAttribute('width',48);s.setAttribute('height',R.ry*2-12);s.setAttribute('rx',18);s.setAttribute('fill','#FFF6E0');s.setAttribute('class','kc-track');tr.appendChild(s);setTimeout(()=>s.remove(),700)}
+  const bar=document.getElementById('kcRollBar');if(bar)bar.setAttribute('width',80*Math.min(1,kc.roll));
+  const h=document.querySelector('.kc-hand-swipe');if(h&&kc.roll>0)h.remove();
+  if(d>2&&Date.now()-kcRollT>110){kcRollT=Date.now();tone(150+Math.random()*50,.07,0,.08);if(Math.random()<.5)kcPuff(x+(Math.random()<.5?-34:34),y+(Math.random()-.5)*120,'#fff',3)}
+  const dg=document.getElementById('kcDoughG');if(dg&&d>6){dg.classList.remove('kc-wob');void dg.getBBox();dg.classList.add('kc-wob')}
+  if(kc.roll>=1&&!kc.rolledOnce){kc.rolledOnce=1;kc.pinGrab=false;kcDraw();kcCheer('납작하게 폈어요!');speak('반죽이 넓게 펴졌어요!');later(()=>{if(kcKey()==='roll')kcNext()},1300)}}
 function kcRiceSvg(){const r=Math.min(kc.rice,1);return r?`<rect x="60" y="${334-160*r}" width="280" height="${160*r}" fill="#FBFBF7"/>${[...Array(Math.round(r*40))].map((_,i)=>`<ellipse cx="${70+(i*53)%262}" cy="${328-(i*37)%Math.max(8,160*r-8)}" rx="5" ry="3" fill="#E6E2D4"/>`).join('')}`:''}
 function kcFastRice(){if(Math.random()<.3)tone(500+Math.random()*200,.03,0,.05);const g=document.getElementById('kcRice');if(g)g.innerHTML=kcRiceSvg();const pd=document.getElementById('kcPaddle');if(pd)pd.style.transform=`translate(${kc.pinX-200}px,${-150*Math.min(kc.rice,1)}px)`;if(kc.rice>=1&&!kc.riceDone){kc.riceDone=1;kcCheer('밥을 다 폈어요!');speak('밥을 골고루 폈어요!');later(()=>{if(kcKey()==='rice')kcNext()},1200)}}
 function kcRollUp(){if(kc.rolled||kc.busy)return;kc.busy=true;const sh=$('game').querySelector('.kc-sheet');if(sh)sh.classList.add('kc-rollup');
@@ -3097,8 +3135,8 @@ function kcOvenRun(){if(kc.busy||kc.baked)return;kc.busy=true;const w=$('game').
 function kcEat(p){if(kc.bites.length>=4)return;kc.bites.push([Math.round(p.x),Math.round(p.y)]);[330,262].forEach((f,i)=>tone(f,.06,i*.08,.14));kcPuff(p.x,p.y,'#E8B66A',7);speak(['냠!','냠냠!','맛있다!','다 먹었다!'][kc.bites.length-1]);kcDraw();if(kc.bites.length>=4)later(kcFinish,700);else kcSay(['냠!','냠냠!','맛있다!'][kc.bites.length-1])}
 function kcTap(p,e){const k=kc.k,key=kcKey();
   if(key==='ing'){const nx=KC_INFO[k].ings.find(n=>!kc.ing.includes(n)&&!(kc.pend||[]).includes(n));if(nx)kcAddIng(nx);return}
-  if(key==='mix'){kcMix(Math.PI/2);return}
-  if(key==='roll'){if(kc.roll>=1)return;kc.pinX=kc.pinX<200?290:110;kc.roll+=.2;const pin=document.getElementById('kcPin');if(pin)pin.style.transition='transform .35s';kcRollUpd();setTimeout(()=>{if(pin)pin.style.transition=''},400);kcPuff(200,236,'#fff',6);tone(220,.12,0,.1);return}
+  if(key==='mix'){kcMix(Math.PI/2.2);kcWhiskTo({x:200+(Math.random()-.5)*200,y:230+(Math.random()-.5)*40});return}
+  if(key==='roll'){if(kc.roll>=1)return;const pn=kc.pin||{x:200,y:238},tx=pn.x<200?300:100;const el=document.getElementById('kcPin');if(el)el.style.transition='transform .35s';for(let i=1;i<=6;i++)setTimeout(()=>kcPinTo({x:pn.x+(tx-pn.x)*i/6,y:238},0,0),i*55);setTimeout(()=>{if(el)el.style.transition=''},420);return}
   if(key==='cut'){if(kc.cookies.length>=6){speak('반죽을 다 썼어요! 다음으로!');return}kc.cookies.push({k:kc.cutter});kc.fresh='cut';tone(900,.05);tone(500,.1,.12);kcDraw();const[x,y]=KC_SLOTS[kc.cookies.length-1];later(()=>kcStars(x,y),300);return}
   if(key==='oven'){kcOvenRun();return}
   if(key==='deco'){const i=KC_SLOTS.slice(0,kc.cookies.length).findIndex(([x,y])=>Math.hypot(p.x-x,p.y-y)<52);if(i<0)return;const c=kc.cookies[i];
@@ -5045,7 +5083,7 @@ setTimeout(()=>{try{showIntro()}catch(e){openPicker('modes')}},30);
   addEventListener('appinstalled',()=>{btn.hidden=true});
   if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   /* 새 버전 확인: 앱이 열리거나 다시 화면에 나올 때 */
-  const APP_V="32";
+  const APP_V="33";
   function checkUpdate(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
       if(!j||j.v===APP_V)return;
