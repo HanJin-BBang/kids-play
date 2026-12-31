@@ -935,6 +935,10 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 .cl-bi.pop{animation:clPop .5s ease-out}@keyframes clPop{0%{transform:translateY(40px) scale(.2);opacity:0}40%{transform:translateY(-20px) scale(1.1);opacity:1}70%{transform:translateY(-14px) scale(1);opacity:1}100%{transform:translateY(40px) scale(.2);opacity:0}}
 .sh-c,.sh-t{cursor:pointer}.sh-c:active{transform:scale(.92)}
 #shItem.sh-go{transition:transform .8s cubic-bezier(.5,0,.8,.6),opacity .8s;transform:translate(60px,470px) scale(.25);opacity:.2}
+/* v43 앱처럼: 꾹 눌러도 팝업·선택·끌기 없음 */
+*{-webkit-touch-callout:none}img,svg,image,canvas{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none}
+input,textarea,.url{-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .tb-left{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
 .home-btn{flex:none;display:flex;align-items:center;gap:4px;border:0;border-radius:999px;padding:6px 14px 6px 8px;background:#5BC27A;color:#fff;font:inherit;font-weight:900;font-size:17px;box-shadow:0 4px 0 #3E9A5B;touch-action:manipulation;cursor:pointer}
 .home-btn svg{width:34px;height:34px}.home-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3E9A5B}
@@ -1193,6 +1197,10 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 
 <script>
 /* v42 안드로이드 앱(APK)일 때: 기기 음성(TTS)·진동·화면 켜짐·뒤로 버튼 연결 */
+/* 꾹 누르면 뜨는 메뉴(이미지 저장·복사)·글자 선택·그림 끌기 막기 */
+(function(){const ok=e=>e.target&&e.target.closest&&e.target.closest('input,textarea,.url');
+  ['contextmenu','selectstart','dragstart','gesturestart'].forEach(n=>document.addEventListener(n,e=>{if(!ok(e))e.preventDefault()},{capture:true,passive:false}));
+  document.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{capture:true,passive:false})})();
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const CAP=NATIVE?(window.Capacitor.Plugins||{}):{};
 if(NATIVE&&CAP.TextToSpeech){const T=CAP.TextToSpeech;let gen=0;
@@ -6188,7 +6196,7 @@ setTimeout(()=>{try{showIntro()}catch(e){openPicker('modes')}},30);
   addEventListener('appinstalled',()=>{btn.hidden=true});
   if(!NATIVE&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   /* 새 버전 확인: 앱이 열리거나 다시 화면에 나올 때 */
-  const APP_V="42";
+  const APP_V="43";
   window.APP_VER=APP_V;
   function checkUpdate(){
     if(NATIVE){fetch('https://hanjin-bbang.github.io/kids-play/version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{window.REMOTE_V=j&&j.v}).catch(()=>{});return}
