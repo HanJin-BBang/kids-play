@@ -1192,6 +1192,19 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 <canvas id="fx"></canvas>
 
 <script>
+/* v42 안드로이드 앱(APK)일 때: 기기 음성(TTS)·진동·화면 켜짐·뒤로 버튼 연결 */
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const CAP=NATIVE?(window.Capacitor.Plugins||{}):{};
+if(NATIVE&&CAP.TextToSpeech){const T=CAP.TextToSpeech;let gen=0;
+  function U(t){this.text=String(t||'');this.lang='ko-KR';this.rate=1;this.pitch=1;this.volume=1;this.onend=null;this.onerror=null}
+  const syn={speaking:false,pending:false,cancel(){gen++;try{T.stop().catch(()=>{})}catch(e){}},
+    speak(u){const g=gen;try{T.speak({text:u.text,lang:u.lang||'ko-KR',rate:Math.max(.3,Math.min(2,u.rate||1)),pitch:Math.max(.5,Math.min(2,u.pitch||1)),volume:1,category:'playback',queueStrategy:1})
+      .then(()=>{if(g===gen&&u.onend)u.onend()},()=>{if(u.onerror)u.onerror()})}catch(e){if(u.onerror)u.onerror()}},getVoices(){return[]},addEventListener(){},removeEventListener(){}};
+  try{Object.defineProperty(window,'speechSynthesis',{value:syn,configurable:true,writable:true})}catch(e){window.speechSynthesis=syn}
+  try{Object.defineProperty(window,'SpeechSynthesisUtterance',{value:U,configurable:true,writable:true})}catch(e){window.SpeechSynthesisUtterance=U}}
+if(NATIVE){try{CAP.StatusBar&&CAP.StatusBar.hide().catch(()=>{})}catch(e){}document.documentElement.classList.add('native')}
+</script>
+<script>
 const COLORS=[
   {name:'빨간색',hex:'#F2545B'},{name:'주황색',hex:'#FF9F43'},{name:'노란색',hex:'#FFD93D'},
   {name:'초록색',hex:'#5BC27A'},{name:'하늘색',hex:'#6EC6F0'},{name:'파란색',hex:'#3D7BE0'},
@@ -6086,9 +6099,9 @@ new MutationObserver(()=>{if(!done.hidden){if(!done._rw){done._rw=1;setTimeout((
 onTap($('next'),()=>{const RE={maze:startMaze,clock:startClock,shop:startShop,balloon:startBalloon,monster:startMonster,mole:startMole,wordtrain:startWordTrain,croc:crAgain,orchard:startOrchard,dice:drAgain,penguin:pgAgain,parking:startParking,firefight:startFire,english:startEnglish,cook:()=>ckAgain?ckAgain():startCook(),beauty:()=>btAgain?btAgain():startBeauty(),build:startBuild,rail:startRail,oldbook:startOld,count:startCount,hangul:startHangul,signal:startSignal,match:startMatch,puzzle:startPuzzle,spot:startSpot,wash:startWash,garage:startGarage,drive:startDrive}[S.mode];if(RE){done.hidden=true;clearTimers();RE();return}S.pic=(S.pic+1)%PICS.length;save();render();if(S.level!==2)speak(PICS[S.pic].name);tone(520)});
 
 /* v39 편의 기능: 아이별 프로필 · 자동 단계 · 부모 확인 · 진동 · 화면 켜짐 유지 · 전체화면 · 놀이 기록 */
-function buzz(p){if(S.vib===false)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
-let wakeL=null;async function keepAwake(){if(S.awake===false||wakeL||document.hidden)return;try{if('wakeLock' in navigator){wakeL=await navigator.wakeLock.request('screen');wakeL.addEventListener('release',()=>{wakeL=null})}}catch(e){}}
-function goFull(){if(S.full===false)return;const d=document.documentElement;if(document.fullscreenElement||document.webkitFullscreenElement)return;try{const r=(d.requestFullscreen||d.webkitRequestFullscreen).call(d,{navigationUI:'hide'});r&&r.catch&&r.catch(()=>{})}catch(e){}}
+function buzz(p){if(S.vib===false)return;if(NATIVE&&CAP.Haptics){const d=Array.isArray(p)?p.filter((_,i)=>i%2===0).reduce((a,b)=>a+b,0):p;try{CAP.Haptics.vibrate({duration:Math.max(10,Math.min(400,d))}).catch(()=>{})}catch(e){}return}try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+let wakeL=null,wakeN=false;async function keepAwake(){if(NATIVE){if(CAP.KeepAwake){try{if(S.awake===false){if(wakeN){wakeN=false;await CAP.KeepAwake.allowSleep()}}else if(!wakeN){wakeN=true;await CAP.KeepAwake.keepAwake()}}catch(e){}}return}if(S.awake===false||wakeL||document.hidden)return;try{if('wakeLock' in navigator){wakeL=await navigator.wakeLock.request('screen');wakeL.addEventListener('release',()=>{wakeL=null})}}catch(e){}}
+function goFull(){if(NATIVE||S.full===false)return;const d=document.documentElement;if(document.fullscreenElement||document.webkitFullscreenElement)return;try{const r=(d.requestFullscreen||d.webkitRequestFullscreen).call(d,{navigationUI:'hide'});r&&r.catch&&r.catch(()=>{})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)keepAwake()});
 document.addEventListener('pointerup',()=>{keepAwake();if(!document.getElementById('settings')||document.getElementById('settings').hidden)goFull()},true);
 /* 놀이 기록 + 자동 단계 */
@@ -6117,15 +6130,23 @@ function extraUI(){const box=document.getElementById('extraBox');if(!box)return;
   const nm=k=>k==='town'?'마을 구경':k==='color'?'색칠하기':(MODE_NAME[k]||k),tog=(k,label,def)=>`<button type="button" class="vol xt" data-k="${k}" aria-pressed="${S[k]!==false}">${label} ${S[k]!==false?'켬':'끔'}</button>`;
   const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5);return [d,Math.round((S.repH||{})[d.toDateString()]/60||0)]}),mx=Math.max(10,...days.map(d=>d[1]));
   box.innerHTML=`<h3 class="lim-h">아이 <small>아이마다 단계·별·그림첩이 따로 저장돼요</small></h3><div class="lim-row">${[0,1,2].map(i=>`<button type="button" class="vol xp" data-i="${i}" aria-pressed="${i===PROF}">${PROF_NAME[i]}</button>`).join('')}<button type="button" class="vol xn">${(+localStorage.getItem('colorplay.nprof')||2)===3?'셋째 숨기기':'셋째 추가'}</button></div>
+    ${NATIVE?`<h3 class="lim-h">앱 <small>버전 ${APP_VER}${window.REMOTE_V&&+window.REMOTE_V>+APP_VER?' · 새 버전 '+window.REMOTE_V+' 있어요':''}</small></h3><div class="lim-row"><button type="button" class="vol xapk">${window.REMOTE_V&&+window.REMOTE_V>+APP_VER?'새 버전 받기':'최신 앱 받기'}</button></div>`
+      :`<h3 class="lim-h">안드로이드 앱 <small>APK로 설치하면 더 빠르고 인터넷 없이도 돼요</small></h3><div class="lim-row"><button type="button" class="vol xapk">앱(APK) 받기</button></div>`}
     <h3 class="lim-h">편리한 기능</h3><div class="lim-row">${tog('autoLv','자동 단계 조절')}${tog('vib','진동')}${tog('awake','화면 켜짐 유지')}${tog('full','전체화면')}</div>
     <p class="parent-note">자동 단계: 10번 연속 맞히면 한 단계 올리고, 6번 중 4번 틀리면 내려요.</p>
     <h3 class="lim-h">오늘 놀이 기록 <small>${PROF_NAME[PROF]} · 합계 ${Math.round(Object.values(r.t).reduce((a,b)=>a+b,0)/60)}분</small></h3>
     <div class="rep">${ks.length?ks.map(k=>`<div class="rep-r"><span>${nm(k)}</span><b>${Math.max(1,Math.round(r.t[k]/60))}분</b><i>${r.ok[k]||r.ng[k]?`맞힘 ${r.ok[k]||0} · 다시 ${r.ng[k]||0}`:''}</i></div>`).join(''):'<p class="parent-note">아직 기록이 없어요</p>'}</div>
     <div class="rep-w">${days.map(([d,m])=>`<div><i style="height:${Math.round(m/mx*60)+2}px"></i><small>${'일월화수목금토'[d.getDay()]}</small><b>${m||''}</b></div>`).join('')}</div>`;
-  box.querySelectorAll('.xt').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;S[k]=S[k]===false;save();if(k==='awake'&&S.awake===false&&wakeL){wakeL.release();wakeL=null}if(k==='full'&&S.full===false&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});tone(600,.08);extraUI()}));
+  box.querySelectorAll('.xt').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;S[k]=S[k]===false;save();if(k==='awake'){if(NATIVE)keepAwake();else if(S.awake===false&&wakeL){wakeL.release();wakeL=null}}if(k==='full'&&S.full===false&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});tone(600,.08);extraUI()}));
   box.querySelectorAll('.xp').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(i===PROF)return;saveNow();try{localStorage.setItem('colorplay.prof',String(i));if(i===2)localStorage.setItem('colorplay.nprof','3');sessionStorage.setItem('kp.skip','1')}catch(e){}location.reload()}));
+  box.querySelector('.xapk').addEventListener('click',()=>{const u='https://github.com/HanJin-BBang/kids-play/releases/latest/download/kokok.apk';if(NATIVE&&CAP.Browser)CAP.Browser.open({url:u}).catch(()=>{});else window.open(u,'_blank')});
   box.querySelector('.xn').addEventListener('click',()=>{const n=(+localStorage.getItem('colorplay.nprof')||2)===3?2:3;try{localStorage.setItem('colorplay.nprof',String(n))}catch(e){}extraUI()})}
 
+/* 안드로이드 뒤로 버튼: 앱을 끄지 않고 한 단계씩 뒤로 */
+if(NATIVE&&CAP.App){try{CAP.App.addListener('backButton',()=>{const ov=document.querySelector('.pgate,#mgTray');if(ov){ov.remove();return}
+  for(const id of ['settings','share','picker','stkPanel']){const e=document.getElementById(id);if(e&&!e.hidden){e.hidden=true;return}}
+  if(document.getElementById('rest'))return;const tw=document.getElementById('town');if(tw&&!tw.hidden){const ti=document.getElementById('twIn');if(ti&&!ti.hidden)ti.hidden=true;return}
+  try{goBack()}catch(e){}});CAP.App.addListener('pause',()=>{try{speechSynthesis.cancel()}catch(e){}})}catch(e){}}
 /* 어른 설정: 제목을 2초 꾹 */
 const settings=$('settings');
 function openSettings(){
@@ -6165,10 +6186,12 @@ setTimeout(()=>{try{showIntro()}catch(e){openPicker('modes')}},30);
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;btn.hidden=false});
   btn.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;btn.hidden=true});
   addEventListener('appinstalled',()=>{btn.hidden=true});
-  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  if(!NATIVE&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   /* 새 버전 확인: 앱이 열리거나 다시 화면에 나올 때 */
-  const APP_V="41";
+  const APP_V="42";
+  window.APP_VER=APP_V;
   function checkUpdate(){
+    if(NATIVE){fetch('https://hanjin-bbang.github.io/kids-play/version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{window.REMOTE_V=j&&j.v}).catch(()=>{});return}
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
       if(!j||j.v===APP_V)return;
       const key='updated-to-'+j.v;try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1')}catch(e){}

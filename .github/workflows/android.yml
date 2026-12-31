@@ -1,0 +1,82 @@
+name: 안드로이드 앱(APK) 만들기
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'version.json', 'app/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - name: 웹 파일 넣기
+        run: |
+          mkdir -p app/www
+          cp index.html manifest.webmanifest version.json icon-192.png icon-512.png icon-maskable-512.png app/www/
+      - name: Capacitor 연결
+        working-directory: app
+        run: |
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          npx cap sync android
+      - name: 버전 번호
+        id: ver
+        run: |
+          V=$(python3 -c "import json;print(json.load(open('version.json'))['v'])")
+          echo "v=$V" >> "$GITHUB_OUTPUT"
+          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"$V.${{ github.run_number }}\"/" app/android/app/build.gradle
+      - name: 서명 키
+        env:
+          KS: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/k.jks"; echo "SIGNED=1" >> "$GITHUB_ENV"
+          else
+            keytool -genkeypair -keystore "$RUNNER_TEMP/k.jks" -alias kokok -keyalg RSA -keysize 2048 -validity 10000 -storepass kokokplay -keypass kokokplay -dname "CN=Kokok Test"
+            echo "SIGNED=0" >> "$GITHUB_ENV"
+          fi
+      - name: APK 만들기
+        working-directory: app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/k.jks" \
+            -Pandroid.injected.signing.store.password=kokokplay \
+            -Pandroid.injected.signing.key.alias=kokok \
+            -Pandroid.injected.signing.key.password=kokokplay
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/kokok.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kokok-apk
+          path: kokok.apk
+      - name: 내려받기 페이지에 올리기 (정식 키)
+        if: env.SIGNED == '1'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-v${{ steps.ver.outputs.v }}-${{ github.run_number }}
+          name: 콕콕 놀이터 앱 v${{ steps.ver.outputs.v }}
+          body: 태블릿에서 kokok.apk를 받아 설치하세요. 이미 설치돼 있으면 덮어쓰기(업데이트)돼요.
+          files: kokok.apk
+          make_latest: true
+      - name: 내려받기 페이지에 올리기 (테스트 키)
+        if: env.SIGNED != '1'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-test-${{ github.run_number }}
+          name: 콕콕 놀이터 앱 테스트판 ${{ github.run_number }}
+          body: 테스트 키로 만든 판이에요. 정식 키(KEYSTORE_B64)를 넣은 뒤에는 이 판을 지우고 정식판을 새로 설치해 주세요.
+          files: kokok.apk
+          prerelease: true
+          make_latest: false
