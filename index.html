@@ -2551,7 +2551,7 @@ function startPuzzle(){
   items.forEach(it=>{const b=document.createElement('button');b.type='button';b.className='pick pzc-pic';
     b.appendChild(imgOf(it.art?thumbFrom(it.p,it.art.f||{},it.art.pt||{},it.art.st||[],false):thumb(it.p)));
     b.insertAdjacentHTML('beforeend',`<span>${it.mine?'내 그림 · ':''}${it.p.name}</span>`);
-    onTap(b,()=>{tone(560);playPuzzle(it.p,it.art)});grid.appendChild(b)});
+    onTap(b,()=>{tone(560);playPuzzleEng(it.p,it.art)});grid.appendChild(b)});
   grid.insertAdjacentHTML('beforeend','<h4 class="pzc-h">우주 사진 <small>NASA · 퍼블릭 도메인</small></h4>');
   SPACE_PZ.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='pick pzc-pic oldpick';b.appendChild(oldThumb(o,false));
     b.insertAdjacentHTML('beforeend',`<span>${o.name}</span>`);onTap(b,()=>{tone(560);playPuzzle(o)});grid.appendChild(b)});
@@ -2585,6 +2585,14 @@ function rasterize(sv,size){return new Promise(res=>{
   try{const c=sv.cloneNode(true);c.classList.remove('alive');c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('width',size);c.setAttribute('height',size);
     const st=document.createElementNS(NS,'style');st.textContent=picCss();c.insertBefore(st,c.firstChild);
     const img=new Image();img.onload=()=>res(img);img.onerror=()=>res(null);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c))}catch(e){res(null)}})}
+/* v48 엔진 퍼즐: 그림을 이미지로 만들어 게임 엔진에 넘겨요 */
+async function playPuzzleEng(p,art){done.hidden=true;clearTimers();const n=S.pzn||6,[C,R]=PZ_CR[n];const g=$('game');
+  g.innerHTML='<div id="phz" class="phz"><div class="phz-load"><b>🧩</b><span>퍼즐 준비 중…</span></div></div>';document.querySelector('.app').classList.add('phmode');
+  try{const im=await rasterize(art?thumbFrom(p,art.f||{},art.pt||{},art.st||[],false):thumb(p),900);if(!im)throw 0;const cv=document.createElement('canvas');cv.width=cv.height=900;const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,900,900);cx.drawImage(im,0,0,900,900);
+    const url=cv.toDataURL('image/png');const need=[];if(!window.Phaser)need.push('lib/phaser.min.js');if(!window.PuzzleGame)need.push('games/puzzle.js');await need.reduce((pr,s)=>pr.then(()=>loadScript(s)),Promise.resolve());
+    if(S.mode!=='puzzle'||!$('phz'))return;$('phz').innerHTML='';
+    PuzzleGame.start('phz',{speak,tone,noise:pgNz,sweep:pgSweep,buzz,level:S.level,pic:url,C,R,name:p.name,onStar:()=>{S.pstars=(S.pstars||0)+1;setScore(S.pstars);save();adaptRes(1)},onDone:()=>bgEnd(p.name+' 퍼즐 완성!',true,'pstars')})}
+  catch(e){document.querySelector('.app').classList.remove('phmode');playPuzzle(p,art)}}
 async function playPuzzle(p,art){
   done.hidden=true;clearTimers();const n=S.pzn||6,[C,R]=PZ_CR[n];
   const mk=()=>p.old?oldSvg(p):art?thumbFrom(p,art.f||{},art.pt||{},art.st||[],false):thumb(p);
@@ -4755,7 +4763,7 @@ function shDone(){if(ln.tray.reduce((a,t)=>a+t.v,0)!==ln.price||ln.lock)return;l
 /* v44 게임 엔진(Phaser) 놀이: 새 세차장 */
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 const W2_ICON=`<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#D6F0FB"/><rect x="20" y="20" width="360" height="50" rx="20" fill="#3D7BE0"/><path d="M60 260 Q56 220 92 210 L150 200 Q176 156 226 152 L290 152 Q330 156 352 200 Q372 206 372 236 L372 262 Q370 278 352 278 L76 278 Q58 276 60 260 Z" fill="#F2545B" stroke="#2B2D42" stroke-width="7"/><path d="M178 198 Q198 172 228 170 L262 170 L262 198 Z M276 170 L292 170 Q318 174 334 198 L276 198 Z" fill="#BFE6FA" stroke="#2B2D42" stroke-width="5"/><circle cx="130" cy="280" r="30" fill="#2B2D42"/><circle cx="310" cy="280" r="30" fill="#2B2D42"/><circle cx="130" cy="280" r="12" fill="#D7DCE6"/><circle cx="310" cy="280" r="12" fill="#D7DCE6"/>${[[110,190,26],[150,170,18],[300,140,22],[260,120,14],[200,128,16]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#9FD8FF" stroke-width="4"/>`).join('')}<path d="M330 90 Q300 120 290 150" stroke="#6EC6F0" stroke-width="10" stroke-dasharray="4 14" stroke-linecap="round"/></svg>`;
-const ENG={wash2:{f:'games/carwash.js',g:'CarWash',msg:'세차장',key:'w2stars',done:'세차 완성! 세 대나 반짝반짝'},signal2:{f:'games/signal.js',g:'SignalGame',msg:'신호등',key:'s2stars',done:'신호등 박사! 모두 안전하게 지나갔어요'},rail2:{f:'games/rail.js',g:'RailGame',msg:'기찻길',key:'r2stars',done:'기관사 최고! 세 번이나 도착했어요',ico:'🚂'},penguin2:{f:'games/penguin.js',g:'PenguinGame',msg:'펭귄 얼음 깨기',key:'pgstars',done:'펭귄 풍덩!',ico:'🐧'},match2:{f:'games/match.js',g:'MatchGame',msg:'같은 그림 찾기',key:'m2stars',done:'짝꿍을 모두 찾았어요!',ico:'🃏'}};
+const ENG={wash2:{f:'games/carwash.js',g:'CarWash',msg:'세차장',key:'w2stars',done:'세차 완성! 세 대나 반짝반짝'},signal2:{f:'games/signal.js',g:'SignalGame',msg:'신호등',key:'s2stars',done:'신호등 박사! 모두 안전하게 지나갔어요'},rail2:{f:'games/rail.js',g:'RailGame',msg:'기찻길',key:'r2stars',done:'기관사 최고! 세 번이나 도착했어요',ico:'🚂'},penguin2:{f:'games/penguin.js',g:'PenguinGame',msg:'펭귄 얼음 깨기',key:'pgstars',done:'펭귄 풍덩!',ico:'🐧'},match2:{f:'games/match.js',g:'MatchGame',msg:'같은 그림 찾기',key:'m2stars',done:'짝꿍을 모두 찾았어요!',ico:'🃏'},pz2:{f:'games/puzzle.js',g:'PuzzleGame',msg:'퍼즐',key:'pstars',done:'퍼즐 완성!',ico:'🧩'}};
 function engStop(keep){Object.keys(ENG).forEach(m=>{if(m!==keep){const G=window[ENG[m].g];if(G)G.stop()}})}
 function startEngine(mode){const E=ENG[mode];clearTimers();done.hidden=true;engStop(mode);const g=$('game');g.innerHTML=`<div id="phz" class="phz"><div class="phz-load"><b>${E.ico||(mode==='wash2'?'🫧':'🚦')}</b><span>${E.msg} 준비 중…</span></div></div>`;
   const need=[];if(!window.Phaser)need.push('lib/phaser.min.js');if(!window[E.g])need.push(E.f);
@@ -6216,7 +6224,7 @@ setTimeout(()=>{try{showIntro()}catch(e){openPicker('modes')}},30);
   addEventListener('appinstalled',()=>{btn.hidden=true});
   if(!NATIVE&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   /* 새 버전 확인: 앱이 열리거나 다시 화면에 나올 때 */
-  const APP_V="47";
+  const APP_V="48";
   window.APP_VER=APP_V;
   function checkUpdate(){
     if(NATIVE){fetch('https://hanjin-bbang.github.io/kids-play/version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{window.REMOTE_V=j&&j.v}).catch(()=>{});return}
