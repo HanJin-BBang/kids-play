@@ -6,35 +6,10 @@
 const W=1280,H=720;
 const I='#2B2D42';
 /* ---------- 그림(SVG) ---------- */
-const CARS=[
-  {k:'sedan',col:'#F2545B',body:'M70 250 Q60 200 110 186 L250 170 Q300 104 380 96 L520 96 Q590 100 640 170 L700 182 Q752 192 754 240 L756 268 Q756 290 730 292 L90 292 Q66 290 70 250 Z',
-   win:'M300 168 Q336 120 388 116 L460 116 L460 168 Z M482 116 L520 116 Q570 120 606 168 L482 168 Z',wheels:[[200,292],[610,292]],light:[742,214],tail:[78,222]},
-  {k:'sports',col:'#FFB020',body:'M50 262 Q48 226 96 214 L290 190 Q360 132 460 128 L560 132 Q640 148 700 196 L744 206 Q770 214 770 248 L768 272 Q766 292 740 294 L84 294 Q52 292 50 262 Z',
-   win:'M330 186 Q380 146 450 144 L540 146 Q590 156 630 190 Z',wheels:[[190,294],[630,294]],light:[756,228],tail:[58,238]},
-  {k:'police',col:'#FFFFFF',body:'M70 250 Q60 200 110 186 L250 170 Q300 104 380 96 L520 96 Q590 100 640 170 L700 182 Q752 192 754 240 L756 268 Q756 290 730 292 L90 292 Q66 290 70 250 Z',
-   win:'M300 168 Q336 120 388 116 L460 116 L460 168 Z M482 116 L520 116 Q570 120 606 168 L482 168 Z',wheels:[[200,292],[610,292]],light:[742,214],tail:[78,222],police:1},
-  {k:'fire',col:'#E63946',body:'M40 280 L40 150 Q40 128 62 128 L500 128 L520 128 L560 128 Q600 128 620 160 L700 168 Q752 176 760 220 L764 272 Q764 294 740 296 L64 296 Q40 296 40 280 Z',
-   win:'M560 142 L604 142 Q628 146 640 170 L560 170 Z',wheels:[[170,296],[420,296],[650,296]],light:[752,232],tail:[46,200],fire:1},
-  {k:'bus',col:'#FFD93D',body:'M40 280 L40 110 Q40 84 70 84 L700 84 Q750 84 756 130 L764 272 Q764 296 738 296 L64 296 Q40 296 40 280 Z',
-   win:'M80 108 L180 108 L180 176 L80 176 Z M200 108 L300 108 L300 176 L200 176 Z M320 108 L420 108 L420 176 L320 176 Z M440 108 L540 108 L540 176 L440 176 Z M600 108 L700 108 Q730 112 736 176 L600 176 Z',wheels:[[170,296],[620,296]],light:[750,236],tail:[46,220],bus:1}];
-function shade(hex,amt){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=amt<0?0:255,p=Math.abs(amt);r=Math.round(r+(t-r)*p);g=Math.round(g+(t-g)*p);b=Math.round(b+(t-b)*p);return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)}
+const CARS=['sedan','sports','police','fire','bus'].map(k=>({k,body:KArt.bodyPath(k),wheels:KArt.wheelsOf(k).map(x=>[x,286])}));
 const VB='0 0 820 340';
-function carSVG(c){const top=shade(c.col,.45),bot=shade(c.col,-.25),edge=shade(c.col,-.45);
-  const extra=c.police?`<path d="M90 200 L740 200 L742 252 L90 252 Z" fill="#2B2D42" opacity=".9"/><path d="M90 200 L740 200" stroke="#fff" stroke-width="6"/><rect x="390" y="72" width="110" height="26" rx="10" fill="#3D7BE0" stroke="${I}" stroke-width="5"/><rect x="390" y="72" width="55" height="26" rx="10" fill="#F2545B" stroke="${I}" stroke-width="5"/><text x="300" y="242" font-family="sans-serif" font-size="34" font-weight="900" fill="#fff">경찰</text>`:
-    c.fire?`<rect x="70" y="100" width="420" height="20" rx="6" fill="#C9C9D6" stroke="${I}" stroke-width="5"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${90+i*50} 100 L${90+i*50} 120" stroke="${I}" stroke-width="4"/>`).join('')}<rect x="80" y="180" width="440" height="16" fill="#fff" opacity=".9"/><rect x="560" y="108" width="50" height="24" rx="8" fill="#3D7BE0" stroke="${I}" stroke-width="5"/>`+
-      `<rect x="110" y="210" width="120" height="60" rx="10" fill="${shade(c.col,-.2)}" stroke="${I}" stroke-width="4"/><rect x="260" y="210" width="120" height="60" rx="10" fill="${shade(c.col,-.2)}" stroke="${I}" stroke-width="4"/>`:
-    c.bus?`<rect x="40" y="200" width="724" height="18" fill="#2B2D42" opacity=".85"/><rect x="560" y="186" width="34" height="96" rx="6" fill="${shade(c.col,-.15)}" stroke="${I}" stroke-width="4"/>`:
-    `<path d="M300 176 L300 284 M470 172 L470 284" stroke="${edge}" stroke-width="4" opacity=".7"/><rect x="400" y="190" width="40" height="10" rx="5" fill="${edge}"/><rect x="560" y="186" width="40" height="10" rx="5" fill="${edge}"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB}" width="820" height="340"><defs>
-    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset=".45" stop-color="${c.col}"/><stop offset="1" stop-color="${bot}"/></linearGradient>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8F7FF"/><stop offset=".5" stop-color="#9ED3EE"/><stop offset="1" stop-color="#5DA9D6"/></linearGradient></defs>
-    <path d="${c.body}" fill="url(#b)" stroke="${I}" stroke-width="7" stroke-linejoin="round"/>
-    ${extra}<path d="${c.win}" fill="url(#g)" stroke="${I}" stroke-width="6" stroke-linejoin="round"/>
-    <path d="M110 200 Q400 160 720 196" stroke="#fff" stroke-width="10" fill="none" opacity=".45" stroke-linecap="round"/>
-    <circle cx="${c.light[0]}" cy="${c.light[1]}" r="14" fill="#FFF3B0" stroke="${I}" stroke-width="5"/><rect x="${c.tail[0]-6}" y="${c.tail[1]-12}" width="16" height="26" rx="6" fill="#F2545B" stroke="${I}" stroke-width="4"/>
-    ${c.wheels.map(([x,y])=>`<path d="M${x-78} ${y} A78 78 0 0 1 ${x+78} ${y}" fill="${shade(c.col,-.55)}" stroke="${I}" stroke-width="6"/>`).join('')}</svg>`}
-function wheelSVG(){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 -70 140 140" width="140" height="140"><circle r="64" fill="#2B2D42"/><circle r="64" fill="none" stroke="#14151F" stroke-width="6"/><circle r="38" fill="#D7DCE6" stroke="#8E96A8" stroke-width="5"/>
-  ${[0,72,144,216,288].map(a=>`<path transform="rotate(${a})" d="M-7 -8 L-5 -34 L5 -34 L7 -8 Z" fill="#9AA3B5"/>`).join('')}<circle r="12" fill="#8E96A8" stroke="#2B2D42" stroke-width="4"/><path d="M-30 -40 A50 50 0 0 1 20 -48" stroke="#fff" stroke-width="5" fill="none" opacity=".25"/></svg>`}
+function carSVG(c){return KArt.vehicle(c.k)}
+function wheelSVG(){return KArt.wheel()}
 function rnd(seed){let s=seed;return ()=>{s=(s*9301+49297)%233280;return s/233280}}
 function dirtSVG(c,seed){const r=rnd(seed),bl=[];for(let i=0;i<34;i++){const x=60+r()*700,y=90+r()*210,s=18+r()*46;bl.push(`<ellipse cx="${x}" cy="${y}" rx="${s}" ry="${s*(.6+r()*.5)}" fill="${['#8B5A2B','#7A4E2A','#9C6B3C','#6B4423'][i%4]}" transform="rotate(${r()*180} ${x} ${y})"/>`);
     if(i%3===0)bl.push(`<circle cx="${x+s}" cy="${y+s*.4}" r="${s*.25}" fill="#6B4423"/>`)}
@@ -73,7 +48,7 @@ let game=null,host=null;
 const STEPS_ALL=[{k:'mud',tool:'hose',say:'물을 뿌려서 진흙을 씻어요! 손가락으로 쓱쓱',need:.82},{k:'foam',tool:'sponge',say:'거품을 칠해요! 쓱쓱 문질러요',need:.75},{k:'rinse',tool:'hose',say:'물로 거품을 깨끗이 헹궈요',need:.82},{k:'dry',tool:'dryer',say:'바람으로 물방울을 말려요! 슝슝',need:.8},{k:'shine',tool:'cloth',say:'반짝반짝 닦아요!',need:.7}];
 class Wash extends Phaser.Scene{
   constructor(){super('wash')}
-  preload(){const L=this.load;L.svg('bg',B64(bgSVG()),{width:1280,height:720});L.svg('wheel',B64(wheelSVG()),{width:140,height:140});
+  preload(){const L=this.load;L.svg('bg',B64(bgSVG()),{width:1280,height:720});L.svg('wheel',B64(wheelSVG()),{width:160,height:160});
     CARS.forEach((c,i)=>{L.svg('car'+i,B64(carSVG(c)),{width:820,height:340});L.svg('dirt'+i,B64(dirtSVG(c,i*7+3)),{width:820,height:340});L.svg('drops'+i,B64(dropsSVG(c,i*11+5)),{width:820,height:340})});
     L.svg('foam',B64(FOAM),{width:120,height:120});L.svg('soft',B64(SOFT),{width:100,height:100});L.svg('drop',B64(DROP),{width:20,height:26});L.svg('bub',B64(BUB),{width:40,height:40});L.svg('star',B64(STAR),{width:52,height:52});
     L.svg('puff',B64(PUFF),{width:60,height:60});L.svg('wind',B64(WIND),{width:80,height:20});Object.keys(TOOLS).forEach(k=>L.svg('t_'+k,B64(TOOLS[k]),{width:160,height:160}));
@@ -94,7 +69,7 @@ class Wash extends Phaser.Scene{
   chooseCar(){this.clearCar();const box=this.add.container(0,0).setDepth(70);this.chooser=box;const pal=[0,1,2,3,4];const sc=.24;
     box.add(this.add.rectangle(640,360,1280,720,0x2B2D42,.25));
     pal.forEach((ci,i)=>{const x=170+i*235,y=380;const card=this.add.container(x,y);const bgc=this.add.graphics();bgc.fillStyle(0xffffff,1).fillRoundedRect(-108,-110,216,220,36);bgc.lineStyle(6,0x2B2D42,1).strokeRoundedRect(-108,-110,216,220,36);
-      const im=this.add.image(0,0,'car'+ci).setScale(sc);const wh=CARS[ci].wheels.map(([wx,wy])=>this.add.image((wx-410)*sc,(wy-170)*sc,'wheel').setScale(sc*1.06));
+      const im=this.add.image(0,0,'car'+ci).setScale(sc);const wh=CARS[ci].wheels.map(([wx,wy])=>this.add.image((wx-410)*sc,(wy-170)*sc,'wheel').setScale(sc*1.02));
       card.add([bgc,im,...wh]);card.setSize(216,220).setInteractive({useHandCursor:true});card.on('pointerup',()=>{this.sfx('pick');box.destroy();this.chooser=null;this.startCar(ci)});
       this.tweens.add({targets:card,y:y-12,duration:700+i*90,yoyo:true,repeat:-1,ease:'Sine.inOut'});box.add(card)});
     host.speak(this.round?'다음 차를 골라요!':'세차할 차를 골라요!')}
@@ -104,7 +79,7 @@ class Wash extends Phaser.Scene{
     const mk=key=>{const rt=this.add.renderTexture(0,0,820,340);rt.draw(key,0,0);return rt};
     this.dirt=mk('dirt'+ci);this.foam=this.add.renderTexture(0,0,820,340);this.drops=this.add.renderTexture(0,0,820,340);
     this.shine=this.add.image(0,0,'car'+ci).setTintFill(0xffffff).setAlpha(0).setBlendMode(Phaser.BlendModes.ADD);
-    this.wheels=c.wheels.map(([x,y])=>this.add.image(x-410,y-170,'wheel').setScale(1.12));
+    this.wheels=c.wheels.map(([x,y])=>this.add.image(x-410,y-170,'wheel').setScale(1.02));
     car.add([this.shadow,this.body,this.dirt,this.foam,this.drops,this.shine,...this.wheels]);
     /* 진행도 점: 차 몸통 안쪽 점들 */
     const src=this.textures.get('car'+ci).getSourceImage(),cv=document.createElement('canvas');cv.width=820;cv.height=340;const cx=cv.getContext('2d');cx.drawImage(src,0,0,820,340);const px=cx.getImageData(0,0,820,340).data;

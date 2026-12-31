@@ -6,14 +6,8 @@
 const W=1280,H=720,I='#2B2D42';
 const B64=s=>'data:image/svg+xml;base64,'+btoa(s.replace(/[^\x00-\x7F]/g,c=>'&#'+c.codePointAt(0)+';'));
 const sv=(vb,w,h,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${w}" height="${h}">${b}</svg>`;
-const HX=150,HY=96;/* 손 그림 왼쪽 위 */
-const F=[[205,430,-52,175,82],[285,300,-12,236,76],[372,278,0,262,78],[460,298,11,238,74],[540,342,24,182,66]];/* 밑동 x,y, 각도, 길이, 굵기 */
-const NAIL=F.map(([bx,by,a,L,w])=>{const r=a*Math.PI/180,dx=Math.sin(r),dy=-Math.cos(r),d=L-w*.62;return {x:HX+bx+dx*d,y:HY+by+dy*d,a,rx:w*.34,ry:w*.5,ring:{x:HX+bx+dx*L*.42,y:HY+by+dy*L*.42}}});
-function handSVG(){const fing=F.map(([bx,by,a,L,w])=>`<g transform="translate(${bx} ${by}) rotate(${a})"><rect x="${-w/2}" y="${-L}" width="${w}" height="${L+60}" rx="${w/2}" fill="url(#sk)" stroke="#C98A6B" stroke-width="6"/><path d="M${-w*.28} ${-L*.42} Q0 ${-L*.38} ${w*.28} ${-L*.42} M${-w*.24} ${-L*.15} Q0 ${-L*.11} ${w*.24} ${-L*.15}" stroke="#E0A88A" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="${-w*.18}" cy="${-L*.7}" rx="${w*.1}" ry="${L*.12}" fill="#fff" opacity=".25"/></g>`).join('');
-  const nails=NAIL.map(n=>`<ellipse cx="${n.x-HX}" cy="${n.y-HY}" rx="${n.rx}" ry="${n.ry}" transform="rotate(${n.a} ${n.x-HX} ${n.y-HY})" fill="#FFE3E6" stroke="#E0A88A" stroke-width="4"/>`).join('');
-  return sv('0 0 720 660',720,660,`<defs><linearGradient id="sk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFD9C2"/><stop offset=".5" stop-color="#FFE7D6"/><stop offset="1" stop-color="#F7C8AE"/></linearGradient><radialGradient id="pa" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#FFE7D6"/><stop offset="1" stop-color="#F4C0A4"/></radialGradient></defs>
-    <path d="M200 660 L196 600 Q150 480 210 380 Q360 300 540 336 Q620 420 590 600 L586 660 Z" fill="url(#pa)" stroke="#C98A6B" stroke-width="6"/>${fing}<path d="M200 660 L196 600 Q150 480 210 380 Q360 300 540 336 Q620 420 590 600 L586 660 Z" fill="url(#pa)" stroke="none" transform="translate(0 30) scale(1 .92)" opacity="0"/>
-    <rect x="170" y="600" width="450" height="60" rx="20" fill="#FF8FC1" stroke="${I}" stroke-width="6"/><path d="M190 620 L600 620" stroke="#fff" stroke-width="6" stroke-dasharray="14 12" opacity=".7"/>${nails}`)}
+const HX=140,HY=0;/* 손 그림 왼쪽 위 (KArt.hand 720×720) */
+const NAIL=KArt.NAILS.map(n=>{const r=n.a*Math.PI/180,d=n.ry+(n.a<-20?40:72);return {x:HX+n.x,y:HY+n.y,a:n.a,rx:n.rx,ry:n.ry,ring:{x:HX+n.x-Math.sin(r)*d,y:HY+n.y+Math.cos(r)*d}}});
 const COLS=['#F2545B','#FF8FC1','#FFB3C6','#FF9F43','#FFD93D','#7BD389','#2EC4B6','#6EC6F0','#3D7BE0','#9B6BE0','#C9B6F2','#2B2D42'];
 function bottle(c){return sv('0 0 80 110',80,110,`<rect x="28" y="4" width="24" height="30" rx="6" fill="#2B2D42"/><rect x="14" y="32" width="52" height="70" rx="18" fill="${c}" stroke="${I}" stroke-width="5"/><rect x="22" y="40" width="10" height="40" rx="5" fill="#fff" opacity=".5"/>`)}
 const PAT={dots:`${[[0,-24],[-12,-6],[12,-6],[0,12],[-12,28],[12,28]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="#fff"/>`).join('')}`,stripe:`${[-30,-12,6,24].map(y=>`<rect x="-30" y="${y}" width="60" height="7" fill="#fff" opacity=".9" transform="rotate(-20)"/>`).join('')}`,
@@ -40,11 +34,11 @@ const MISC={brush:sv('0 0 60 160',60,160,`<rect x="18" y="0" width="24" height="
 let game=null,host=null;
 class Nail extends Phaser.Scene{
   constructor(){super('nail')}
-  preload(){const L=this.load,ld=(k,s,w,h)=>L.svg(k,B64(s),{width:w,height:h});ld('bg',MISC.bg,1280,720);ld('hand',handSVG(),720,660);COLS.forEach((c,i)=>ld('b'+i,bottle(c),80,110));Object.keys(PAT).forEach(k=>ld('p_'+k,patSVG(k),60,84));
+  preload(){const L=this.load,ld=(k,s,w,h)=>L.svg(k,B64(s),{width:w,height:h});ld('bg',MISC.bg,1280,720);ld('hand',KArt.hand(),720,720);COLS.forEach((c,i)=>ld('b'+i,bottle(c),80,110));Object.keys(PAT).forEach(k=>ld('p_'+k,patSVG(k),60,84));
     Object.keys(STK).forEach(k=>ld('s_'+k,sv('-22 -22 44 44',44,44,STK[k]),44,44));Object.keys(RINGS).forEach(k=>ld('r_'+k,ringSVG(k),100,70));Object.keys(TAB).forEach(k=>ld('t_'+k,TAB[k],100,100));
     ld('brush',MISC.brush,60,160);ld('dab',MISC.dab,40,40);ld('fill',MISC.fill,60,84);ld('shine',MISC.shine,60,84);ld('star',MISC.star,52,52);ld('wind',MISC.wind,80,20);
     const bar=this.add.graphics();L.on('progress',v=>{bar.clear();bar.fillStyle(0xffffff,1).fillRoundedRect(440,350,400,24,12);bar.fillStyle(0xFF8FC1,1).fillRoundedRect(444,354,392*v,16,8)});L.on('complete',()=>bar.destroy())}
-  create(){this.add.image(640,360,'bg');this.add.image(HX+360,HY+330,'hand').setDepth(1);
+  create(){this.add.image(640,360,'bg');this.add.image(HX+360,HY+360,'hand').setDepth(1);
     this.nails=NAIL.map((n,i)=>{const rt=this.add.renderTexture(n.x,n.y,n.rx*2+8,n.ry*2+8).setRotation(n.a*Math.PI/180).setDepth(2);const pts=[];for(let y=-n.ry;y<=n.ry;y+=7)for(let x=-n.rx;x<=n.rx;x+=7)if((x/n.rx)**2+(y/n.ry)**2<.8)pts.push({x,y,d:false});
       const shine=this.add.image(n.x,n.y,'shine').setDisplaySize(n.rx*2,n.ry*2).setRotation(n.a*Math.PI/180).setDepth(4).setAlpha(.55);return Object.assign({},n,{rt,pts,col:null,pat:null,stk:[],ring:null,shine,done:false})});
     this.starE=this.add.particles(0,0,'star',{speed:{min:80,max:260},lifespan:700,scale:{start:.9,end:0},rotate:{min:0,max:360},emitting:false}).setDepth(90);

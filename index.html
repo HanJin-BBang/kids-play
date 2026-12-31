@@ -4766,7 +4766,7 @@ const W2_ICON=`<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height
 const ENG={wash2:{f:'games/carwash.js',g:'CarWash',msg:'세차장',key:'w2stars',done:'세차 완성! 세 대나 반짝반짝'},signal2:{f:'games/signal.js',g:'SignalGame',msg:'신호등',key:'s2stars',done:'신호등 박사! 모두 안전하게 지나갔어요'},rail2:{f:'games/rail.js',g:'RailGame',msg:'기찻길',key:'r2stars',done:'기관사 최고! 세 번이나 도착했어요',ico:'🚂'},penguin2:{f:'games/penguin.js',g:'PenguinGame',msg:'펭귄 얼음 깨기',key:'pgstars',done:'펭귄 풍덩!',ico:'🐧'},match2:{f:'games/match.js',g:'MatchGame',msg:'같은 그림 찾기',key:'m2stars',done:'짝꿍을 모두 찾았어요!',ico:'🃏'},pz2:{f:'games/puzzle.js',g:'PuzzleGame',msg:'퍼즐',key:'pstars',done:'퍼즐 완성!',ico:'🧩'},cook2:{f:'games/cook.js',g:'CookGame',msg:'요리 교실',key:'cookstars',done:'요리 완성!',ico:'🍕'},nail2:{f:'games/nail.js',g:'NailGame',msg:'네일 가게',key:'btstars',done:'예쁜 손톱 완성!',ico:'💅'}};
 function engStop(keep){Object.keys(ENG).forEach(m=>{if(m!==keep){const G=window[ENG[m].g];if(G)G.stop()}})}
 function startEngine(mode){const E=ENG[mode];clearTimers();done.hidden=true;engStop(mode);const g=$('game');g.innerHTML=`<div id="phz" class="phz"><div class="phz-load"><b>${E.ico||(mode==='wash2'?'🫧':'🚦')}</b><span>${E.msg} 준비 중…</span></div></div>`;
-  const need=[];if(!window.Phaser)need.push('lib/phaser.min.js');if(!window[E.g])need.push(E.f);
+  const need=[];if(!window.Phaser)need.push('lib/phaser.min.js');if(!window.KArt)need.push('games/art.js');if(!window[E.g])need.push(E.f);
   need.reduce((pr,s)=>pr.then(()=>loadScript(s)),Promise.resolve()).then(()=>{if(S.mode!==mode||!$('phz'))return;$('phz').innerHTML='';
     window[E.g].start('phz',{speak,tone,noise:pgNz,sweep:pgSweep,buzz,level:S.level,onStar:()=>{S[E.key]=(S[E.key]||0)+1;setScore(S[E.key]);save();adaptRes(1)},onDone:(m,st)=>bgEnd(m||E.done,st!==false,E.key)})})
   .catch(()=>{const z=$('phz');if(z)z.innerHTML=`<div class="phz-load"><span>${E.msg}을 불러오지 못했어요. 인터넷을 확인해 주세요</span></div>`});setScore(S[E.key]||0)}
@@ -6224,7 +6224,7 @@ setTimeout(()=>{try{showIntro()}catch(e){openPicker('modes')}},30);
   addEventListener('appinstalled',()=>{btn.hidden=true});
   if(!NATIVE&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   /* 새 버전 확인: 앱이 열리거나 다시 화면에 나올 때 */
-  const APP_V="50";
+  const APP_V="51";
   window.APP_VER=APP_V;
   function checkUpdate(){
     if(NATIVE){fetch('https://hanjin-bbang.github.io/kids-play/version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{window.REMOTE_V=j&&j.v}).catch(()=>{});return}

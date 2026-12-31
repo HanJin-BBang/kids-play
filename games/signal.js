@@ -19,10 +19,8 @@ function vehSVG(kind,col,extra){const s=SHAPES[kind],top=shade(col,.45),bot=shad
     <path d="${s.body}" fill="url(#b)" stroke="${I}" stroke-width="8" stroke-linejoin="round"/>${extra||''}<path d="${s.win}" fill="url(#g)" stroke="${I}" stroke-width="6" stroke-linejoin="round"/>
     <path d="M110 205 Q400 168 720 200" stroke="#fff" stroke-width="10" fill="none" opacity=".4" stroke-linecap="round"/><circle cx="${s.light[0]}" cy="${s.light[1]}" r="15" fill="#FFF3B0" stroke="${I}" stroke-width="5"/>
     ${s.wh.map(x=>`<path d="M${x-80} 292 A80 80 0 0 1 ${x+80} 292" fill="${shade(col,-.55)}" stroke="${I}" stroke-width="6"/>`).join('')}</svg>`}
-const VEH=[['sedan','#F2545B'],['sedan','#3D7BE0'],['sports','#FFB020'],['sports','#5BC27A'],['bus','#FFD93D'],['van','#9B6BE0'],['truck','#FF8C42'],['sedan','#FF8FC1'],['sedan','#FFD93D','<text x="360" y="250" font-family="sans-serif" font-size="40" font-weight="900" fill="#2B2D42">TAXI</text>']];
-const AMB=['van','#FFFFFF','<rect x="40" y="200" width="580" height="22" fill="#F2545B"/><path d="M270 130 L310 130 L310 160 L340 160 L340 200 L310 200 L310 230 L270 230 L270 200 L240 200 L240 160 L270 160 Z" fill="#F2545B" stroke="#2B2D42" stroke-width="4"/><rect x="420" y="70" width="90" height="24" rx="10" fill="#F2545B" stroke="#2B2D42" stroke-width="5"/>'];
-const FIRE=['truck','#E63946','<rect x="60" y="80" width="400" height="18" rx="6" fill="#C9C9D6" stroke="#2B2D42" stroke-width="5"/><rect x="80" y="180" width="370" height="14" fill="#fff"/><rect x="520" y="128" width="60" height="22" rx="8" fill="#3D7BE0" stroke="#2B2D42" stroke-width="5"/>'];
-function wheelSVG(){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 -70 140 140" width="140" height="140"><circle r="64" fill="#2B2D42"/><circle r="38" fill="#D7DCE6" stroke="#8E96A8" stroke-width="5"/>${[0,72,144,216,288].map(a=>`<path transform="rotate(${a})" d="M-7 -8 L-5 -34 L5 -34 L7 -8 Z" fill="#9AA3B5"/>`).join('')}<circle r="12" fill="#8E96A8" stroke="#2B2D42" stroke-width="4"/></svg>`}
+const VEH=['sedan','blue','sports','green','bus','van','truck','pink','taxi'];
+function wheelSVG(){return KArt.wheel()}
 /* ---------- 동물 친구 ---------- */
 const ANI=[['rabbit','#FFFFFF','#FF8FA3'],['bear','#C98A5B','#5BC27A'],['dog','#F4C98E','#3D7BE0'],['cat','#FFB347','#9B6BE0'],['panda','#FFFFFF','#F2545B'],['chick','#FFE066','#6EC6F0']];
 function aniSVG(k,fur,shirt){const ears={rabbit:`<ellipse cx="-14" cy="-118" rx="9" ry="26" fill="${fur}" stroke="${I}" stroke-width="5"/><ellipse cx="14" cy="-118" rx="9" ry="26" fill="${fur}" stroke="${I}" stroke-width="5"/><ellipse cx="-14" cy="-116" rx="4" ry="16" fill="#FFB3C6"/><ellipse cx="14" cy="-116" rx="4" ry="16" fill="#FFB3C6"/>`,
@@ -69,8 +67,8 @@ let game=null,host=null;
 const LANE={f:{y:556,dir:1,sc:.3,stop:520,depth:300},b:{y:452,dir:-1,sc:.25,stop:760,depth:200}};
 class Sig extends Phaser.Scene{
   constructor(){super('sig')}
-  preload(){const L=this.load;L.svg('bg',B64(bgSVG()),{width:1280,height:720});L.svg('wheel',B64(wheelSVG()),{width:140,height:140});L.svg('light',B64(lightSVG()),{width:140,height:380});L.svg('ped',B64(pedSVG()),{width:110,height:300});
-    VEH.forEach((v,i)=>L.svg('v'+i,B64(vehSVG(v[0],v[1],v[2])),{width:820,height:340}));L.svg('amb',B64(vehSVG(...AMB)),{width:820,height:340});L.svg('fire',B64(vehSVG(...FIRE)),{width:820,height:340});
+  preload(){const L=this.load;L.svg('bg',B64(bgSVG()),{width:1280,height:720});L.svg('wheel',B64(wheelSVG()),{width:160,height:160});L.svg('light',B64(lightSVG()),{width:140,height:380});L.svg('ped',B64(pedSVG()),{width:110,height:300});
+    VEH.forEach((v,i)=>L.svg('v'+i,B64(KArt.vehicle(v)),{width:820,height:340}));L.svg('amb',B64(KArt.vehicle('amb')),{width:820,height:340});L.svg('fire',B64(KArt.vehicle('fire')),{width:820,height:340});
     ANI.forEach((a,i)=>L.svg('a'+i,B64(aniSVG(...a)),{width:120,height:150}));['#F2545B','#FFD93D','#5BC27A','#FFF3B0','#6EC6F0'].forEach((c,i)=>L.svg('glow'+i,B64(GLOW(c)),{width:100,height:100}));
     L.svg('manR',B64(MAN('#F2545B',0)),{width:60,height:60});L.svg('manG',B64(MAN('#5BC27A',1)),{width:60,height:60});L.svg('hand',B64(HAND),{width:80,height:90});L.svg('star',B64(STAR),{width:52,height:52});L.svg('puff',B64(PUFF),{width:60,height:60});
     L.svg('moon',B64(MOON),{width:100,height:100});L.svg('sun',B64(SUN),{width:100,height:100});
@@ -113,8 +111,8 @@ class Sig extends Phaser.Scene{
   /* 자동차 */
   spawnCar(kind){const lane=Math.random()<.5?'f':'b',L=LANE[lane],q=this.cars.filter(c=>c.lane===lane);if(q.length>=5&&!kind)return;
     const ent=L.dir>0?-200:1480;if(q.some(c=>Math.abs(c.c.x-ent)<300))return;
-    const key=kind||('v'+Math.floor(Math.random()*VEH.length)),sh=kind==='amb'?SHAPES.van:kind==='fire'?SHAPES.truck:SHAPES[VEH[+key.slice(1)][0]],c=this.add.container(ent,L.y).setDepth(L.depth);
-    const body=this.add.image(0,-170,key).setOrigin(.5,0),wh=sh.wh.map(x=>this.add.image(x-410,122,'wheel').setScale(1.12));const sha=this.add.ellipse(0,190,740,40,0x000000,.2);
+    const key=kind||('v'+Math.floor(Math.random()*VEH.length)),whx=KArt.wheelsOf(kind||VEH[+key.slice(1)]),c=this.add.container(ent,L.y).setDepth(L.depth);
+    const body=this.add.image(0,-170,key).setOrigin(.5,0),wh=whx.map(x=>this.add.image(x-410,116,'wheel').setScale(1.02));const sha=this.add.ellipse(0,190,740,40,0x000000,.2);
     c.add([sha,body,...wh]);c.setScale(L.dir*L.sc,L.sc);const head=this.add.image(0,0,'glow3').setScale(1.6,.8).setAlpha(this.night?.9:0).setBlendMode(Phaser.BlendModes.ADD).setDepth(712);
     body.setInteractive({useHandCursor:true});const car={c,body,wh,lane,v:0,vmax:(kind?260:180+Math.random()*80),half:410*L.sc,kind,head,passed:false,stopped:false};
     body.on('pointerdown',()=>this.honk(car));if(kind){car.siren=[this.add.image(0,0,'glow0').setScale(.6).setBlendMode(Phaser.BlendModes.ADD).setDepth(713),this.add.image(0,0,'glow4').setScale(.6).setBlendMode(Phaser.BlendModes.ADD).setDepth(713)]}
