@@ -66,7 +66,7 @@ function bgSVG(){const tiles=[];for(let y=0;y<9;y++)for(let x=0;x<17;x++)tiles.p
     <ellipse cx="300" cy="640" rx="90" ry="16" fill="#9ED8FF" opacity=".6"/><ellipse cx="1000" cy="670" rx="70" ry="12" fill="#9ED8FF" opacity=".6"/>
     <rect width="1280" height="560" fill="url(#lt)"/></svg>`}
 function stepIcon(k){const s=TOOLS[k];return s}
-const B64=s=>'data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(s)));
+const B64=s=>'data:image/svg+xml;base64,'+btoa(s.replace(/[^\x00-\x7F]/g,c=>'&#'+c.codePointAt(0)+';'));
 
 /* ---------- 장면 ---------- */
 let game=null,host=null;
