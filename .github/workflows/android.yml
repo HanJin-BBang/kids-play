@@ -2,7 +2,7 @@ name: 안드로이드 앱(APK) 만들기
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'version.json', 'app/**', '.github/workflows/android.yml']
+    paths: ['index.html', 'version.json', 'games/**', 'lib/**', 'app/**', '.github/workflows/android.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -31,6 +31,7 @@ jobs:
         run: |
           mkdir -p app/www
           cp index.html manifest.webmanifest version.json icon-192.png icon-512.png icon-maskable-512.png app/www/
+          cp -r lib games app/www/
       - name: Capacitor 연결
         working-directory: app
         run: |
