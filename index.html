@@ -943,6 +943,32 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 @media (orientation:portrait){.app.phmode{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "tools"}}
 .phz{position:relative;width:100%;flex:1;min-height:0;align-self:stretch;border-radius:24px;overflow:hidden;touch-action:none;background:#E4F5FC}.phz canvas{touch-action:none;display:block}
 .phz-load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;font-size:22px;font-weight:800;color:#3D7BE0}.phz-load b{font-size:64px;animation:pgBob 1s infinite}
+/* v52 메인화면(놀이/배움) */
+.hub{position:absolute;inset:0;z-index:1;background:linear-gradient(#A8DEFA,#E8F7FF 60%,#FFF4E6);padding:calc(76px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column}
+#town.showmap .hub{display:none}
+.hub-home{flex:1;display:flex;gap:min(4vw,36px);align-items:center;justify-content:center;flex-wrap:wrap}
+.hub-big{width:min(42vw,440px);aspect-ratio:1/1.02;border:0;border-radius:48px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:0 12px 0 rgba(43,45,66,.18),inset 0 -10px 0 rgba(0,0,0,.08);animation:hubIn .5s cubic-bezier(.3,1.5,.5,1) backwards;transition:transform .12s}
+.hub-big.play{background:linear-gradient(160deg,#FFD1E8,#FF8FC1)}.hub-big.learn{background:linear-gradient(160deg,#CDEBFF,#6EC6F0);animation-delay:.1s}
+.hub-big:active,.hub-big.press{transform:translateY(8px) scale(.97)}
+.hub-big b{font-size:clamp(34px,6vw,64px);font-weight:900;color:#fff;-webkit-text-stroke:3px #2B2D42;paint-order:stroke;letter-spacing:2px}
+.hub-ico{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:86%;}
+.hub-ico i{display:block;background:#fff;border-radius:24px;padding:6px;box-shadow:0 5px 0 rgba(0,0,0,.12);animation:hubBob 2.4s ease-in-out infinite}
+.hub-ico i:nth-child(2){animation-delay:-.6s}.hub-ico i:nth-child(3){animation-delay:-1.2s}.hub-ico i:nth-child(4){animation-delay:-1.8s}
+.hub-ico svg{width:100%;height:auto;display:block}
+@keyframes hubBob{50%{transform:translateY(-6px) rotate(-2deg)}}@keyframes hubIn{from{transform:scale(.6) translateY(40px);opacity:0}}
+.hub-cat{flex:1;min-height:0;display:flex;flex-direction:column}
+.hub-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.hub-head b{font-size:clamp(28px,4.4vw,44px);font-weight:900;color:#fff;-webkit-text-stroke:2.5px #2B2D42;paint-order:stroke}
+.hub-back{width:clamp(56px,8vh,72px);height:clamp(56px,8vh,72px);border-radius:50%;border:5px solid #2B2D42;background:#FFD93D;font-size:28px;font-weight:900;color:#2B2D42;box-shadow:0 6px 0 #2B2D42;cursor:pointer}
+.hub-back:active{transform:translateY(4px);box-shadow:0 2px 0 #2B2D42}
+.hub-grid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(130px,17vw,190px),1fr));gap:16px;padding:6px 4px 30px;align-content:start;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.hub-card{border:0;background:#fff;border-radius:30px;padding:10px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 7px 0 rgba(43,45,66,.16);cursor:pointer;animation:hubIn .4s cubic-bezier(.3,1.5,.5,1) backwards}
+.hub-card svg{width:100%;height:auto;display:block;border-radius:22px}
+.hub-card span{font-size:clamp(15px,2vw,20px);font-weight:800;color:#2B2D42;text-align:center;line-height:1.15}
+.hub-card:active{transform:translateY(5px) scale(.97);box-shadow:0 2px 0 rgba(43,45,66,.16)}
+.hub-cat.play .hub-card{box-shadow:0 7px 0 #F4B6D2}.hub-cat.learn .hub-card{box-shadow:0 7px 0 #A9DCF5}
+@media (max-width:560px){.tw-title{display:none}}
+@media (orientation:portrait){.hub-big{width:min(80vw,420px);aspect-ratio:1.5/1}.hub-ico{grid-template-columns:repeat(4,1fr);width:100%}}
 .tb-left{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
 .home-btn{flex:none;display:flex;align-items:center;gap:4px;border:0;border-radius:999px;padding:6px 14px 6px 8px;background:#5BC27A;color:#fff;font:inherit;font-weight:900;font-size:17px;box-shadow:0 4px 0 #3E9A5B;touch-action:manipulation;cursor:pointer}
 .home-btn svg{width:34px;height:34px}.home-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3E9A5B}
@@ -4846,7 +4872,8 @@ function buildTown(){
   const trees=[...Array(16)].map((_,i)=>{const x=40+i*250+((i*97)%80);return `<g transform="translate(${x} 470)"><rect x="-8" y="20" width="16" height="60" fill="#A8714A" stroke="#2B2D42" stroke-width="4"/><circle r="40" fill="${i%3?'#5BC27A':'#3FA35B'}" stroke="#2B2D42" stroke-width="5"/></g>`}).join('');
   const flowers=[...Array(40)].map((_,i)=>`<circle cx="${30+i*98}" cy="${TOWN_BASE+8+(i%2)*6}" r="7" fill="${['#FF8FC1','#FFD93D','#fff','#F2545B'][i%4]}" stroke="#2B2D42" stroke-width="2"/>`).join('');
   const cars=townCarImgs().concat(townCarImgs().slice(0,2)).map((u,i)=>`<g class="tcar c${i}${i%2?' rev':''}"><image href="${u}" x="-90" y="${i%2?686:758}" width="180" height="180" ${i%2?'transform="scale(-1 1)"':''}/></g>`).join('');
-  ov.innerHTML=`<div class="tw-top"><b class="tw-title">🏘️ 콕콕 마을</b><div class="tw-right"><button class="tw-stk tw-prof" id="twProf" type="button">${profFace(PROF,34)}<span>${PROF_NAME[PROF]}</span></button><button class="tw-stk tw-snd" id="twSnd" type="button"></button><button class="tw-stk" type="button">⭐ <span id="twStk">0</span></button></div></div>
+  ov.innerHTML=`<div class="tw-top"><b class="tw-title" id="twTitle">콕콕 놀이터</b><div class="tw-right"><button class="tw-stk tw-prof" id="twProf" type="button">${profFace(PROF,34)}<span>${PROF_NAME[PROF]}</span></button><button class="tw-stk tw-snd" id="twSnd" type="button"></button><button class="tw-stk" type="button">⭐ <span id="twStk">0</span></button></div></div>
+  <div class="hub" id="hub"></div>
   <div class="tw-scroll" id="twScroll"><svg class="tw-svg" viewBox="0 0 ${TOWN_W} ${TOWN_H}" preserveAspectRatio="xMinYMid meet">
     <defs><linearGradient id="twSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ED8F7"/><stop offset="1" stop-color="#E4F6FF"/></linearGradient></defs>
     <rect width="${TOWN_W}" height="${TOWN_H}" fill="url(#twSky)"/>
@@ -4877,10 +4904,27 @@ function buildTown(){
 function twSndSync(){const b=$('twSnd');if(b)b.textContent=['🔇 소리 끔','🔊 소리만','🎵 음악 켬'][S.audio]}
 function openTown(){setTimeout(twSndSync,0);
   if(!pickBuilt)buildPicker();if(!townBuilt)buildTown();const ov=$('town');picker.hidden=true;
-  $('twStk').textContent=(S.stickers2||[]).length;ov.hidden=false;$('twIn').hidden=true;
+  $('twStk').textContent=(S.stickers2||[]).length;ov.hidden=false;$('twIn').hidden=true;if(!ov.classList.contains('showmap'))hubShow(null,true);
   const sc=$('twScroll');let x=0;try{x=+localStorage.getItem('town.x')||0}catch(e){}requestAnimationFrame(()=>{sc.scrollLeft=x});
   document.querySelector('.app').classList.add('intown');
 }
+/* v52 메인화면: 놀이 / 배움 두 가지로 단순하게 */
+const HUB={play:{name:'놀이',col:'#FF8FC1',say:'놀이! 무엇을 하고 놀까?',list:['wash2','cook2','nail2','penguin2','match2','puzzle','beauty','cook','signal2','rail2','colorlist','draw','album','croc','orchard','dice','maze','garage','drive','parking','firefight','build','spot','videos','__map']},
+  learn:{name:'배움',col:'#6EC6F0',say:'배움! 숫자랑 한글이랑 영어!',list:['balloon','monster','count','clock','shop','mole','wordtrain','hangul','english','shadow','quiz','book','oldbook']}};
+const HUB_NAME={wash2:'세차장',cook2:'피자·주스',nail2:'네일 가게',penguin2:'펭귄 얼음 깨기',match2:'같은 그림 찾기',signal2:'신호등',rail2:'기찻길',cook:'빵·간식 만들기',beauty:'꾸미기',puzzle:'퍼즐',__map:'마을 지도'};
+const HUB_MAP_ICON=`<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#9ED8F7"/><path d="M20 260 Q200 200 380 250 L380 380 L20 380 Z" fill="#8FD98A"/><rect x="60" y="170" width="90" height="100" fill="#FFF1D6" stroke="#2B2D42" stroke-width="6"/><path d="M50 176 L105 120 L160 176 Z" fill="#F2545B" stroke="#2B2D42" stroke-width="6"/><rect x="200" y="140" width="120" height="130" fill="#BFE6FA" stroke="#2B2D42" stroke-width="6"/><path d="M190 146 L260 96 L330 146 Z" fill="#3D7BE0" stroke="#2B2D42" stroke-width="6"/><rect x="20" y="300" width="360" height="40" fill="#7A8296"/></svg>`;
+let hubCat=null;
+function hubIcon(m){if(m==='__map')return HUB_MAP_ICON;const src=pickModeEls.find(e=>e.dataset.m===m);const sv=src&&src.querySelector('svg');return sv?sv.outerHTML:`<svg viewBox="0 0 400 400"><rect x="20" y="20" width="360" height="360" rx="40" fill="#F2F4F8"/></svg>`}
+function hubName(m){if(HUB_NAME[m])return HUB_NAME[m];const src=pickModeEls.find(e=>e.dataset.m===m);const s=src&&src.querySelector('span');return (s?s.textContent:(MODE_NAME[m]||m)).replace(/^새 /,'')}
+function hubShow(cat,quiet){const h=$('hub');if(!h)return;hubCat=cat;$('town').classList.remove('showmap');
+  if(!cat){h.innerHTML=`<div class="hub-home">${['play','learn'].map(k=>{const H=HUB[k],ic=H.list.slice(0,4).map(m=>`<i>${hubIcon(m)}</i>`).join('');return `<button type="button" class="hub-big ${k}" data-c="${k}"><span class="hub-ico">${ic}</span><b>${k==='play'?'🎈':'📚'} ${H.name}</b></button>`}).join('')}</div>`;
+    h.querySelectorAll('.hub-big').forEach(b=>onTap(b,()=>{tone(620);buzz(12);b.classList.add('press');setTimeout(()=>hubShow(b.dataset.c),160)}));if(!quiet)later(()=>speak('무엇을 할까? 놀이, 배움!'),200);return}
+  const H=HUB[cat];h.innerHTML=`<div class="hub-cat ${cat}"><div class="hub-head"><button type="button" class="hub-back" aria-label="뒤로">◀</button><b>${cat==='play'?'🎈':'📚'} ${H.name}</b></div><div class="hub-grid">${H.list.filter(m=>m==='__map'||pickModeEls.some(e=>e.dataset.m===m)).map((m,i)=>`<button type="button" class="hub-card" data-m="${m}" style="animation-delay:${Math.min(i,14)*30}ms">${hubIcon(m)}<span>${hubName(m)}</span></button>`).join('')}</div></div>`;
+  onTap(h.querySelector('.hub-back'),()=>{tone(480);hubShow(null,true)});
+  h.querySelectorAll('.hub-card').forEach(c=>onTap(c,()=>{const m=c.dataset.m;tone(560);buzz(10);if(m==='__map'){$('town').classList.add('showmap');speak('콕콕 마을!');return}
+    speak(hubName(m));const r=c.getBoundingClientRect();irisGo(r.left+r.width/2,r.top+r.height/2,()=>goMode(m))}));
+  h.querySelector('.hub-grid').scrollTop=0;if(!quiet)speak(H.say)}
+function hubCatOf(m){return Object.keys(HUB).find(k=>HUB[k].list.includes(m))}
 function closeTown(){const ov=$('town');if(ov)ov.hidden=true;document.querySelector('.app').classList.remove('intown')}
 function townFind(id){return TOWN.find(b=>b.id===id)||TOWN2.find(b=>b.id===id)}
 function townTap(id,g){const b=townFind(id);if(!b)return;
@@ -6119,7 +6163,9 @@ function goBack(){
   if(S.mode==='color'){tone(480);openPicker('color');return}
   const g=$('game');
   if(GAME_MODES.includes(S.mode)&&BACK_INNER.includes(S.mode)&&g.firstElementChild&&g.firstElementChild!==firstScreen){tone(480);stopPlay();render();return}
-  const m=S.mode==='draw'?'draw':S.mode,bld=[...TOWN,...TOWN2].find(b=>b.sub&&b.sub.includes(m));
+  const m=S.mode==='draw'?'draw':S.mode,hc=hubCatOf(m==='color'?'colorlist':m);
+  if(hc){tone(480);stopPlay();const r=$('tPick').getBoundingClientRect();irisGo(r.left+r.width/2,r.top+r.height/2,()=>{openTown();hubShow(hc,true);musicOn()});return}
+  const bld=[...TOWN,...TOWN2].find(b=>b.sub&&b.sub.includes(m));
   if(bld){tone(480);stopPlay();const r=$('tPick').getBoundingClientRect();irisGo(r.left+r.width/2,r.top+r.height/2,()=>{openTown();townInside(bld);musicOn()});return}
   goHome()}
 function goHome(){tone(480);stopPlay();
@@ -6224,7 +6270,7 @@ setTimeout(()=>{try{showIntro()}catch(e){openPicker('modes')}},30);
   addEventListener('appinstalled',()=>{btn.hidden=true});
   if(!NATIVE&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   /* 새 버전 확인: 앱이 열리거나 다시 화면에 나올 때 */
-  const APP_V="51";
+  const APP_V="52";
   window.APP_VER=APP_V;
   function checkUpdate(){
     if(NATIVE){fetch('https://hanjin-bbang.github.io/kids-play/version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{window.REMOTE_V=j&&j.v}).catch(()=>{});return}
